@@ -1,4 +1,6 @@
 import { warn } from "./log.js";
+import { responseSchema, missingProperties } from "./openapi-schema.js";
+import type { Assumption } from "./openapi-schema.js";
 
 // Agama is busy while it has a running progress or task (e.g. it recalculates the software proposal
 // after the language has been changed), the data is incomplete then
@@ -52,3 +54,17 @@ export async function waitForIdle(
     await sleep(options.pollMs);
   }
 }
+
+// What the dumper assumes about the API (checked by "agama-demo validate")
+export const contract: Assumption[] = [
+  {
+    description:
+      "GET /api/status reports the running progresses and tasks (used to wait for Agama)",
+    check(openapi) {
+      const schema = responseSchema(openapi, "/api/status", "get");
+      if (!schema) return "GET /api/status has no JSON response";
+      const missing = missingProperties(openapi, schema, ["progresses", "tasks"]);
+      return missing.length ? `the status has no ${missing.join(", ")}` : undefined;
+    },
+  },
+];
