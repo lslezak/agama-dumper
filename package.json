@@ -10,18 +10,24 @@
     "start": "tsx src/agama-dumper.ts",
     "format": "prettier --write src",
     "clean": "rm -rf dist/*",
-    "test": "tsx --test test/*.test.ts"
+    "test": "tsx --test test/*.test.ts",
+    "check": "tsc --noEmit -p . && tsc --noEmit -p demo/tsconfig.worker.json && tsc --noEmit -p demo/tsconfig.page.json && tsc --noEmit -p test",
+    "demo": "tsx src/agama-demo.ts",
+    "test:e2e": "tsx --test test/e2e/*.test.ts"
   },
   "files": [
     "dist"
   ],
   "bin": {
     "agama-dumper": "./dist/agama-dumper.js",
-    "agama-vm": "./dist/agama-vm.js"
+    "agama-vm": "./dist/agama-vm.js",
+    "agama-demo": "./dist/agama-demo.js"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
     "@types/readline-sync": "^1.4.8",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.1",
     "prettier": "^3.10.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"

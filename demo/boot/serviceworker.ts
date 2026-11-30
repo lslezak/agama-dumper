@@ -1,0 +1,136 @@
+import type { WorkerMessage } from "../shared/messages.js";
+
+// Makes sure the Service Worker controls the page, see SPECIFICATION.md section 7.1.
+
+// A reload is done at most once to get under the control of the worker, this flag (in
+// sessionStorage, it is session only) prevents a reload loop when the worker cannot take control.
+const RELOAD_FLAG = "agama-demo-reloaded";
+
+const storage = {
+  get: (key: string): boolean => {
+    try {
+      return sessionStorage.getItem(key) !== null;
+    } catch {
+      return false;
+    }
+  },
+  set: (key: string) => {
+    try {
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // storage is not available, nothing can be remembered
+    }
+  },
+  remove: (key: string) => {
+    try {
+      sessionStorage.removeItem(key);
+    } catch {
+      // ignore
+    }
+  },
+};
+
+// A full screen message. It is used before the demo UI is available, so it is plain DOM with inline
+// styles and no dependencies. The element is added to <html>, the <body> does not exist yet.
+function overlay(id: string, title: string, text?: string): HTMLElement {
+  document.getElementById(id)?.remove();
+
+  const element = document.createElement("div");
+  element.id = id;
+  element.setAttribute("role", "status");
+  element.style.cssText = [
+    "position:fixed",
+    "inset:0",
+    "z-index:2147483647",
+    "display:flex",
+    "flex-direction:column",
+    "align-items:center",
+    "justify-content:center",
+    "gap:0.75rem",
+    "padding:2rem",
+    "text-align:center",
+    "font:16px/1.4 system-ui,sans-serif",
+    "background:#fff",
+    "color:#1a1a1a",
+  ].join(";");
+
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+  heading.style.fontSize = "1.25rem";
+  element.append(heading);
+
+  if (text) {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    paragraph.style.maxWidth = "40rem";
+    element.append(paragraph);
+  }
+
+  document.documentElement.append(element);
+  return element;
+}
+
+export const showCover = () => overlay("agama-demo-cover", "Preparing the demo…");
+
+export const showError = (title: string, text: string) => overlay("agama-demo-error", title, text);
+
+// Registers the worker and, if the page is not controlled yet, waits until it takes control and
+// reloads the page (only the first visit, a hard reload bypasses the worker as well).
+// The messages from the worker are passed to the callback.
+export async function ensureServiceWorker(buildId: string, onMessage: (m: WorkerMessage) => void) {
+  if (!("serviceWorker" in navigator)) {
+    showError(
+      "This demo needs Service Workers",
+      "Your browser does not support them or they are disabled (for example in a private window). " +
+        "The demo also needs a secure connection (https:// or localhost)."
+    );
+    return;
+  }
+
+  const container = navigator.serviceWorker;
+  container.addEventListener("message", (event) => onMessage(event.data as WorkerMessage));
+  container.startMessages();
+
+  const controlled = !!container.controller;
+  if (controlled) {
+    storage.remove(RELOAD_FLAG);
+  } else {
+    if (storage.get(RELOAD_FLAG)) {
+      showError(
+        "The demo could not be started",
+        "The Service Worker did not take control of the page. Please reload the page."
+      );
+      return;
+    }
+
+    showCover();
+    // Only a page which was not controlled reloads: when a new version of the worker replaces
+    // the old one in the middle of a session the page must stay as it is.
+    container.addEventListener(
+      "controllerchange",
+      () => {
+        storage.set(RELOAD_FLAG);
+        location.reload();
+      },
+      { once: true }
+    );
+  }
+
+  try {
+    const registration = await container.register(
+      new URL(`sw.js?v=${encodeURIComponent(buildId)}`, document.baseURI).toString()
+    );
+
+    if (!controlled) {
+      // After a hard reload the worker is already active but does not control the page. A worker
+      // which is just installed claims the pages by itself after activation.
+      const worker = registration.active ?? registration.waiting ?? registration.installing;
+      const claim = () => worker?.postMessage({ type: "claim" });
+      if (worker?.state === "activated") claim();
+      else worker?.addEventListener("statechange", () => worker.state === "activated" && claim());
+    }
+  } catch (error) {
+    document.getElementById("agama-demo-cover")?.remove();
+    showError("The demo could not be started", `The Service Worker failed to start: ${error}`);
+  }
+}

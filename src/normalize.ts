@@ -15,6 +15,13 @@ import { canonicalize } from "./canonical.js";
 // number of replacements by rule name
 export type Report = Record<string, number>;
 
+// a recorded response by its API path; the optional group is the dump file
+export interface DumpFile {
+  name: string;
+  data: any;
+  group?: string;
+}
+
 export const FAKE_CPU = "Demo CPU @ 3.00GHz";
 export const FAKE_MODEL = "Demo Computer";
 // The disks are named DISK1, DISK2, ... in the order of appearance. The name replaces the vendor,
@@ -161,7 +168,7 @@ export class Normalizer {
   // data is canonicalized first and the result is the new data (the input is not modified).
   // The optional "group" identifies the dump file, the files with the same group are one consistent
   // snapshot of the system (the storage identifiers are numbered separately for each group).
-  normalizeAll<T extends { name: string; data: any; group?: string }>(files: T[]): T[] {
+  normalizeAll(files: DumpFile[]): DumpFile[] {
     const canonical = files.map((f) => ({ ...f, data: canonicalize(f.data) }));
 
     // identify and number the disks, it needs the original udev ids, so it must run before
@@ -540,7 +547,7 @@ export class Normalizer {
 
 // Convenience function: normalize the files with a new normalizer, resolves to the new data and
 // the report.
-export function normalize<T extends { name: string; data: any; group?: string }>(files: T[]) {
+export function normalize(files: DumpFile[]) {
   const normalizer = new Normalizer();
   const result = normalizer.normalizeAll(files);
   return { files: result, report: normalizer.report };
