@@ -1,0 +1,20 @@
+{
+  "welcomeTitle": "Welcome to the Agama demo",
+  "intro": "This is an online demo of the Agama web interface, the installer of openSUSE and SUSE Linux. You can click around and explore it as if you were installing a system.",
+  "limitationsTitle": "Please note",
+  "limitations": [
+    "It is read-only: the data comes from a recording of a real Agama installer and your changes are not saved.",
+    "The language of the interface is the only setting you can change.",
+    "No installation is started and nothing is installed on your computer.",
+    "The terminal is not available."
+  ],
+  "languageLabel": "Language of the installer",
+  "privacy": "This demo stores your language and display preferences only in your browser; nothing is sent anywhere.",
+  "learnMore": "Learn more about Agama",
+  "continue": "Continue",
+  "badge": "Demo – read-only",
+  "badgeLabel": "Demo – read-only. Show the information about the demo",
+  "toastTitle": "This is a demo, the change was not saved.",
+  "toastDisable": "Do not show again",
+  "toastClose": "Close the message"
+}

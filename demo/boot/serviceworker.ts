@@ -76,15 +76,19 @@ export const showError = (title: string, text: string) => overlay("agama-demo-er
 
 // Registers the worker and, if the page is not controlled yet, waits until it takes control and
 // reloads the page (only the first visit, a hard reload bypasses the worker as well).
-// The messages from the worker are passed to the callback.
-export async function ensureServiceWorker(buildId: string, onMessage: (m: WorkerMessage) => void) {
+// The messages from the worker are passed to the callback. Resolves to true if the page is
+// controlled by the worker now, false if it is not (it is going to be reloaded, or it failed).
+export async function ensureServiceWorker(
+  buildId: string,
+  onMessage: (m: WorkerMessage) => void
+): Promise<boolean> {
   if (!("serviceWorker" in navigator)) {
     showError(
       "This demo needs Service Workers",
       "Your browser does not support them or they are disabled (for example in a private window). " +
         "The demo also needs a secure connection (https:// or localhost)."
     );
-    return;
+    return false;
   }
 
   const container = navigator.serviceWorker;
@@ -100,7 +104,7 @@ export async function ensureServiceWorker(buildId: string, onMessage: (m: Worker
         "The demo could not be started",
         "The Service Worker did not take control of the page. Please reload the page."
       );
-      return;
+      return false;
     }
 
     showCover();
@@ -132,5 +136,8 @@ export async function ensureServiceWorker(buildId: string, onMessage: (m: Worker
   } catch (error) {
     document.getElementById("agama-demo-cover")?.remove();
     showError("The demo could not be started", `The Service Worker failed to start: ${error}`);
+    return false;
   }
+
+  return controlled;
 }

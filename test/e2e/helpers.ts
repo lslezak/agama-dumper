@@ -121,7 +121,11 @@ export interface Visit {
 export async function visit(
   browser: Browser,
   url: string,
-  { locale = "en-US", hash = "" } = {}
+  {
+    locale = "en-US",
+    hash = "",
+    welcome = "dismiss",
+  }: { locale?: string; hash?: string; welcome?: "dismiss" | "keep" } = {}
 ): Promise<Visit> {
   const context = await browser.newContext({ locale, viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
@@ -134,6 +138,15 @@ export async function visit(
 
   await page.goto(url + (hash ? `#${hash}` : ""));
   await rendered(page);
+
+  // The welcome dialog is shown on the first visit. An open dialog hides the Agama UI from the
+  // tests (and from the keyboard), so it is closed unless the test is about the dialog.
+  const dialog = page.getByRole("dialog", { name: "Welcome to the Agama demo" });
+  await dialog.waitFor({ timeout: 15000 });
+  if (welcome === "dismiss") {
+    await dialog.getByRole("button", { name: "Continue" }).click();
+    await dialog.waitFor({ state: "hidden" });
+  }
 
   const text = async () =>
     (await page.evaluate(() => document.getElementById("root")!.innerText)).replace(/\s+/g, " ");

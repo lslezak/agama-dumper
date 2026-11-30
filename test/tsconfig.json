@@ -6,9 +6,19 @@
     "noEmit": true,
     "skipLibCheck": true,
     "types": ["node"],
-    "lib": ["ES2022", "DOM"]
+    "lib": ["ES2022", "DOM"],
+    "resolveJsonModule": true
   },
-  "include": ["*.ts", "../src/**/*.ts", "../demo/shared/**/*.ts", "../demo/sw/**/*.ts", "e2e/*.ts"],
+  "include": [
+    "*.ts",
+    "../src/**/*.ts",
+    "../demo/shared/**/*.ts",
+    "../demo/sw/**/*.ts",
+    "e2e/*.ts",
+    "../demo/ui/logic.ts",
+    "../demo/ui/messages.ts",
+    "../demo/messages/*.json"
+  ],
   "exclude": [
     "../src/agama-dumper.ts",
     "../src/agama-vm.ts",

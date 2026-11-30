@@ -3,7 +3,7 @@
 import { program } from "commander";
 
 import { warn } from "./log.js";
-import { assemble, buildDemo, watchDemo } from "./assemble.js";
+import { assemble, buildDemo, typecheckUi, watchDemo } from "./assemble.js";
 import { PATCHES } from "./patches/index.js";
 import { applyPatches, checkPatches, revertPatches } from "./patching.js";
 import type { PatchResult } from "./patching.js";
@@ -50,26 +50,41 @@ program
 
 program
   .command("check")
-  .description("Check that the patches can be applied to the Agama web UI sources")
+  .description(
+    "Check that the patches can be applied to the Agama web UI sources and that the demo UI " +
+      "fits the React and PatternFly of that Agama version"
+  )
   .option(...webOption)
   .action((options) =>
     run(() => {
       const results = checkPatches(options.web, PATCHES);
       print(results);
-      if (results.some((r) => r.state === "fails")) process.exit(1);
+      let failed = results.some((r) => r.state === "fails");
+
+      const problems = typecheckUi(options.web);
+      if (problems.length > 0) {
+        warn("The demo UI does not fit the Agama web UI dependencies:");
+        problems.forEach((line) => warn(`  ${line}`));
+        failed = true;
+      } else {
+        warn("The demo UI fits the Agama web UI dependencies");
+      }
+
+      if (failed) process.exit(1);
     })()
   );
 
 program
   .command("build-demo")
   .description("Bundle only the demo code, for development")
+  .option(...webOption)
   .option("-o, --out <dir>", "Output directory", "build/demo")
   .option("--watch", "Rebuild when the sources change")
   .action((options) =>
     run(async () => {
-      if (options.watch) return watchDemo(options.out);
+      if (options.watch) return watchDemo(options.web, options.out);
 
-      for (const { file, content } of await buildDemo()) {
+      for (const { file, content } of await buildDemo(options.web)) {
         const target = path.join(options.out, file);
         fs.mkdirSync(path.dirname(target), { recursive: true });
         fs.writeFileSync(target, content);

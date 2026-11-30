@@ -1,5 +1,7 @@
 import crypto from "node:crypto";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { build, context } from "esbuild";
 import type { BuildOptions } from "esbuild";
@@ -19,14 +21,42 @@ const BOOT_SCRIPT = new RegExp(`<script src="demo/boot\\.js\\?v=${BUILD_PLACEHOL
 // A file in the output directory marks it as created by this tool, so it is safe to replace it.
 const SITE_MARKER = ".agama-demo-site";
 
-// the bundles: the entry point and the file in the output directory
-const BUNDLES = [
+// The bundles: the entry point and the file in the output directory.
+interface Bundle {
+  entry: string;
+  file: string;
+  // the demo UI uses React and PatternFly from the Agama checkout, the other bundles have no
+  // dependencies
+  ui?: boolean;
+}
+
+const BUNDLES: Bundle[] = [
   { entry: "boot.ts", file: "demo/boot.js" },
   // must be in the root: the scope of a worker is the directory it is served from
   { entry: "sw/sw.ts", file: "sw.js" },
+  // it also creates demo/ui.css (the styles of the PatternFly components)
+  { entry: "ui/index.tsx", file: "demo/ui.js", ui: true },
 ];
 
-function bundleOptions(entry: string): BuildOptions {
+// the directory with the packages of the Agama web UI
+function agamaModules(web: string): string {
+  const modules = path.join(web, "node_modules");
+  if (
+    !fs.existsSync(path.join(modules, "react")) ||
+    !fs.existsSync(path.join(modules, "@patternfly"))
+  ) {
+    throw new Error(
+      `React and PatternFly were not found in ${modules}. The demo UI uses the packages of the ` +
+        `Agama web UI, install them first (cd ${web} && npm ci)`
+    );
+  }
+  return modules;
+}
+
+// where the (not written) output is, only to find out the file names
+const VIRTUAL_OUT = path.join(path.sep, "agama-demo-out");
+
+function bundleOptions({ entry, file, ui }: Bundle, web: string): BuildOptions {
   return {
     entryPoints: [path.join(DEMO_DIR, entry)],
     bundle: true,
@@ -36,6 +66,13 @@ function bundleOptions(entry: string): BuildOptions {
     minify: true,
     legalComments: "none",
     logLevel: "warning",
+    outfile: path.join(VIRTUAL_OUT, file),
+    ...(ui && {
+      jsx: "automatic",
+      // the packages of the Agama web UI, so the demo UI has the same React and PatternFly
+      nodePaths: [agamaModules(web)],
+      define: { "process.env.NODE_ENV": '"production"' },
+    }),
   };
 }
 
@@ -45,14 +82,17 @@ export interface BuiltFile {
   content: Buffer;
 }
 
-// bundle the demo code, resolves to the files
-export async function buildDemo(): Promise<BuiltFile[]> {
+// bundle the demo code, resolves to the files (the UI bundle has two: the code and the styles)
+export async function buildDemo(web: string): Promise<BuiltFile[]> {
   const files: BuiltFile[] = [];
 
-  for (const { entry, file } of BUNDLES) {
-    const result = await build({ ...bundleOptions(entry), write: false, outfile: file });
+  for (const bundle of BUNDLES) {
+    const result = await build({ ...bundleOptions(bundle, web), write: false });
     for (const output of result.outputFiles) {
-      files.push({ file, content: Buffer.from(output.contents) });
+      files.push({
+        file: path.relative(VIRTUAL_OUT, output.path).split(path.sep).join("/"),
+        content: Buffer.from(output.contents),
+      });
     }
   }
 
@@ -60,12 +100,44 @@ export async function buildDemo(): Promise<BuiltFile[]> {
 }
 
 // bundle the demo code into a directory and rebuild it when the sources change
-export async function watchDemo(outDir: string) {
-  for (const { entry, file } of BUNDLES) {
-    const ctx = await context({ ...bundleOptions(entry), outfile: path.join(outDir, file) });
+export async function watchDemo(web: string, outDir: string) {
+  for (const bundle of BUNDLES) {
+    const options = bundleOptions(bundle, web);
+    const ctx = await context({ ...options, outfile: path.join(outDir, bundle.file) });
     await ctx.watch();
-    warn(`Watching ${entry}, writing ${path.join(outDir, file)}`);
+    warn(`Watching ${bundle.entry}, writing ${path.join(outDir, bundle.file)}`);
   }
+}
+
+// the TypeScript compiler of this project (the "exports" of the package do not allow to resolve the
+// file directly)
+function tscPath(): string {
+  const root = path.dirname(require.resolve("typescript/package.json"));
+  return path.join(root, "bin", "tsc");
+}
+
+// Type checks the demo UI against the React and PatternFly of the Agama checkout. A new Agama
+// release can change their API, this finds it. Resolves to the problems found (empty if none).
+export function typecheckUi(web: string): string[] {
+  const modules = path.resolve(agamaModules(web));
+  const config = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "agama-demo-")), "tsconfig.json");
+
+  fs.writeFileSync(
+    config,
+    JSON.stringify({
+      extends: path.join(DEMO_DIR, "tsconfig.ui.json"),
+      compilerOptions: { paths: { "*": [`${modules}/@types/*`, `${modules}/*`] } },
+      include: [path.join(DEMO_DIR, "ui/**/*"), path.join(DEMO_DIR, "shared/**/*")],
+    })
+  );
+
+  const result = spawnSync(process.execPath, [tscPath(), "-p", config], {
+    encoding: "utf-8",
+  });
+  fs.rmSync(path.dirname(config), { recursive: true, force: true });
+
+  if (result.status === 0) return [];
+  return `${result.stdout}${result.stderr}`.split("\n").filter((line) => line.trim() !== "");
 }
 
 // one dataset: a directory with meta.json, dump.json and dump-<language>.json
@@ -149,7 +221,7 @@ export async function assemble({ web, data, out }: AssembleOptions) {
   const ids = datasets.map((d) => d.id);
   if (new Set(ids).size !== ids.length) throw new Error(`Duplicate dataset ids: ${ids.join(", ")}`);
 
-  const built = await buildDemo();
+  const built = await buildDemo(web);
 
   // The build id changes with every change of the demo code or the data, it is used to refresh the
   // files cached by the browser and by the Service Worker.

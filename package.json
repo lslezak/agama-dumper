@@ -11,7 +11,7 @@
     "format": "prettier --write src",
     "clean": "rm -rf dist/*",
     "test": "tsx --test test/*.test.ts",
-    "check": "tsc --noEmit -p . && tsc --noEmit -p demo/tsconfig.worker.json && tsc --noEmit -p demo/tsconfig.page.json && tsc --noEmit -p test",
+    "check": "tsc --noEmit -p . && tsc --noEmit -p demo/tsconfig.worker.json && tsc --noEmit -p demo/tsconfig.page.json && tsc --noEmit -p demo/tsconfig.ui.json && tsc --noEmit -p test",
     "demo": "tsx src/agama-demo.ts",
     "test:e2e": "tsx --test test/e2e/*.test.ts"
   },

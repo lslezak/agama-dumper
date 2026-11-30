@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { assemble, buildDemo, readDataset } from "../src/assemble.js";
+import { assemble, buildDemo, readDataset, typecheckUi } from "../src/assemble.js";
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "agama-assemble-test-"));
 const write = (file: string, content: string) => {
@@ -14,9 +14,17 @@ const write = (file: string, content: string) => {
 // the index.html as the Agama build produces it: minified, the comments are gone
 const INDEX = `<!doctype html><html lang="en"><head><script src="demo/boot.js?v=__AGAMA_DEMO_BUILD__"></script><title>Agama</title></head><body><div id="root"></div><script type="module" src="./index.js"></script></body></html>`;
 
-// a fake web directory with the build output
+// The demo UI uses React and PatternFly of the Agama web UI. The tests need the checkout with the
+// installed packages, without it the tests which build the UI are skipped.
+const AGAMA_WEB = path.join(process.cwd(), "agama", "web");
+const HAS_AGAMA = fs.existsSync(path.join(AGAMA_WEB, "node_modules", "react"));
+const needsAgama = { skip: HAS_AGAMA ? false : "the Agama web UI dependencies are not installed" };
+
+// a fake web directory with the build output and the packages of the real Agama web UI
 function web(index = INDEX) {
   const dir = tmp();
+  if (HAS_AGAMA)
+    fs.symlinkSync(path.join(AGAMA_WEB, "node_modules"), path.join(dir, "node_modules"));
   write(path.join(dir, "dist", "index.html"), index);
   write(path.join(dir, "dist", "index.html.gz"), "stale compressed index");
   write(path.join(dir, "dist", "index.js"), "console.log(1)");
@@ -42,13 +50,15 @@ function dataset(
 
 const read = (...parts: string[]) => fs.readFileSync(path.join(...parts), "utf-8");
 
-test("the site is assembled from the build, the demo code and the data", async () => {
+test("the site is assembled from the build, the demo code and the data", needsAgama, async () => {
   const out = path.join(tmp(), "site");
   const result = await assemble({ web: web(), data: [dataset()], out });
 
   // the layout: the worker in the root (its scope), the rest in demo/
   assert.ok(fs.existsSync(path.join(out, "sw.js")));
   assert.ok(fs.existsSync(path.join(out, "demo", "boot.js")));
+  assert.ok(fs.existsSync(path.join(out, "demo", "ui.js")));
+  assert.ok(fs.existsSync(path.join(out, "demo", "ui.css")));
   assert.ok(fs.existsSync(path.join(out, "index.js")));
   assert.ok(fs.existsSync(path.join(out, "languages.json")));
 
@@ -70,54 +80,80 @@ test("the site is assembled from the build, the demo code and the data", async (
   assert.match(result.buildId, /^[0-9a-f]{12}$/);
 });
 
-test("the data files are compact JSON", async () => {
+test("the data files are compact JSON", needsAgama, async () => {
   const out = path.join(tmp(), "site");
   await assemble({ web: web(), data: [dataset()], out });
   const file = read(out, "demo", "data", "tumbleweed", "dump-de-DE.json");
   assert.equal(file, '{"/api/system":{"language":"de-DE"}}');
 });
 
-test("the stale pre-compressed index.html is removed, the other files are kept", async () => {
-  const out = path.join(tmp(), "site");
-  await assemble({ web: web(), data: [dataset()], out });
-  assert.ok(!fs.existsSync(path.join(out, "index.html.gz")));
-  assert.ok(fs.existsSync(path.join(out, "index.js.gz")));
-});
-
-test("the bundles are classic scripts without imports", async () => {
-  const files = await buildDemo();
-  const names = files.map((f) => f.file).sort();
-  assert.deepEqual(names, ["demo/boot.js", "sw.js"]);
-
-  for (const { file, content } of files) {
-    const text = content.toString();
-    assert.ok(!/^\s*(import|export)\s/m.test(text), `${file} is a module`);
-    assert.ok(!/require\(/.test(text), `${file} uses require`);
+test(
+  "the stale pre-compressed index.html is removed, the other files are kept",
+  needsAgama,
+  async () => {
+    const out = path.join(tmp(), "site");
+    await assemble({ web: web(), data: [dataset()], out });
+    assert.ok(!fs.existsSync(path.join(out, "index.html.gz")));
+    assert.ok(fs.existsSync(path.join(out, "index.js.gz")));
   }
-  // the worker has the fetch handler, the page script replaces the WebSocket
-  assert.match(files.find((f) => f.file === "sw.js")!.content.toString(), /fetch/);
-  assert.match(files.find((f) => f.file === "demo/boot.js")!.content.toString(), /WebSocket/);
-  // small, no framework in them
-  for (const { file, content } of files)
-    assert.ok(content.length < 30_000, `${file}: ${content.length} bytes`);
+);
+
+test(
+  "the bundles are classic scripts, the page and worker scripts are small",
+  needsAgama,
+  async () => {
+    const files = await buildDemo(AGAMA_WEB);
+    const names = files.map((f) => f.file).sort();
+    assert.deepEqual(names, ["demo/boot.js", "demo/ui.css", "demo/ui.js", "sw.js"]);
+
+    for (const { file, content } of files.filter((f) => f.file.endsWith(".js"))) {
+      const text = content.toString();
+      assert.ok(!/^\s*(import|export)\s/m.test(text), `${file} is a module`);
+      assert.ok(!/require\(/.test(text), `${file} uses require`);
+    }
+    const text = (file: string) => files.find((f) => f.file === file)!.content.toString();
+    // the worker has the fetch handler, the page script replaces the WebSocket
+    assert.match(text("sw.js"), /fetch/);
+    assert.match(text("demo/boot.js"), /WebSocket/);
+
+    // the scripts which run on every page view have no framework in them
+    for (const file of ["demo/boot.js", "sw.js"]) assert.ok(text(file).length < 30_000, `${file}`);
+    // the UI uses React, but only the PatternFly components it needs (not the 1.3 MB of all of them)
+    assert.match(text("demo/ui.js"), /agama-demo-root/);
+    assert.ok(text("demo/ui.css").length < 400_000, `ui.css ${text("demo/ui.css").length} bytes`);
+  }
+);
+
+test("the demo UI gets React and PatternFly from the Agama checkout", needsAgama, async () => {
+  // the UI would not build without the packages of the Agama web UI
+  await assert.rejects(buildDemo(tmp()), /React and PatternFly were not found/);
+  await assert.rejects(buildDemo(tmp()), /npm ci/);
 });
 
-test("the build id depends on the data and is the same for the same input", async () => {
-  const w = web();
-  const data = dataset();
-  const one = await assemble({ web: w, data: [data], out: path.join(tmp(), "a") });
-  const two = await assemble({ web: w, data: [data], out: path.join(tmp(), "b") });
-  assert.equal(one.buildId, two.buildId);
-
-  write(
-    path.join(data, "dump-de-DE.json"),
-    JSON.stringify({ "/api/system": { language: "changed" } })
-  );
-  const three = await assemble({ web: w, data: [data], out: path.join(tmp(), "c") });
-  assert.notEqual(three.buildId, one.buildId);
+test("the demo UI fits the PatternFly of the checkout", needsAgama, () => {
+  assert.deepEqual(typecheckUi(AGAMA_WEB), []);
 });
 
-test("several datasets: the first one is the default", async () => {
+test(
+  "the build id depends on the data and is the same for the same input",
+  needsAgama,
+  async () => {
+    const w = web();
+    const data = dataset();
+    const one = await assemble({ web: w, data: [data], out: path.join(tmp(), "a") });
+    const two = await assemble({ web: w, data: [data], out: path.join(tmp(), "b") });
+    assert.equal(one.buildId, two.buildId);
+
+    write(
+      path.join(data, "dump-de-DE.json"),
+      JSON.stringify({ "/api/system": { language: "changed" } })
+    );
+    const three = await assemble({ web: w, data: [data], out: path.join(tmp(), "c") });
+    assert.notEqual(three.buildId, one.buildId);
+  }
+);
+
+test("several datasets: the first one is the default", needsAgama, async () => {
   const out = path.join(tmp(), "site");
   await assemble({ web: web(), data: [dataset("sles", ["en-US"]), dataset("tumbleweed")], out });
   const index = JSON.parse(read(out, "demo", "data", "index.json"));
@@ -151,7 +187,7 @@ test("a directory which was not created by agama-demo is not replaced", async ()
   assert.equal(read(out, "precious.txt"), "do not delete");
 });
 
-test("the output of a previous run and an empty directory are replaced", async () => {
+test("the output of a previous run and an empty directory are replaced", needsAgama, async () => {
   const w = web();
   const data = dataset();
   const out = path.join(tmp(), "site");

@@ -29,5 +29,27 @@ function onMessage(message: WorkerMessage) {
   window.dispatchEvent(new CustomEvent("agama-demo:message", { detail: message }));
 }
 
-// 3. The Service Worker must control the page
-ensureServiceWorker(buildId, onMessage);
+// 3. The demo UI (the welcome dialog, the badge and the messages) is loaded after the Service Worker
+// controls the page, it is a separate file so it does not delay the Agama UI. A page which is not
+// controlled is reloaded, the UI is loaded after that.
+function loadUi() {
+  const base = script?.src || new URL("demo/boot.js", document.baseURI).toString();
+  const version = encodeURIComponent(buildId);
+
+  const style = document.createElement("link");
+  style.rel = "stylesheet";
+  style.href = new URL(`ui.css?v=${version}`, base).toString();
+
+  const code = document.createElement("script");
+  code.src = new URL(`ui.js?v=${version}`, base).toString();
+
+  document.head.append(style, code);
+}
+
+// 4. The Service Worker must control the page
+ensureServiceWorker(buildId, onMessage).then((controlled) => {
+  if (!controlled) return;
+  // the UI needs the <body>
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadUi);
+  else loadUi();
+});
