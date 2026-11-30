@@ -9,7 +9,8 @@
     "watch": "tsc --watch",
     "start": "tsx src/agama-dumper.ts",
     "format": "prettier --write src",
-    "clean": "rm -rf dist/*"
+    "clean": "rm -rf dist/*",
+    "test": "tsx --test test/*.test.ts"
   },
   "files": [
     "dist"

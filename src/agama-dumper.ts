@@ -1,14 +1,19 @@
 #! /usr/bin/env node
 
 import path from "node:path";
-import os from "node:os";
-import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import https from "node:https";
 
 import { program } from "commander";
 import { question } from "readline-sync";
+
+import { warn } from "./log.js";
+import { canonicalJson } from "./canonical.js";
+import { normalizeDumps } from "./normalize.js";
+import { readOpenAPI, openAPIInfo } from "./openapi.js";
+import { PRIVATE_ENDPOINTS } from "./private-endpoints.js";
+import { isIdle, waitForIdle } from "./idle.js";
 
 // the default OpenAPI specification
 const DEFAULT_API_URL = "https://agama-project.github.io/openapi/nightly/openapi-full.json";
@@ -18,13 +23,25 @@ program
   .description("Dump the current Agama REST API data")
   .option(
     "-a, --api <dir|url>",
-    "Agama OpenAPI specification: a directory with *.json files or an URL of a JSON file (downloaded files are cached for 1 hour)",
+    "Agama OpenAPI specification: a JSON file, a directory with *.json files or an URL of a JSON file (downloaded files are cached for 1 hour)",
     DEFAULT_API_URL
   )
   .option("-d, --debug", "Enable debugging")
   .option("-u, --url <url>", "Agama server URL", "https://agama.local")
   .option("-p, --password <password>", "Agama login password")
-  .option("-o, --output <dir>", "Output directory for the dump files", "dump");
+  .option(
+    "-o, --output <dir>",
+    "Output directory for the dump files, one directory is one dataset",
+    "dump/tumbleweed"
+  )
+  .option(
+    "--id <id>",
+    "Dataset identifier stored in meta.json (default: the output directory name)"
+  )
+  .option(
+    "--title <text>",
+    "Dataset title stored in meta.json (default: the selected product name)"
+  );
 
 program.parse();
 const options = program.opts();
@@ -36,12 +53,6 @@ if (!options.password) {
     hideEchoBack: true,
     mask: "",
   });
-}
-
-// print a warning on stderr
-function warn(msg: string) {
-  process.stderr.write(msg);
-  process.stderr.write("\n");
 }
 
 // helper function, login to Agama, resolves to the Agama authentication token
@@ -147,6 +158,8 @@ function sanityCheck(data: any) {
     warn(
       "WARNING: No product is selected, some settings (storage, software) depend on selected product."
     );
+  } else if (data["/api/private/storage_model"] === null) {
+    warn("WARNING: No storage model, the storage pages of the web UI will not work in the demo.");
   }
 }
 
@@ -227,6 +240,13 @@ function switchLanguage(url: string, token: string, language: string) {
   return runAction(url, token, { configureL10n: { locale: language } });
 }
 
+// wait until Agama has finished all running calculations, see waitForIdle()
+const waitUntilIdle = (url: string, token: string) =>
+  waitForIdle(() => api(url + "/api/status", token));
+
+// how many times is a language recorded again if Agama became busy while downloading
+const MAX_RECORD_ATTEMPTS = 3;
+
 // download the translated paths for all supported languages, resolves to an object
 // with the data for each language
 async function localizedPaths(
@@ -257,17 +277,31 @@ async function localizedPaths(
       warn("Switching UI language to " + uiLanguage);
       await switchLanguage(url, token, uiLanguage);
 
-      const langData: any = {};
-      result[language] = langData;
+      for (let attempt = 1; ; attempt++) {
+        // changing the language triggers a new calculation (e.g. the software proposal)
+        await waitUntilIdle(url, token);
 
-      for (const localizedPath of localized) {
-        await apiDownload(url, localizedPath, token, langData);
-      }
-
-      for (const template of localizedTemplates) {
-        for (const expanded of expandPath(template, langData)) {
-          await apiDownload(url, expanded, token, langData);
+        const langData: any = {};
+        for (const localizedPath of localized) {
+          await apiDownload(url, localizedPath, token, langData);
         }
+
+        for (const template of localizedTemplates) {
+          for (const expanded of expandPath(template, langData)) {
+            await apiDownload(url, expanded, token, langData);
+          }
+        }
+
+        // Agama must not have started another calculation while downloading
+        if (isIdle(await api(url + "/api/status", token))) {
+          result[language] = langData;
+          break;
+        }
+
+        if (attempt >= MAX_RECORD_ATTEMPTS) {
+          throw new Error(`Agama was busy while recording ${uiLanguage}, giving up`);
+        }
+        warn(`Agama became busy while recording ${uiLanguage}, recording it again`);
       }
     }
   } finally {
@@ -287,82 +321,54 @@ async function localizedPaths(
   return result;
 }
 
-// save the data as a pretty printed JSON file (2 spaces indentation)
+// save the data as a canonical JSON file (sorted keys, 2 spaces indentation)
 function saveJson(file: string, data: any) {
   warn(`Writing ${file}`);
-  fs.writeFileSync(file, JSON.stringify(data, null, 2));
+  fs.writeFileSync(file, canonicalJson(data));
 }
 
-// how long is the downloaded OpenAPI file valid
-const CACHE_MAX_AGE_MS = 60 * 60 * 1000;
-
-// download the OpenAPI file from an URL, use a local cache, resolves to the local file name
-async function cachedDownload(apiUrl: string): Promise<string> {
-  const cacheHome = process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache");
-  const cacheDir = path.join(cacheHome, "agama-dumper");
-  const hash = crypto.createHash("sha256").update(apiUrl).digest("hex").slice(0, 16);
-  const cacheFile = path.join(cacheDir, `${hash}.json`);
-
-  let stat: fs.Stats | undefined;
-  try {
-    stat = fs.statSync(cacheFile);
-  } catch {
-    // not cached yet
-  }
-
-  if (stat && Date.now() - stat.mtimeMs < CACHE_MAX_AGE_MS) {
-    warn(`Using cached ${apiUrl} (${cacheFile})`);
-    return cacheFile;
-  }
-
-  warn(`Downloading ${apiUrl}`);
-  try {
-    const res = await fetch(apiUrl);
-    if (!res.ok) throw new Error(`HTTP code ${res.status}`);
-    const body = await res.text();
-    // check that it is a valid JSON before caching it
-    JSON.parse(body);
-
-    fs.mkdirSync(cacheDir, { recursive: true });
-    // write atomically, do not leave a partial file in the cache
-    const tmpFile = `${cacheFile}.${process.pid}.tmp`;
-    fs.writeFileSync(tmpFile, body);
-    fs.renameSync(tmpFile, cacheFile);
-    return cacheFile;
-  } catch (error) {
-    if (stat) {
-      warn(`WARNING: Download of ${apiUrl} failed (${error}), using the outdated cache`);
-      return cacheFile;
-    }
-    throw new Error(`Cannot download ${apiUrl}: ${error}`);
-  }
+// the language tag used by the web UI ("en-US") from the locale used by the API ("en_US.UTF-8")
+function languageFromLocale(locale: string | undefined): string | undefined {
+  return locale?.split(".")[0].replace("_", "-");
 }
 
-// returns the list of OpenAPI files to read
-async function openAPIFiles(source: string): Promise<string[]> {
-  if (/^https?:\/\//.test(source)) {
-    return [await cachedDownload(source)];
-  }
-  // sort the files to get a stable output
-  return fs
-    .globSync("*.json", { cwd: source })
-    .sort()
-    .map((f) => path.join(source, f));
+// the rules which are expected to match in a recording from a VM, a rule which matches nothing is
+// reported (the Agama data format might have changed)
+const EXPECTED_NORMALIZATIONS = [
+  "hardware.cpu",
+  "hardware.model",
+  "macAddress",
+  "udevIds",
+  "ip.addresses",
+  "storage.sid",
+  "drive.model",
+];
+
+// the title of the dataset: the name of the selected product
+function defaultTitle(data: any, language: any, id: string): string {
+  const productId = data["/api/config"]?.product?.id;
+  const product = language?.["/api/system"]?.products?.find((p: any) => p.id === productId);
+  return product?.name || productId || id;
 }
 
-async function readOpenAPI(source: string, baseUrl: string, password: string, outputDir: string) {
+async function dump(source: string, baseUrl: string, password: string, outputDir: string) {
   // remove trailing slashes to avoid double slashes in the requests
   const url = baseUrl.replace(/\/+$/, "");
   const token = await login(url, password);
-  const files = await openAPIFiles(source);
+  const { files, documents } = await readOpenAPI(source);
+  // do not record the data while Agama is calculating something
+  await waitUntilIdle(url, token);
   const data: any = {};
   // paths with translated data, downloaded separately for each language
   const localized: string[] = [];
   // the same, but paths with parameters
   const localizedTemplates: string[] = [];
 
-  for (const file of files) {
-    const apiData = JSON.parse(fs.readFileSync(file, "utf-8"));
+  // the language active at the start, the language independent data is recorded in this language
+  const system = await api(url + "/api/system", token);
+  const defaultLanguage = languageFromLocale(system?.l10n?.locale);
+
+  for (const apiData of documents) {
     const paths = apiData.paths || {};
     for (const name in paths) {
       if (!paths[name].get) continue;
@@ -385,24 +391,70 @@ async function readOpenAPI(source: string, baseUrl: string, password: string, ou
     }
   }
 
-  const translated = await localizedPaths(url, token, localized, localizedTemplates);
-
-  fs.mkdirSync(outputDir, { recursive: true });
-  saveJson(path.join(outputDir, "dump.json"), data);
-
-  for (const language in translated) {
-    // the language comes from the server, do not allow path separators in the file name
-    const safeName = language.replace(/[^A-Za-z0-9_-]/g, "_");
-    saveJson(path.join(outputDir, `dump-${safeName}.json`), translated[language]);
+  // the endpoints which are not in the OpenAPI specification
+  for (const endpoint of PRIVATE_ENDPOINTS) {
+    if (endpoint.localized) {
+      localized.push(endpoint.path);
+    } else {
+      await apiDownload(url, endpoint.path, token, data);
+    }
   }
 
-  sanityCheck(data);
+  const translated = await localizedPaths(url, token, localized, localizedTemplates);
+
+  // normalize the machine specific values, process the files in a stable order
+  const languages = Object.keys(translated).sort();
+  const dumps: Record<string, any> = { "dump.json": data };
+  for (const language of languages) {
+    // the language comes from the server, do not allow path separators in the file name
+    const safeName = language.replace(/[^A-Za-z0-9_-]/g, "_");
+    dumps[`dump-${safeName}.json`] = translated[language];
+  }
+
+  const normalized = normalizeDumps(dumps);
+  for (const [rule, count] of Object.entries(normalized.report).sort()) {
+    warn(`Normalized ${rule}: ${count} replacement(s)`);
+  }
+  for (const rule of EXPECTED_NORMALIZATIONS) {
+    if (!normalized.report[rule]) warn(`WARNING: the normalization rule "${rule}" did not match`);
+  }
+
+  const id = options.id || path.basename(path.resolve(outputDir));
+  const meta = {
+    id,
+    title:
+      options.title ||
+      defaultTitle(
+        normalized.dumps["dump.json"],
+        normalized.dumps[`dump-${defaultLanguage}.json`],
+        id
+      ),
+    defaultLanguage,
+    openapi: openAPIInfo(source, documents),
+    languages,
+  };
+
+  // never write a recording of a busy Agama (this should not happen, see waitForIdle())
+  const busy = Object.keys(normalized.dumps).filter(
+    (name) => !isIdle(normalized.dumps[name]["/api/status"])
+  );
+  if (busy.length > 0) {
+    throw new Error(`The recorded data is incomplete, Agama was busy: ${busy.join(", ")}`);
+  }
+
+  fs.mkdirSync(outputDir, { recursive: true });
+  for (const name of Object.keys(normalized.dumps)) {
+    saveJson(path.join(outputDir, name), normalized.dumps[name]);
+  }
+  saveJson(path.join(outputDir, "meta.json"), meta);
+
+  sanityCheck(normalized.dumps["dump.json"]);
 }
 
 // await cannot be used at the top level, define an anonymous async function and execute it
 (async () => {
   try {
-    await readOpenAPI(options.api, options.url, options.password, options.output);
+    await dump(options.api, options.url, options.password, options.output);
   } catch (error) {
     warn(String(error));
     if (options.debug) {
