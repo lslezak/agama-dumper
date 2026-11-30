@@ -1,0 +1,6689 @@
+{
+  "/api/issues": [
+    {
+      "class": "noAuth",
+      "description": "必须定义一个用户、设置 root 口令或配置 SSH 公钥",
+      "scope": "users"
+    }
+  ],
+  "/api/proposal": {
+    "access": {
+      "ssh": "default",
+      "webConsole": "default"
+    },
+    "bootloader": {
+      "type": "systemd-boot"
+    },
+    "hostname": {
+      "hostname": "agama"
+    },
+    "l10n": {
+      "keymap": "us",
+      "locale": "en_US.UTF-8",
+      "timezone": "Europe/Berlin"
+    },
+    "network": {
+      "connections": [
+        {
+          "autoconnect": true,
+          "id": "Wired connection 1",
+          "ignoreAutoDns": false,
+          "interface": "enp0s3",
+          "method4": "auto",
+          "method6": "auto",
+          "persistent": true,
+          "status": "up"
+        }
+      ],
+      "state": {
+        "connectivity": "full",
+        "copyNetwork": true,
+        "networkingEnabled": true,
+        "wirelessEnabled": true
+      }
+    },
+    "software": {
+      "patterns": {
+        "basic_desktop": "none",
+        "cockpit": "none",
+        "container_runtime_podman": "none",
+        "dhcp_dns_server": "none",
+        "directory_server": "none",
+        "documentation": "auto",
+        "file_server": "none",
+        "fips": "none",
+        "gateway_server": "none",
+        "gnome": "none",
+        "hyprland": "none",
+        "kde": "none",
+        "kvm_server": "none",
+        "kvm_tools": "none",
+        "lamp_server": "none",
+        "mail_server": "none",
+        "multimedia": "none",
+        "office": "none",
+        "openSUSEway": "none",
+        "selinux": "user",
+        "sw_management": "auto",
+        "xfce_wayland": "none"
+      },
+      "usedSpace": 2669659
+    },
+    "storage": {
+      "actions": [
+        {
+          "delete": true,
+          "device": 10,
+          "resize": false,
+          "subvol": false,
+          "text": "删除分区 /dev/sda2(29.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 12,
+          "resize": false,
+          "subvol": false,
+          "text": "删除分区 /dev/sda3(2.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 8,
+          "resize": false,
+          "subvol": false,
+          "text": "删除分区 /dev/sda1(1.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 1,
+          "resize": false,
+          "subvol": false,
+          "text": "删除 /dev/sda 上的 GPT"
+        },
+        {
+          "delete": false,
+          "device": 1,
+          "resize": false,
+          "subvol": false,
+          "text": "在 /dev/sda 上创建 GPT"
+        },
+        {
+          "delete": false,
+          "device": 2,
+          "resize": false,
+          "subvol": false,
+          "text": "创建 /boot (vfat) 的分区 /dev/sda1 (1.00 GiB)"
+        },
+        {
+          "delete": false,
+          "device": 4,
+          "resize": false,
+          "subvol": false,
+          "text": "创建 / (btrfs) 的分区 /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": false,
+          "device": 6,
+          "resize": false,
+          "subvol": false,
+          "text": "创建分区 /dev/sda3 (2.00 GiB) 以作为交换分区"
+        },
+        {
+          "delete": true,
+          "device": 14,
+          "resize": false,
+          "subvol": true,
+          "text": "删除 /dev/sda2 (29.00 GiB) 上的子卷 @/.snapshots/1/snapshot"
+        },
+        {
+          "delete": true,
+          "device": 15,
+          "resize": false,
+          "subvol": true,
+          "text": "删除 /dev/sda2 (29.00 GiB) 上的子卷 @/.snapshots"
+        },
+        {
+          "delete": true,
+          "device": 16,
+          "resize": false,
+          "subvol": true,
+          "text": "删除 /dev/sda2 (29.00 GiB) 上的子卷 @/home"
+        },
+        {
+          "delete": true,
+          "device": 17,
+          "resize": false,
+          "subvol": true,
+          "text": "删除 /dev/sda2 (29.00 GiB) 上的子卷 @/opt"
+        },
+        {
+          "delete": true,
+          "device": 18,
+          "resize": false,
+          "subvol": true,
+          "text": "删除 /dev/sda2 (29.00 GiB) 上的子卷 @/root"
+        },
+        {
+          "delete": true,
+          "device": 19,
+          "resize": false,
+          "subvol": true,
+          "text": "删除 /dev/sda2 (29.00 GiB) 上的子卷 @/srv"
+        },
+        {
+          "delete": true,
+          "device": 20,
+          "resize": false,
+          "subvol": true,
+          "text": "删除 /dev/sda2 (29.00 GiB) 上的子卷 @/usr/local"
+        },
+        {
+          "delete": true,
+          "device": 21,
+          "resize": false,
+          "subvol": true,
+          "text": "删除 /dev/sda2 (29.00 GiB) 上的子卷 @/var"
+        },
+        {
+          "delete": true,
+          "device": 22,
+          "resize": false,
+          "subvol": true,
+          "text": "删除 /dev/sda2 (29.00 GiB) 上的子卷 @"
+        },
+        {
+          "delete": false,
+          "device": 23,
+          "resize": false,
+          "subvol": true,
+          "text": "在 /dev/sda2 (29.00 GiB) 上创建子卷 @"
+        },
+        {
+          "delete": false,
+          "device": 24,
+          "resize": false,
+          "subvol": true,
+          "text": "在 /dev/sda2 (29.00 GiB) 上创建子卷 @/var"
+        },
+        {
+          "delete": false,
+          "device": 25,
+          "resize": false,
+          "subvol": true,
+          "text": "在 /dev/sda2 (29.00 GiB) 上创建子卷 @/usr/local"
+        },
+        {
+          "delete": false,
+          "device": 26,
+          "resize": false,
+          "subvol": true,
+          "text": "在 /dev/sda2 (29.00 GiB) 上创建子卷 @/srv"
+        },
+        {
+          "delete": false,
+          "device": 27,
+          "resize": false,
+          "subvol": true,
+          "text": "在 /dev/sda2 (29.00 GiB) 上创建子卷 @/root"
+        },
+        {
+          "delete": false,
+          "device": 28,
+          "resize": false,
+          "subvol": true,
+          "text": "在 /dev/sda2 (29.00 GiB) 上创建子卷 @/opt"
+        },
+        {
+          "delete": false,
+          "device": 29,
+          "resize": false,
+          "subvol": true,
+          "text": "在 /dev/sda2 (29.00 GiB) 上创建子卷 @/home"
+        }
+      ],
+      "devices": [
+        {
+          "block": {
+            "encrypted": false,
+            "shrinking": {
+              "reasons": [
+                "Resizing is not supported by this device."
+              ],
+              "supported": false
+            },
+            "size": 34359738368,
+            "start": 0,
+            "systems": [],
+            "udevIds": [
+              "ata-DISK1"
+            ],
+            "udevPaths": [
+              "pci-0000:00:0d.0-ata-1",
+              "pci-0000:00:0d.0-ata-1.0"
+            ]
+          },
+          "class": "drive",
+          "description": "DISK1",
+          "drive": {
+            "bus": "IDE",
+            "drivers": [
+              "ahci",
+              "sd"
+            ],
+            "info": {
+              "boss": false,
+              "sdCard": false
+            },
+            "model": "DISK1",
+            "type": "disk",
+            "vendor": "DISK1"
+          },
+          "name": "/dev/sda",
+          "partitionTable": {
+            "type": "gpt",
+            "unusedSlots": []
+          },
+          "partitions": [
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 65536,
+                  "supported": true
+                },
+                "size": 1073741824,
+                "start": 2048,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part1"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part1",
+                  "pci-0000:00:0d.0-ata-1.0-part1"
+                ]
+              },
+              "class": "partition",
+              "description": "EFI 系统分区 Partition",
+              "filesystem": {
+                "mountPath": "/boot",
+                "sid": 3,
+                "type": "vfat"
+              },
+              "name": "/dev/sda1",
+              "partition": {
+                "efi": true,
+                "id": "esp"
+              },
+              "sid": 2
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 268435456,
+                  "supported": true
+                },
+                "size": 31136415744,
+                "start": 2099200,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part2"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part2",
+                  "pci-0000:00:0d.0-ata-1.0-part2"
+                ]
+              },
+              "class": "partition",
+              "description": "Btrfs Partition",
+              "filesystem": {
+                "mountPath": "/",
+                "sid": 5,
+                "type": "btrfs"
+              },
+              "name": "/dev/sda2",
+              "partition": {
+                "efi": false,
+                "id": "linux_root_x86_64"
+              },
+              "sid": 4
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 40960,
+                  "supported": true
+                },
+                "size": 2148515328,
+                "start": 62912512,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part3"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part3",
+                  "pci-0000:00:0d.0-ata-1.0-part3"
+                ]
+              },
+              "class": "partition",
+              "description": "Swap Partition",
+              "filesystem": {
+                "mountPath": "swap",
+                "sid": 7,
+                "type": "swap"
+              },
+              "name": "/dev/sda3",
+              "partition": {
+                "efi": false,
+                "id": "swap"
+              },
+              "sid": 6
+            }
+          ],
+          "sid": 1
+        }
+      ]
+    }
+  },
+  "/api/questions": [],
+  "/api/status": {
+    "progresses": [],
+    "stage": "configuring",
+    "tasks": []
+  },
+  "/api/system": {
+    "bootloader": {
+      "availableBootloaders": [
+        {
+          "encryptionAuth": [
+            "password"
+          ],
+          "type": "grub2"
+        },
+        {
+          "encryptionAuth": [
+            "password"
+          ],
+          "type": "systemd-boot"
+        },
+        {
+          "encryptionAuth": [
+            "password"
+          ],
+          "type": "none"
+        }
+      ]
+    },
+    "hardware": {
+      "cpu": "Demo CPU @ 3.00GHz",
+      "memory": 4294967296,
+      "model": "Demo Computer"
+    },
+    "hostname": {
+      "hostname": "agama"
+    },
+    "iscsi": {
+      "initiator": {
+        "ibft": false,
+        "name": "iqn.2016-04.com.open-iscsi:bcc77e536d4"
+      },
+      "targets": []
+    },
+    "l10n": {
+      "keymap": "us",
+      "keymaps": [
+        {
+          "description": "阿肯语",
+          "id": "gh(akan)"
+        },
+        {
+          "description": "阿尔巴尼亚语",
+          "id": "al"
+        },
+        {
+          "description": "阿尔巴尼亚语（Plisi）",
+          "id": "al(plisi)"
+        },
+        {
+          "description": "阿斯图里亚斯语（西班牙，带底部加点的 H 和 L）",
+          "id": "es(ast)"
+        },
+        {
+          "description": "Avatime",
+          "id": "gh(avn)"
+        },
+        {
+          "description": "阿塞拜疆语",
+          "id": "az"
+        },
+        {
+          "description": "班巴拉语",
+          "id": "ml"
+        },
+        {
+          "description": "白俄罗斯语（拉丁）",
+          "id": "by(latin)"
+        },
+        {
+          "description": "比利时语",
+          "id": "be"
+        },
+        {
+          "description": "比利时语（ISO，替代）",
+          "id": "be(iso-alternate)"
+        },
+        {
+          "description": "比利时语（只包含拉丁-9 字符，替代）",
+          "id": "be(oss_latin9)"
+        },
+        {
+          "description": "比利时语（王安 724 型 AZERTY）",
+          "id": "be(wang)"
+        },
+        {
+          "description": "比利时语（替代）",
+          "id": "be(oss)"
+        },
+        {
+          "description": "比利时语（无死键）",
+          "id": "be(nodeadkeys)"
+        },
+        {
+          "description": "柏柏尔语（阿尔及利亚，拉丁）",
+          "id": "dz"
+        },
+        {
+          "description": "波斯尼亚语",
+          "id": "ba"
+        },
+        {
+          "description": "波斯尼亚语（美国）",
+          "id": "ba(us)"
+        },
+        {
+          "description": "波斯尼亚语（美国，带罗马尼亚二重字）",
+          "id": "ba(unicodeus)"
+        },
+        {
+          "description": "波斯尼亚语（带波斯尼亚二重字）",
+          "id": "ba(unicode)"
+        },
+        {
+          "description": "波斯尼亚语（带书名号引号）",
+          "id": "ba(alternatequotes)"
+        },
+        {
+          "description": "布列塔尼语（法国）",
+          "id": "fr(bre)"
+        },
+        {
+          "description": "缅甸语",
+          "id": "mm"
+        },
+        {
+          "description": "喀麦隆（AZERTY，国际）",
+          "id": "cm(azerty)"
+        },
+        {
+          "description": "喀麦隆（Dvorak，国际）",
+          "id": "cm(dvorak)"
+        },
+        {
+          "description": "喀麦隆多语言（QWERTY，国际）",
+          "id": "cm(qwerty)"
+        },
+        {
+          "description": "加拿大（CSA）",
+          "id": "ca(multix)"
+        },
+        {
+          "description": "加泰罗尼亚语（西班牙，带中间加点的 L）",
+          "id": "es(cat)"
+        },
+        {
+          "description": "汉语",
+          "id": "cn"
+        },
+        {
+          "description": "楚瓦什语（拉丁）",
+          "id": "ru(cv_latin)"
+        },
+        {
+          "description": "CloGaelach",
+          "id": "ie(CloGaelach)"
+        },
+        {
+          "description": "克里米亚鞑靼语（土耳其 Alt-Q）",
+          "id": "ua(crh_alt)"
+        },
+        {
+          "description": "克里米亚鞑靼语（土耳其 F）",
+          "id": "ua(crh_f)"
+        },
+        {
+          "description": "克里米亚鞑靼语（土耳其 Q）",
+          "id": "ua(crh)"
+        },
+        {
+          "description": "克罗地亚语",
+          "id": "hr"
+        },
+        {
+          "description": "克罗地亚语（美国）",
+          "id": "hr(us)"
+        },
+        {
+          "description": "克罗地亚语（美国，带克罗地亚语二重字）",
+          "id": "hr(unicodeus)"
+        },
+        {
+          "description": "克罗地亚语（带克罗地亚语二重字）",
+          "id": "hr(unicode)"
+        },
+        {
+          "description": "克罗地亚语（带书名号引号）",
+          "id": "hr(alternatequotes)"
+        },
+        {
+          "description": "捷克语",
+          "id": "cz"
+        },
+        {
+          "description": "捷克语（QWERTY）",
+          "id": "cz(qwerty)"
+        },
+        {
+          "description": "捷克语（QWERTY，Macintosh）",
+          "id": "cz(qwerty-mac)"
+        },
+        {
+          "description": "捷克语（QWERTY，Windows）",
+          "id": "cz(winkeys-qwerty)"
+        },
+        {
+          "description": "捷克语（QWERTY，额外的反斜杠）",
+          "id": "cz(qwerty_bksl)"
+        },
+        {
+          "description": "捷克语（QWERTZ，Windows）",
+          "id": "cz(winkeys)"
+        },
+        {
+          "description": "捷克语（美国，Dvorak，支持 UCW）",
+          "id": "cz(dvorak-ucw)"
+        },
+        {
+          "description": "捷克语（额外的反斜杠）",
+          "id": "cz(bksl)"
+        },
+        {
+          "description": "丹麦语",
+          "id": "dk"
+        },
+        {
+          "description": "丹麦语（Dvorak）",
+          "id": "dk(dvorak)"
+        },
+        {
+          "description": "丹麦语（Macintosh）",
+          "id": "dk(mac)"
+        },
+        {
+          "description": "丹麦语（Macintosh，无死键）",
+          "id": "dk(mac_nodeadkeys)"
+        },
+        {
+          "description": "丹麦语（Windows）",
+          "id": "dk(winkeys)"
+        },
+        {
+          "description": "丹麦语（无死键）",
+          "id": "dk(nodeadkeys)"
+        },
+        {
+          "description": "荷兰语",
+          "id": "nl"
+        },
+        {
+          "description": "荷兰语（Macintosh）",
+          "id": "nl(mac)"
+        },
+        {
+          "description": "荷兰语（美国）",
+          "id": "nl(us)"
+        },
+        {
+          "description": "荷兰语（标准）",
+          "id": "nl(std)"
+        },
+        {
+          "description": "英语（喀麦隆）",
+          "id": "cm"
+        },
+        {
+          "description": "英语（加拿大）",
+          "id": "ca(eng)"
+        },
+        {
+          "description": "英语（Colemak）",
+          "id": "us(colemak)"
+        },
+        {
+          "description": "英语（Colemak-DH ISO）",
+          "id": "us(colemak_dh_iso)"
+        },
+        {
+          "description": "英语（Colemak-DH 正交）",
+          "id": "us(colemak_dh_ortho)"
+        },
+        {
+          "description": "英语（Colemak-DH 宽版 ISO）",
+          "id": "us(colemak_dh_wide_iso)"
+        },
+        {
+          "description": "英语（Colemak-DH 宽版）",
+          "id": "us(colemak_dh_wide)"
+        },
+        {
+          "description": "英语（Colemak-DH）",
+          "id": "us(colemak_dh)"
+        },
+        {
+          "description": "英语（Dvorak）",
+          "id": "us(dvorak)"
+        },
+        {
+          "description": "英语（Dvorak，Macintosh，ANSI）",
+          "id": "us(dvorak-mac)"
+        },
+        {
+          "description": "英语（Dvorak，Macintosh，ISO）",
+          "id": "us(dvorak-mac-iso)"
+        },
+        {
+          "description": "英语（Dvorak，替代，国际）",
+          "id": "us(dvorak-alt-intl)"
+        },
+        {
+          "description": "英语（Dvorak，国际，带死键）",
+          "id": "us(dvorak-intl)"
+        },
+        {
+          "description": "英语（Dvorak，单手，左手）",
+          "id": "us(dvorak-l)"
+        },
+        {
+          "description": "英语（Dvorak，单手，右手）",
+          "id": "us(dvorak-r)"
+        },
+        {
+          "description": "英语（加纳）",
+          "id": "gh"
+        },
+        {
+          "description": "英语（加纳，GILLBT）",
+          "id": "gh(gillbt)"
+        },
+        {
+          "description": "英语（加纳，多语言）",
+          "id": "gh(generic)"
+        },
+        {
+          "description": "英语（印度，带卢比符号）",
+          "id": "in(eng)"
+        },
+        {
+          "description": "英语（Macintosh，ABC，ANSI）",
+          "id": "us(mac)"
+        },
+        {
+          "description": "英语（Macintosh，ABC，ISO）",
+          "id": "us(mac-iso)"
+        },
+        {
+          "description": "英语（马里，美国，Macintosh）",
+          "id": "ml(us-mac)"
+        },
+        {
+          "description": "英语（马里，美国，国际）",
+          "id": "ml(us-intl)"
+        },
+        {
+          "description": "英语（新西兰）",
+          "id": "nz"
+        },
+        {
+          "description": "英语（尼日利亚）",
+          "id": "ng"
+        },
+        {
+          "description": "英语（Norman）",
+          "id": "us(norman)"
+        },
+        {
+          "description": "英语（英国）",
+          "id": "gb"
+        },
+        {
+          "description": "英语（英国，Colemak）",
+          "id": "gb(colemak)"
+        },
+        {
+          "description": "英语（英国，Colemak-DH）",
+          "id": "gb(colemak_dh)"
+        },
+        {
+          "description": "英语（英国，Dvorak）",
+          "id": "gb(dvorak)"
+        },
+        {
+          "description": "英语（英国，Dvorak，带英国标点）",
+          "id": "gb(dvorakukp)"
+        },
+        {
+          "description": "英语（英国，Macintosh）",
+          "id": "gb(mac)"
+        },
+        {
+          "description": "英语（英国，Macintosh，国际）",
+          "id": "gb(mac_intl)"
+        },
+        {
+          "description": "英语（英国，扩展，Windows）",
+          "id": "gb(extd)"
+        },
+        {
+          "description": "英语（英国，国际，带死键）",
+          "id": "gb(intl)"
+        },
+        {
+          "description": "英语（美国）",
+          "id": "us"
+        },
+        {
+          "description": "英语（美国，符号）",
+          "id": "us(symbolic)"
+        },
+        {
+          "description": "英语（美国，替代，国际）",
+          "id": "us(alt-intl)"
+        },
+        {
+          "description": "英语（美国，5 键上是欧元符号）",
+          "id": "us(euro)"
+        },
+        {
+          "description": "英语（美国，国际，带死键）",
+          "id": "us(intl)"
+        },
+        {
+          "description": "英语（Workman）",
+          "id": "us(workman)"
+        },
+        {
+          "description": "英语（Workman，国际，带死键）",
+          "id": "us(workman-intl)"
+        },
+        {
+          "description": "英语（经典 Dvorak）",
+          "id": "us(dvorak-classic)"
+        },
+        {
+          "description": "英语（国际，带 AltGr 死键）",
+          "id": "us(altgr-intl)"
+        },
+        {
+          "description": "英语（适合程序员的 Dvorak）",
+          "id": "us(dvp)"
+        },
+        {
+          "description": "英语（除/乘键切换布局）",
+          "id": "us(olpc2)"
+        },
+        {
+          "description": "世界语",
+          "id": "epo"
+        },
+        {
+          "description": "世界语（巴西，Nativo）",
+          "id": "br(nativo-epo)"
+        },
+        {
+          "description": "世界语（葡萄牙，Nativo）",
+          "id": "pt(nativo-epo)"
+        },
+        {
+          "description": "世界语（传统）",
+          "id": "epo(legacy)"
+        },
+        {
+          "description": "爱沙尼亚语",
+          "id": "ee"
+        },
+        {
+          "description": "爱沙尼亚语（Dvorak）",
+          "id": "ee(dvorak)"
+        },
+        {
+          "description": "爱沙尼亚语（美国）",
+          "id": "ee(us)"
+        },
+        {
+          "description": "爱沙尼亚语（无死键）",
+          "id": "ee(nodeadkeys)"
+        },
+        {
+          "description": "埃维语",
+          "id": "gh(ewe)"
+        },
+        {
+          "description": "法罗语",
+          "id": "fo"
+        },
+        {
+          "description": "法罗语（无死键）",
+          "id": "fo(nodeadkeys)"
+        },
+        {
+          "description": "菲律宾语",
+          "id": "ph"
+        },
+        {
+          "description": "菲律宾语（Capewell-Dvorak，拉丁）",
+          "id": "ph(capewell-dvorak)"
+        },
+        {
+          "description": "菲律宾语（Capewell-QWERF 2006，拉丁）",
+          "id": "ph(capewell-qwerf2k6)"
+        },
+        {
+          "description": "菲律宾语（Colemak，拉丁）",
+          "id": "ph(colemak)"
+        },
+        {
+          "description": "菲律宾语（Dvorak，拉丁）",
+          "id": "ph(dvorak)"
+        },
+        {
+          "description": "芬兰语（Macintosh）",
+          "id": "fi(mac)"
+        },
+        {
+          "description": "芬兰语（Windows）",
+          "id": "fi(winkeys)"
+        },
+        {
+          "description": "芬兰语（经典）",
+          "id": "fi(classic)"
+        },
+        {
+          "description": "芬兰语（经典，无死键）",
+          "id": "fi(nodeadkeys)"
+        },
+        {
+          "description": "Finnish (official)",
+          "id": "fi(kotoistus)"
+        },
+        {
+          "description": "法语",
+          "id": "fr"
+        },
+        {
+          "description": "法语（AZERTY）",
+          "id": "fr(azerty)"
+        },
+        {
+          "description": "法语（AZERTY，AFNOR）",
+          "id": "fr(afnor)"
+        },
+        {
+          "description": "法语（BEPO）",
+          "id": "fr(bepo)"
+        },
+        {
+          "description": "法语（BEPO，AFNOR）",
+          "id": "fr(bepo_afnor)"
+        },
+        {
+          "description": "法语（BEPO，只包含拉丁-9 字符）",
+          "id": "fr(bepo_latin9)"
+        },
+        {
+          "description": "法语（喀麦隆）",
+          "id": "cm(french)"
+        },
+        {
+          "description": "法语（加拿大）",
+          "id": "ca"
+        },
+        {
+          "description": "法语（加拿大，Dvorak）",
+          "id": "ca(fr-dvorak)"
+        },
+        {
+          "description": "法语（加拿大，传统）",
+          "id": "ca(fr-legacy)"
+        },
+        {
+          "description": "法语（Dvorak）",
+          "id": "fr(dvorak)"
+        },
+        {
+          "description": "法语（Ergo-L）",
+          "id": "fr(ergol)"
+        },
+        {
+          "description": "法语（Ergo-L，ISO 变种）",
+          "id": "fr(ergol_iso)"
+        },
+        {
+          "description": "法语（Macintosh）",
+          "id": "fr(mac)"
+        },
+        {
+          "description": "法语（马里，替代）",
+          "id": "ml(fr-oss)"
+        },
+        {
+          "description": "法语（摩洛哥）",
+          "id": "ma(french)"
+        },
+        {
+          "description": "法语（瑞士）",
+          "id": "ch(fr)"
+        },
+        {
+          "description": "法语（瑞士，Macintosh）",
+          "id": "ch(fr_mac)"
+        },
+        {
+          "description": "法语（瑞士，无死键）",
+          "id": "ch(fr_nodeadkeys)"
+        },
+        {
+          "description": "法语（美国）",
+          "id": "fr(us)"
+        },
+        {
+          "description": "法语（替代）",
+          "id": "fr(oss)"
+        },
+        {
+          "description": "法语（替代，只包含拉丁-9 字符）",
+          "id": "fr(oss_latin9)"
+        },
+        {
+          "description": "法语（替代，无死键）",
+          "id": "fr(oss_nodeadkeys)"
+        },
+        {
+          "description": "法语（传统，替代）",
+          "id": "fr(latin9)"
+        },
+        {
+          "description": "法语（传统，替代，无死键）",
+          "id": "fr(latin9_nodeadkeys)"
+        },
+        {
+          "description": "法语（无死键）",
+          "id": "fr(nodeadkeys)"
+        },
+        {
+          "description": "弗留利语（意大利）",
+          "id": "it(fur)"
+        },
+        {
+          "description": "富拉语",
+          "id": "gh(fula)"
+        },
+        {
+          "description": "Ga 语",
+          "id": "gh(ga)"
+        },
+        {
+          "description": "加告兹语（摩尔多瓦）",
+          "id": "md(gag)"
+        },
+        {
+          "description": "格鲁吉亚语",
+          "id": "ge"
+        },
+        {
+          "description": "格鲁吉亚语（意大利）",
+          "id": "it(geo)"
+        },
+        {
+          "description": "格鲁吉亚语（MESS）",
+          "id": "ge(mess)"
+        },
+        {
+          "description": "格鲁吉亚语（人体工学）",
+          "id": "ge(ergonomic)"
+        },
+        {
+          "description": "德语",
+          "id": "de"
+        },
+        {
+          "description": "德语（奥地利）",
+          "id": "at"
+        },
+        {
+          "description": "德语（奥地利，Macintosh）",
+          "id": "at(mac)"
+        },
+        {
+          "description": "德语（奥地利，无死键）",
+          "id": "at(nodeadkeys)"
+        },
+        {
+          "description": "德语（Dvorak）",
+          "id": "de(dvorak)"
+        },
+        {
+          "description": "德语（E1）",
+          "id": "de(e1)"
+        },
+        {
+          "description": "德语（E2）",
+          "id": "de(e2)"
+        },
+        {
+          "description": "德语（Macintosh）",
+          "id": "de(mac)"
+        },
+        {
+          "description": "德语（Macintosh，无死键）",
+          "id": "de(mac_nodeadkeys)"
+        },
+        {
+          "description": "德语（Neo 2）",
+          "id": "de(neo)"
+        },
+        {
+          "description": "德语（QWERTY）",
+          "id": "de(qwerty)"
+        },
+        {
+          "description": "德语（瑞士）",
+          "id": "ch"
+        },
+        {
+          "description": "德语（瑞士，Macintosh）",
+          "id": "ch(de_mac)"
+        },
+        {
+          "description": "德语（瑞士，传统）",
+          "id": "ch(legacy)"
+        },
+        {
+          "description": "德语（瑞士，无死键）",
+          "id": "ch(de_nodeadkeys)"
+        },
+        {
+          "description": "德语（T3）",
+          "id": "de(T3)"
+        },
+        {
+          "description": "德语（美国）",
+          "id": "de(us)"
+        },
+        {
+          "description": "德语（尖音符号为死键）",
+          "id": "de(deadacute)"
+        },
+        {
+          "description": "德语（重音符号和尖音符号为死键）",
+          "id": "de(deadgraveacute)"
+        },
+        {
+          "description": "德语（波浪号为死键）",
+          "id": "de(deadtilde)"
+        },
+        {
+          "description": "德语（无死键）",
+          "id": "de(nodeadkeys)"
+        },
+        {
+          "description": "希腊语",
+          "id": "gr"
+        },
+        {
+          "description": "汉语拼音字母（带 AltGr 死键）",
+          "id": "cn(altgr-pinyin)"
+        },
+        {
+          "description": "豪萨语（加纳）",
+          "id": "gh(hausa)"
+        },
+        {
+          "description": "豪萨语（尼日利亚）",
+          "id": "ng(hausa)"
+        },
+        {
+          "description": "夏威夷语",
+          "id": "us(haw)"
+        },
+        {
+          "description": "希伯来语",
+          "id": "il"
+        },
+        {
+          "description": "希伯来语（SI-1452-2）",
+          "id": "il(si2)"
+        },
+        {
+          "description": "匈牙利语",
+          "id": "hu"
+        },
+        {
+          "description": "匈牙利语（QWERTY）",
+          "id": "hu(qwerty)"
+        },
+        {
+          "description": "匈牙利语（QWERTY，101 键，逗号，死键）",
+          "id": "hu(101_qwerty_comma_dead)"
+        },
+        {
+          "description": "匈牙利语（QWERTY，101 键，逗号，无死键）",
+          "id": "hu(101_qwerty_comma_nodead)"
+        },
+        {
+          "description": "匈牙利语（QWERTY，101 键，点，死键）",
+          "id": "hu(101_qwerty_dot_dead)"
+        },
+        {
+          "description": "匈牙利语（QWERTY，101 键，点，无死键）",
+          "id": "hu(101_qwerty_dot_nodead)"
+        },
+        {
+          "description": "匈牙利语（QWERTY，102 键，逗号，死键）",
+          "id": "hu(102_qwerty_comma_dead)"
+        },
+        {
+          "description": "匈牙利语（QWERTY，102 键，逗号，无死键）",
+          "id": "hu(102_qwerty_comma_nodead)"
+        },
+        {
+          "description": "匈牙利语（QWERTY，102 键，点，死键）",
+          "id": "hu(102_qwerty_dot_dead)"
+        },
+        {
+          "description": "匈牙利语（QWERTY，102 键，点，无死键）",
+          "id": "hu(102_qwerty_dot_nodead)"
+        },
+        {
+          "description": "匈牙利语（QWERTZ，101 键，逗号，死键）",
+          "id": "hu(101_qwertz_comma_dead)"
+        },
+        {
+          "description": "匈牙利语（QWERTZ，101 键，逗号，无死键）",
+          "id": "hu(101_qwertz_comma_nodead)"
+        },
+        {
+          "description": "匈牙利语（QWERTZ，101 键，点，死键）",
+          "id": "hu(101_qwertz_dot_dead)"
+        },
+        {
+          "description": "匈牙利语（QWERTZ，101 键，点，无死键）",
+          "id": "hu(101_qwertz_dot_nodead)"
+        },
+        {
+          "description": "匈牙利语（QWERTZ，102 键，逗号，死键）",
+          "id": "hu(102_qwertz_comma_dead)"
+        },
+        {
+          "description": "匈牙利语（QWERTZ，102 键，逗号，无死键）",
+          "id": "hu(102_qwertz_comma_nodead)"
+        },
+        {
+          "description": "匈牙利语（QWERTZ，102 键，点，死键）",
+          "id": "hu(102_qwertz_dot_dead)"
+        },
+        {
+          "description": "匈牙利语（QWERTZ，102 键，点，无死键）",
+          "id": "hu(102_qwertz_dot_nodead)"
+        },
+        {
+          "description": "匈牙利语（无死键）",
+          "id": "hu(nodeadkeys)"
+        },
+        {
+          "description": "匈牙利语（标准）",
+          "id": "hu(standard)"
+        },
+        {
+          "description": "冰岛语",
+          "id": "is"
+        },
+        {
+          "description": "冰岛语（Dvorak）",
+          "id": "is(dvorak)"
+        },
+        {
+          "description": "冰岛语（Macintosh）",
+          "id": "is(mac)"
+        },
+        {
+          "description": "冰岛语（Macintosh，传统）",
+          "id": "is(mac_legacy)"
+        },
+        {
+          "description": "伊博语",
+          "id": "ng(igbo)"
+        },
+        {
+          "description": "印度语支 IPA",
+          "id": "in(iipa)"
+        },
+        {
+          "description": "印尼语（拉丁）",
+          "id": "id"
+        },
+        {
+          "description": "爱尔兰语",
+          "id": "ie"
+        },
+        {
+          "description": "爱尔兰语（UnicodeExpert）",
+          "id": "ie(UnicodeExpert)"
+        },
+        {
+          "description": "意大利语",
+          "id": "it"
+        },
+        {
+          "description": "意大利语（IBM 142）",
+          "id": "it(ibm)"
+        },
+        {
+          "description": "意大利语（Macintosh）",
+          "id": "it(mac)"
+        },
+        {
+          "description": "意大利语（美国）",
+          "id": "it(us)"
+        },
+        {
+          "description": "意大利语（Windows）",
+          "id": "it(winkeys)"
+        },
+        {
+          "description": "意大利语（无死键）",
+          "id": "it(nodeadkeys)"
+        },
+        {
+          "description": "日语",
+          "id": "jp"
+        },
+        {
+          "description": "日语（Dvorak）",
+          "id": "jp(dvorak)"
+        },
+        {
+          "description": "日语（OADG 109A）",
+          "id": "jp(OADG109A)"
+        },
+        {
+          "description": "卡拜尔语（AZERTY，带死键）",
+          "id": "dz(azerty-deadkeys)"
+        },
+        {
+          "description": "卡拜尔语（QWERTY，英国，带死键）",
+          "id": "dz(qwerty-gb-deadkeys)"
+        },
+        {
+          "description": "卡拜尔语（QWERTY，美国，带死键）",
+          "id": "dz(qwerty-us-deadkeys)"
+        },
+        {
+          "description": "卡舒比语",
+          "id": "pl(csb)"
+        },
+        {
+          "description": "哈萨克语（拉丁）",
+          "id": "kz(latin)"
+        },
+        {
+          "description": "基库尤语",
+          "id": "ke(kik)"
+        },
+        {
+          "description": "朝鲜语",
+          "id": "kr"
+        },
+        {
+          "description": "朝鲜语（兼容 101/104 键）",
+          "id": "kr(kr104)"
+        },
+        {
+          "description": "库尔德语（伊朗，阿拉伯-拉丁）",
+          "id": "ir(ku_ara)"
+        },
+        {
+          "description": "库尔德语（伊朗，F）",
+          "id": "ir(ku_f)"
+        },
+        {
+          "description": "库尔德语（伊朗，拉丁 Alt-Q）",
+          "id": "ir(ku_alt)"
+        },
+        {
+          "description": "库尔德语（伊朗，拉丁 Q）",
+          "id": "ir(ku)"
+        },
+        {
+          "description": "库尔德语（伊拉克，阿拉伯-拉丁）",
+          "id": "iq(ku_ara)"
+        },
+        {
+          "description": "库尔德语（伊拉克，F）",
+          "id": "iq(ku_f)"
+        },
+        {
+          "description": "库尔德语（伊拉克，拉丁 Alt-Q）",
+          "id": "iq(ku_alt)"
+        },
+        {
+          "description": "库尔德语（伊拉克，拉丁 Q）",
+          "id": "iq(ku)"
+        },
+        {
+          "description": "库尔德语（叙利亚，F）",
+          "id": "sy(ku_f)"
+        },
+        {
+          "description": "库尔德语（叙利亚，拉丁 Alt-Q）",
+          "id": "sy(ku_alt)"
+        },
+        {
+          "description": "库尔德语（叙利亚，拉丁 Q）",
+          "id": "sy(ku)"
+        },
+        {
+          "description": "库尔德语（土耳其，F）",
+          "id": "tr(ku_f)"
+        },
+        {
+          "description": "库尔德语（土耳其，拉丁 Alt-Q）",
+          "id": "tr(ku_alt)"
+        },
+        {
+          "description": "库尔德语（土耳其，拉丁 Q）",
+          "id": "tr(ku)"
+        },
+        {
+          "description": "拉脱维亚语",
+          "id": "lv"
+        },
+        {
+          "description": "拉脱维亚语（F）",
+          "id": "lv(fkey)"
+        },
+        {
+          "description": "拉脱维亚语（现代拉丁）",
+          "id": "lv(modern)"
+        },
+        {
+          "description": "拉脱维亚语（改良）",
+          "id": "lv(adapted)"
+        },
+        {
+          "description": "拉脱维亚语（撇号）",
+          "id": "lv(apostrophe)"
+        },
+        {
+          "description": "拉脱维亚语（人体工学，ŪGJRMV）",
+          "id": "lv(ergonomic)"
+        },
+        {
+          "description": "拉脱维亚语（波浪号）",
+          "id": "lv(tilde)"
+        },
+        {
+          "description": "立陶宛语",
+          "id": "lt"
+        },
+        {
+          "description": "立陶宛语（IBM）",
+          "id": "lt(ibm)"
+        },
+        {
+          "description": "立陶宛语（LEKP）",
+          "id": "lt(lekp)"
+        },
+        {
+          "description": "立陶宛语（LEKPa）",
+          "id": "lt(lekpa)"
+        },
+        {
+          "description": "立陶宛语（Ratise）",
+          "id": "lt(ratise)"
+        },
+        {
+          "description": "立陶宛语（美国）",
+          "id": "lt(us)"
+        },
+        {
+          "description": "立陶宛语（标准）",
+          "id": "lt(std)"
+        },
+        {
+          "description": "下索布语",
+          "id": "de(dsb)"
+        },
+        {
+          "description": "下索布语（QWERTZ）",
+          "id": "de(dsb_qwertz)"
+        },
+        {
+          "description": "马耳他语",
+          "id": "mt"
+        },
+        {
+          "description": "马耳他语（英国，带 AltGr 覆盖）",
+          "id": "mt(alt-gb)"
+        },
+        {
+          "description": "马耳他语（美国）",
+          "id": "mt(us)"
+        },
+        {
+          "description": "马耳他语（美国，带 AltGr 覆盖）",
+          "id": "mt(alt-us)"
+        },
+        {
+          "description": "毛利语",
+          "id": "nz(mao)"
+        },
+        {
+          "description": "马拉语",
+          "id": "in(mara)"
+        },
+        {
+          "description": "马拉语",
+          "id": "mm(mara)"
+        },
+        {
+          "description": "喀麦隆（Mmuock）",
+          "id": "cm(mmuock)"
+        },
+        {
+          "description": "摩尔多瓦语",
+          "id": "md"
+        },
+        {
+          "description": "孟语",
+          "id": "mm(mnw)"
+        },
+        {
+          "description": "黑山语",
+          "id": "me"
+        },
+        {
+          "description": "黑山语（拉丁，QWERTY）",
+          "id": "me(latinyz)"
+        },
+        {
+          "description": "黑山语（拉丁，Unicode）",
+          "id": "me(latinunicode)"
+        },
+        {
+          "description": "黑山语（拉丁，Unicode，QWERTY）",
+          "id": "me(latinunicodeyz)"
+        },
+        {
+          "description": "黑山语（拉丁，带书名号引号）",
+          "id": "me(latinalternatequotes)"
+        },
+        {
+          "description": "北萨米语（芬兰）",
+          "id": "fi(smi)"
+        },
+        {
+          "description": "北萨米语（挪威）",
+          "id": "no(smi)"
+        },
+        {
+          "description": "北萨米语（挪威，无死键）",
+          "id": "no(smi_nodeadkeys)"
+        },
+        {
+          "description": "北萨米语（瑞典）",
+          "id": "se(smi)"
+        },
+        {
+          "description": "挪威语",
+          "id": "no"
+        },
+        {
+          "description": "挪威语（Colemak）",
+          "id": "no(colemak)"
+        },
+        {
+          "description": "挪威语（Colemak-DH 宽版）",
+          "id": "no(colemak_dh_wide)"
+        },
+        {
+          "description": "挪威语（Colemak-DH）",
+          "id": "no(colemak_dh)"
+        },
+        {
+          "description": "挪威语（Dvorak）",
+          "id": "no(dvorak)"
+        },
+        {
+          "description": "挪威语（Macintosh）",
+          "id": "no(mac)"
+        },
+        {
+          "description": "挪威语（Macintosh，无死键）",
+          "id": "no(mac_nodeadkeys)"
+        },
+        {
+          "description": "挪威语（Windows）",
+          "id": "no(winkeys)"
+        },
+        {
+          "description": "挪威语（无死键）",
+          "id": "no(nodeadkeys)"
+        },
+        {
+          "description": "奥克语",
+          "id": "fr(oci)"
+        },
+        {
+          "description": "欧甘语（IS434）",
+          "id": "ie(ogam_is434)"
+        },
+        {
+          "description": "波兰语",
+          "id": "pl"
+        },
+        {
+          "description": "波兰语（英式键盘）",
+          "id": "gb(pl)"
+        },
+        {
+          "description": "波兰语（Dvorak）",
+          "id": "pl(dvorak)"
+        },
+        {
+          "description": "波兰语（Dvorak，波兰语引号在 1 键上）",
+          "id": "pl(dvorak_altquotes)"
+        },
+        {
+          "description": "波兰语（Dvorak，波兰语引号在引号键上）",
+          "id": "pl(dvorak_quotes)"
+        },
+        {
+          "description": "波兰语（QWERTZ）",
+          "id": "pl(qwertz)"
+        },
+        {
+          "description": "瑞士语（传统）",
+          "id": "pl(legacy)"
+        },
+        {
+          "description": "波兰语（适合程序员的 Dvorak）",
+          "id": "pl(dvp)"
+        },
+        {
+          "description": "葡萄牙语",
+          "id": "pt"
+        },
+        {
+          "description": "葡萄牙语（巴西）",
+          "id": "br"
+        },
+        {
+          "description": "葡萄牙语（巴西，Dvorak）",
+          "id": "br(dvorak)"
+        },
+        {
+          "description": "葡萄牙语（巴西，IBM/联想 ThinkPad）",
+          "id": "br(thinkpad)"
+        },
+        {
+          "description": "葡萄牙语（巴西，IBM/联想 ThinkPad，无死键）",
+          "id": "br(thinkpad_nodeadkeys)"
+        },
+        {
+          "description": "葡萄牙语（巴西，用于美式键盘的 Nativo）",
+          "id": "br(nativo-us)"
+        },
+        {
+          "description": "葡萄牙语（巴西，Nativo）",
+          "id": "br(nativo)"
+        },
+        {
+          "description": "葡萄牙语（巴西，无死键）",
+          "id": "br(nodeadkeys)"
+        },
+        {
+          "description": "葡萄牙语（Macintosh）",
+          "id": "pt(mac)"
+        },
+        {
+          "description": "葡萄牙语（Macintosh，无死键）",
+          "id": "pt(mac_nodeadkeys)"
+        },
+        {
+          "description": "葡萄牙语（用于美式键盘的 Nativo）",
+          "id": "pt(nativo-us)"
+        },
+        {
+          "description": "葡萄牙语（Nativo）",
+          "id": "pt(nativo)"
+        },
+        {
+          "description": "葡萄牙语（无死键）",
+          "id": "pt(nodeadkeys)"
+        },
+        {
+          "description": "罗马尼亚语",
+          "id": "ro"
+        },
+        {
+          "description": "罗马尼亚语（德国）",
+          "id": "de(ro)"
+        },
+        {
+          "description": "罗马尼亚语（德国，无死键）",
+          "id": "de(ro_nodeadkeys)"
+        },
+        {
+          "description": "罗马尼亚语（Windows）",
+          "id": "ro(winkeys)"
+        },
+        {
+          "description": "罗马尼亚语（标准）",
+          "id": "ro(std)"
+        },
+        {
+          "description": "俄语（捷克语，语音助记）",
+          "id": "cz(rus)"
+        },
+        {
+          "description": "俄语（格鲁吉亚）",
+          "id": "ge(ru)"
+        },
+        {
+          "description": "俄语（工程，EN）",
+          "id": "ru(ruchey_en)"
+        },
+        {
+          "description": "赛夏语（台湾）",
+          "id": "tw(saisiyat)"
+        },
+        {
+          "description": "萨莫吉提亚语",
+          "id": "lt(sgs)"
+        },
+        {
+          "description": "苏格兰盖尔语",
+          "id": "gb(gla)"
+        },
+        {
+          "description": "塞尔维亚语（拉丁）",
+          "id": "rs(latin)"
+        },
+        {
+          "description": "塞尔维亚（拉丁，QWERTY）",
+          "id": "rs(latinyz)"
+        },
+        {
+          "description": "塞尔维亚语（拉丁，Unicode）",
+          "id": "rs(latinunicode)"
+        },
+        {
+          "description": "塞尔维亚（拉丁，Unicode，QWERTY）",
+          "id": "rs(latinunicodeyz)"
+        },
+        {
+          "description": "塞尔维亚语（拉丁，带书名号引号）",
+          "id": "rs(latinalternatequotes)"
+        },
+        {
+          "description": "塞尔维亚-克罗地亚语（美国）",
+          "id": "us(hbs)"
+        },
+        {
+          "description": "掸语",
+          "id": "mm(shn)"
+        },
+        {
+          "description": "西西里语",
+          "id": "it(scn)"
+        },
+        {
+          "description": "西里西亚语",
+          "id": "pl(szl)"
+        },
+        {
+          "description": "僧伽罗语（美国）",
+          "id": "lk(us)"
+        },
+        {
+          "description": "斯洛伐克语",
+          "id": "sk"
+        },
+        {
+          "description": "斯洛伐克语（QWERTY）",
+          "id": "sk(qwerty)"
+        },
+        {
+          "description": "斯洛伐克语（QWERTY，额外的反斜杠）",
+          "id": "sk(qwerty_bksl)"
+        },
+        {
+          "description": "斯洛伐克语（额外的反斜杠）",
+          "id": "sk(bksl)"
+        },
+        {
+          "description": "斯洛文尼亚语",
+          "id": "si"
+        },
+        {
+          "description": "斯洛文尼亚语（美国）",
+          "id": "si(us)"
+        },
+        {
+          "description": "斯洛文尼亚语（带书名号引号）",
+          "id": "si(alternatequotes)"
+        },
+        {
+          "description": "西班牙语",
+          "id": "es"
+        },
+        {
+          "description": "西班牙语（Dvorak）",
+          "id": "es(dvorak)"
+        },
+        {
+          "description": "西班牙语（拉丁美洲）",
+          "id": "latam"
+        },
+        {
+          "description": "西班牙语（拉丁美洲，Colemak）",
+          "id": "latam(colemak)"
+        },
+        {
+          "description": "西班牙语（拉丁美洲，Dvorak）",
+          "id": "latam(dvorak)"
+        },
+        {
+          "description": "西班牙语（拉丁美洲，波浪号为死键）",
+          "id": "latam(deadtilde)"
+        },
+        {
+          "description": "西班牙语（拉丁美洲，无死键）",
+          "id": "latam(nodeadkeys)"
+        },
+        {
+          "description": "西班牙语（Windows）",
+          "id": "es(winkeys)"
+        },
+        {
+          "description": "西班牙语（波浪号为死键）",
+          "id": "es(deadtilde)"
+        },
+        {
+          "description": "西班牙语（无死键）",
+          "id": "es(nodeadkeys)"
+        },
+        {
+          "description": "斯瓦希里语（肯尼亚）",
+          "id": "ke"
+        },
+        {
+          "description": "瑞典语",
+          "id": "se"
+        },
+        {
+          "description": "瑞典语（Colemak）",
+          "id": "se(colemak)"
+        },
+        {
+          "description": "瑞典语（Dvorak）",
+          "id": "se(dvorak)"
+        },
+        {
+          "description": "瑞典语（Dvorak，国际）",
+          "id": "se(us_dvorak)"
+        },
+        {
+          "description": "瑞典语（Macintosh）",
+          "id": "se(mac)"
+        },
+        {
+          "description": "瑞典语（Svdvorak）",
+          "id": "se(svdvorak)"
+        },
+        {
+          "description": "瑞典语（美国）",
+          "id": "se(us)"
+        },
+        {
+          "description": "瑞典语（无死键）",
+          "id": "se(nodeadkeys)"
+        },
+        {
+          "description": "台语",
+          "id": "tw"
+        },
+        {
+          "description": "台语（原住民）",
+          "id": "tw(indigenous)"
+        },
+        {
+          "description": "里夫语",
+          "id": "ma(rif)"
+        },
+        {
+          "description": "土耳其语",
+          "id": "tr"
+        },
+        {
+          "description": "土耳其语（Alt-Q）",
+          "id": "tr(alt)"
+        },
+        {
+          "description": "土耳其语（E）",
+          "id": "tr(e)"
+        },
+        {
+          "description": "土耳其语（F）",
+          "id": "tr(f)"
+        },
+        {
+          "description": "土耳其语（德国）",
+          "id": "de(tr)"
+        },
+        {
+          "description": "土耳其语（国际，带死键）",
+          "id": "tr(intl)"
+        },
+        {
+          "description": "土库曼语",
+          "id": "tm"
+        },
+        {
+          "description": "土库曼语（Alt-Q）",
+          "id": "tm(alt)"
+        },
+        {
+          "description": "乌兹别克语（拉丁）",
+          "id": "uz(latin)"
+        },
+        {
+          "description": "越南语",
+          "id": "vn"
+        },
+        {
+          "description": "越南语（法国）",
+          "id": "vn(fr)"
+        },
+        {
+          "description": "越南语（美国）",
+          "id": "vn(us)"
+        },
+        {
+          "description": "约鲁巴语",
+          "id": "ng(yoruba)"
+        }
+      ],
+      "locale": "zh_CN.UTF-8",
+      "locales": [
+        {
+          "consolefont": "eurlatgr",
+          "id": "bhb_IN.UTF-8",
+          "language": "Bhili",
+          "territory": "印度"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hrx_BR.UTF-8",
+          "language": "Hunsrik",
+          "territory": "巴西"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ltg_LV.UTF-8",
+          "language": "Latgalian",
+          "territory": "拉脱维亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tcy_IN.UTF-8",
+          "language": "Tulu",
+          "territory": "印度"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hsb_DE.UTF-8",
+          "language": "上索布语",
+          "territory": "德国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_CN.UTF-8",
+          "language": "中文",
+          "territory": "中国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_HK.UTF-8",
+          "language": "中文",
+          "territory": "中国香港特别行政区"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_TW.UTF-8",
+          "language": "中文",
+          "territory": "台湾"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_SG.UTF-8",
+          "language": "中文",
+          "territory": "新加坡"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "da_DK.UTF-8",
+          "language": "丹麦语",
+          "territory": "丹麦"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "uk_UA.UTF-8",
+          "language": "乌克兰语",
+          "territory": "乌克兰"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "uz_UZ.UTF-8",
+          "language": "乌兹别克语",
+          "territory": "乌兹别克斯坦"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nb_NO.UTF-8",
+          "language": "书面挪威语",
+          "territory": "挪威"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tl_PH.UTF-8",
+          "language": "他加禄语",
+          "territory": "菲律宾"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ru_UA.UTF-8",
+          "language": "俄语",
+          "territory": "乌克兰"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ru_RU.UTF-8",
+          "language": "俄语",
+          "territory": "俄罗斯"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "bg_BG.UTF-8",
+          "language": "保加利亚语",
+          "territory": "保加利亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hr_HR.UTF-8",
+          "language": "克罗地亚语",
+          "territory": "克罗地亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "is_IS.UTF-8",
+          "language": "冰岛语",
+          "territory": "冰岛"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "gl_ES.UTF-8",
+          "language": "加利西亚语",
+          "territory": "西班牙"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_AD.UTF-8",
+          "language": "加泰罗尼亚语",
+          "territory": "安道尔"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_IT.UTF-8",
+          "language": "加泰罗尼亚语",
+          "territory": "意大利"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_FR.UTF-8",
+          "language": "加泰罗尼亚语",
+          "territory": "法国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_ES.UTF-8",
+          "language": "加泰罗尼亚语",
+          "territory": "西班牙"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hu_HU.UTF-8",
+          "language": "匈牙利语",
+          "territory": "匈牙利"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ku_TR.UTF-8",
+          "language": "北库尔德语",
+          "territory": "土耳其"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "st_ZA.UTF-8",
+          "language": "南索托语",
+          "territory": "南非"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "af_ZA.UTF-8",
+          "language": "南非荷兰语",
+          "territory": "南非"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "lg_UG.UTF-8",
+          "language": "卢干达语",
+          "territory": "乌干达"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "id_ID.UTF-8",
+          "language": "印度尼西亚语",
+          "territory": "印度尼西亚"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "kk_KZ.UTF-8",
+          "language": "哈萨克语",
+          "territory": "哈萨克斯坦"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tr_TR.UTF-8",
+          "language": "土耳其语",
+          "territory": "土耳其"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tr_CY.UTF-8",
+          "language": "土耳其语",
+          "territory": "塞浦路斯"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "tg_TJ.UTF-8",
+          "language": "塔吉克语",
+          "territory": "塔吉克斯坦"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "oc_FR.UTF-8",
+          "language": "奥克语",
+          "territory": "法国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "om_KE.UTF-8",
+          "language": "奥罗莫语",
+          "territory": "肯尼亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "cy_GB.UTF-8",
+          "language": "威尔士语",
+          "territory": "英国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "eu_ES.UTF-8",
+          "language": "巴斯克语",
+          "territory": "西班牙"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "br_FR.UTF-8",
+          "language": "布列塔尼语",
+          "territory": "法国"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "he_IL.UTF-8",
+          "language": "希伯来语",
+          "territory": "以色列"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "el_CY.UTF-8",
+          "language": "希腊语",
+          "territory": "塞浦路斯"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "el_GR.UTF-8",
+          "language": "希腊语",
+          "territory": "希腊"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "kw_GB.UTF-8",
+          "language": "康沃尔语",
+          "territory": "英国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_LI.UTF-8",
+          "language": "德语",
+          "territory": "列支敦士登"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_LU.UTF-8",
+          "language": "德语",
+          "territory": "卢森堡"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_AT.UTF-8",
+          "language": "德语",
+          "territory": "奥地利"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_DE.UTF-8",
+          "language": "德语",
+          "territory": "德国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_IT.UTF-8",
+          "language": "德语",
+          "territory": "意大利"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_BE.UTF-8",
+          "language": "德语",
+          "territory": "比利时"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_CH.UTF-8",
+          "language": "德语",
+          "territory": "瑞士"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "it_IT.UTF-8",
+          "language": "意大利语",
+          "territory": "意大利"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "it_CH.UTF-8",
+          "language": "意大利语",
+          "territory": "瑞士"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "yi_US.UTF-8",
+          "language": "意第绪语",
+          "territory": "美国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "lv_LV.UTF-8",
+          "language": "拉脱维亚语",
+          "territory": "拉脱维亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nn_NO.UTF-8",
+          "language": "挪威尼诺斯克语",
+          "territory": "挪威"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "no_NO.UTF-8",
+          "language": "挪威语",
+          "territory": "挪威"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "cs_CZ.UTF-8",
+          "language": "捷克语",
+          "territory": "捷克"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sk_SK.UTF-8",
+          "language": "斯洛伐克语",
+          "territory": "斯洛伐克"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sl_SI.UTF-8",
+          "language": "斯洛文尼亚语",
+          "territory": "斯洛文尼亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ja_JP.UTF-8",
+          "language": "日语",
+          "territory": "日本"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "kl_GL.UTF-8",
+          "language": "格陵兰语",
+          "territory": "格陵兰"
+        },
+        {
+          "consolefont": "LatCyrHebKa-16_GIA",
+          "id": "ka_GE.UTF-8",
+          "language": "格鲁吉亚语",
+          "territory": "格鲁吉亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "mi_NZ.UTF-8",
+          "language": "毛利语",
+          "territory": "新西兰"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fo_FO.UTF-8",
+          "language": "法罗语",
+          "territory": "法罗群岛"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_CA.UTF-8",
+          "language": "法语",
+          "territory": "加拿大"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_LU.UTF-8",
+          "language": "法语",
+          "territory": "卢森堡"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_BE.UTF-8",
+          "language": "法语",
+          "territory": "比利时"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_FR.UTF-8",
+          "language": "法语",
+          "territory": "法国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_CH.UTF-8",
+          "language": "法语",
+          "territory": "瑞士"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "pl_PL.UTF-8",
+          "language": "波兰语",
+          "territory": "波兰"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "bs_BA.UTF-8",
+          "language": "波斯尼亚语",
+          "territory": "波斯尼亚和黑塞哥维那"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "th_TH.UTF-8",
+          "language": "泰语",
+          "territory": "泰国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ga_IE.UTF-8",
+          "language": "爱尔兰语",
+          "territory": "爱尔兰"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "et_EE.UTF-8",
+          "language": "爱沙尼亚语",
+          "territory": "爱沙尼亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sv_SE.UTF-8",
+          "language": "瑞典语",
+          "territory": "瑞典"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sv_FI.UTF-8",
+          "language": "瑞典语",
+          "territory": "芬兰"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "wa_BE.UTF-8",
+          "language": "瓦隆语",
+          "territory": "比利时"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "be_BY.UTF-8",
+          "language": "白俄罗斯语",
+          "territory": "白俄罗斯"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zu_ZA.UTF-8",
+          "language": "祖鲁语",
+          "territory": "南非"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "xh_ZA.UTF-8",
+          "language": "科萨语",
+          "territory": "南非"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "lt_LT.UTF-8",
+          "language": "立陶宛语",
+          "territory": "立陶宛"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "so_DJ.UTF-8",
+          "language": "索马里语",
+          "territory": "吉布提"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "so_SO.UTF-8",
+          "language": "索马里语",
+          "territory": "索马里"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "so_KE.UTF-8",
+          "language": "索马里语",
+          "territory": "肯尼亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ro_RO.UTF-8",
+          "language": "罗马尼亚语",
+          "territory": "罗马尼亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fi_FI.UTF-8",
+          "language": "芬兰语",
+          "territory": "芬兰"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "gd_GB.UTF-8",
+          "language": "苏格兰盖尔语",
+          "territory": "英国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_HK.UTF-8",
+          "language": "英语",
+          "territory": "中国香港特别行政区"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_DK.UTF-8",
+          "language": "英语",
+          "territory": "丹麦"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_CA.UTF-8",
+          "language": "英语",
+          "territory": "加拿大"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_ZA.UTF-8",
+          "language": "英语",
+          "territory": "南非"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_BW.UTF-8",
+          "language": "英语",
+          "territory": "博茨瓦纳"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_SC.UTF-8",
+          "language": "英语",
+          "territory": "塞舌尔"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_SG.UTF-8",
+          "language": "英语",
+          "territory": "新加坡"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_NZ.UTF-8",
+          "language": "英语",
+          "territory": "新西兰"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_ZW.UTF-8",
+          "language": "英语",
+          "territory": "津巴布韦"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_AU.UTF-8",
+          "language": "英语",
+          "territory": "澳大利亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_IE.UTF-8",
+          "language": "英语",
+          "territory": "爱尔兰"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_SE.UTF-8",
+          "language": "英语",
+          "territory": "瑞典"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_US.UTF-8",
+          "language": "英语",
+          "territory": "美国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_GB.UTF-8",
+          "language": "英语",
+          "territory": "英国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_PH.UTF-8",
+          "language": "英语",
+          "territory": "菲律宾"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nl_BE.UTF-8",
+          "language": "荷兰语",
+          "territory": "比利时"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nl_NL.UTF-8",
+          "language": "荷兰语",
+          "territory": "荷兰"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "pt_BR.UTF-8",
+          "language": "葡萄牙语",
+          "territory": "巴西"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "pt_PT.UTF-8",
+          "language": "葡萄牙语",
+          "territory": "葡萄牙"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_UY.UTF-8",
+          "language": "西班牙语",
+          "territory": "乌拉圭"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_GT.UTF-8",
+          "language": "西班牙语",
+          "territory": "危地马拉"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_EC.UTF-8",
+          "language": "西班牙语",
+          "territory": "厄瓜多尔"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_CO.UTF-8",
+          "language": "西班牙语",
+          "territory": "哥伦比亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_CR.UTF-8",
+          "language": "西班牙语",
+          "territory": "哥斯达黎加"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_MX.UTF-8",
+          "language": "西班牙语",
+          "territory": "墨西哥"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_DO.UTF-8",
+          "language": "西班牙语",
+          "territory": "多米尼加共和国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_VE.UTF-8",
+          "language": "西班牙语",
+          "territory": "委内瑞拉"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_NI.UTF-8",
+          "language": "西班牙语",
+          "territory": "尼加拉瓜"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PY.UTF-8",
+          "language": "西班牙语",
+          "territory": "巴拉圭"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PA.UTF-8",
+          "language": "西班牙语",
+          "territory": "巴拿马"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_CL.UTF-8",
+          "language": "西班牙语",
+          "territory": "智利"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PR.UTF-8",
+          "language": "西班牙语",
+          "territory": "波多黎各"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_HN.UTF-8",
+          "language": "西班牙语",
+          "territory": "洪都拉斯"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_BO.UTF-8",
+          "language": "西班牙语",
+          "territory": "玻利维亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PE.UTF-8",
+          "language": "西班牙语",
+          "territory": "秘鲁"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_US.UTF-8",
+          "language": "西班牙语",
+          "territory": "美国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_SV.UTF-8",
+          "language": "西班牙语",
+          "territory": "萨尔瓦多"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_ES.UTF-8",
+          "language": "西班牙语",
+          "territory": "西班牙"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_AR.UTF-8",
+          "language": "西班牙语",
+          "territory": "阿根廷"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sq_AL.UTF-8",
+          "language": "阿尔巴尼亚语",
+          "territory": "阿尔巴尼亚"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_YE.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "也门"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_IQ.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "伊拉克"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_LY.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "利比亚"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_QA.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "卡塔尔"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_SY.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "叙利亚"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_EG.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "埃及"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_BH.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "巴林"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_MA.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "摩洛哥"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_SA.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "沙特阿拉伯"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_KW.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "科威特"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_TN.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "突尼斯"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_JO.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "约旦"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_SD.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "苏丹"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_DZ.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "阿尔及利亚"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_AE.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "阿拉伯联合酋长国"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_OM.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "阿曼"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_LB.UTF-8",
+          "language": "阿拉伯语",
+          "territory": "黎巴嫩"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "an_ES.UTF-8",
+          "language": "阿拉贡语",
+          "territory": "西班牙"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ast_ES.UTF-8",
+          "language": "阿斯图里亚斯语",
+          "territory": "西班牙"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "aa_DJ.UTF-8",
+          "language": "阿法尔语",
+          "territory": "吉布提"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ko_KR.UTF-8",
+          "language": "韩语",
+          "territory": "韩国"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "mk_MK.UTF-8",
+          "language": "马其顿语",
+          "territory": "北马其顿"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "gv_GB.UTF-8",
+          "language": "马恩语",
+          "territory": "英国"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "mg_MG.UTF-8",
+          "language": "马拉加斯语",
+          "territory": "马达加斯加"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ms_MY.UTF-8",
+          "language": "马来语",
+          "territory": "马来西亚"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "mt_MT.UTF-8",
+          "language": "马耳他语",
+          "territory": "马耳他"
+        }
+      ],
+      "timezone": "Europe/Berlin",
+      "timezones": [
+        {
+          "country": "老挝",
+          "id": "Asia/Vientiane",
+          "parts": [
+            "亚洲",
+            "万象"
+          ]
+        },
+        {
+          "country": "中国",
+          "id": "Asia/Shanghai",
+          "parts": [
+            "亚洲",
+            "上海"
+          ]
+        },
+        {
+          "country": "日本",
+          "id": "Asia/Tokyo",
+          "parts": [
+            "亚洲",
+            "东京"
+          ]
+        },
+        {
+          "country": "蒙古",
+          "id": "Asia/Ulaanbaatar",
+          "parts": [
+            "亚洲",
+            "乌兰巴托"
+          ]
+        },
+        {
+          "country": "哈萨克斯坦",
+          "id": "Asia/Oral",
+          "parts": [
+            "亚洲",
+            "乌拉尔"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Ust-Nera",
+          "parts": [
+            "亚洲",
+            "乌斯内拉"
+          ]
+        },
+        {
+          "country": "中国",
+          "id": "Asia/Urumqi",
+          "parts": [
+            "亚洲",
+            "乌鲁木齐"
+          ]
+        },
+        {
+          "country": "也门",
+          "id": "Asia/Aden",
+          "parts": [
+            "亚洲",
+            "亚丁"
+          ]
+        },
+        {
+          "country": "缅甸",
+          "id": "Asia/Rangoon",
+          "parts": [
+            "亚洲",
+            "仰光"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Irkutsk",
+          "parts": [
+            "亚洲",
+            "伊尔库茨克"
+          ]
+        },
+        {
+          "country": "哈萨克斯坦",
+          "id": "Asia/Qyzylorda",
+          "parts": [
+            "亚洲",
+            "克孜洛尔达"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Krasnoyarsk",
+          "parts": [
+            "亚洲",
+            "克拉斯诺亚尔斯克"
+          ]
+        },
+        {
+          "country": "沙特阿拉伯",
+          "id": "Asia/Riyadh",
+          "parts": [
+            "亚洲",
+            "利雅得"
+          ]
+        },
+        {
+          "country": "印度",
+          "id": "Asia/Kolkata",
+          "parts": [
+            "亚洲",
+            "加尔各答"
+          ]
+        },
+        {
+          "country": "尼泊尔",
+          "id": "Asia/Kathmandu",
+          "parts": [
+            "亚洲",
+            "加德满都"
+          ]
+        },
+        {
+          "country": "巴勒斯坦领土",
+          "id": "Asia/Gaza",
+          "parts": [
+            "亚洲",
+            "加沙"
+          ]
+        },
+        {
+          "country": "卡塔尔",
+          "id": "Asia/Qatar",
+          "parts": [
+            "亚洲",
+            "卡塔尔"
+          ]
+        },
+        {
+          "country": "巴基斯坦",
+          "id": "Asia/Karachi",
+          "parts": [
+            "亚洲",
+            "卡拉奇"
+          ]
+        },
+        {
+          "country": "马来西亚",
+          "id": "Asia/Kuching",
+          "parts": [
+            "亚洲",
+            "古晋"
+          ]
+        },
+        {
+          "country": "台湾",
+          "id": "Asia/Taipei",
+          "parts": [
+            "亚洲",
+            "台北"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Yekaterinburg",
+          "parts": [
+            "亚洲",
+            "叶卡捷琳堡"
+          ]
+        },
+        {
+          "country": "马来西亚",
+          "id": "Asia/Kuala_Lumpur",
+          "parts": [
+            "亚洲",
+            "吉隆坡"
+          ]
+        },
+        {
+          "country": "阿富汗",
+          "id": "Asia/Kabul",
+          "parts": [
+            "亚洲",
+            "喀布尔"
+          ]
+        },
+        {
+          "country": "印度尼西亚",
+          "id": "Asia/Pontianak",
+          "parts": [
+            "亚洲",
+            "坤甸"
+          ]
+        },
+        {
+          "country": "亚美尼亚",
+          "id": "Asia/Yerevan",
+          "parts": [
+            "亚洲",
+            "埃里温"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Kamchatka",
+          "parts": [
+            "亚洲",
+            "堪察加"
+          ]
+        },
+        {
+          "country": "乌兹别克斯坦",
+          "id": "Asia/Tashkent",
+          "parts": [
+            "亚洲",
+            "塔什干"
+          ]
+        },
+        {
+          "country": "叙利亚",
+          "id": "Asia/Damascus",
+          "parts": [
+            "亚洲",
+            "大马士革"
+          ]
+        },
+        {
+          "country": "约旦",
+          "id": "Asia/Amman",
+          "parts": [
+            "亚洲",
+            "安曼"
+          ]
+        },
+        {
+          "country": "塞浦路斯",
+          "id": "Asia/Nicosia",
+          "parts": [
+            "亚洲",
+            "尼科西亚"
+          ]
+        },
+        {
+          "country": "阿塞拜疆",
+          "id": "Asia/Baku",
+          "parts": [
+            "亚洲",
+            "巴库"
+          ]
+        },
+        {
+          "country": "巴林",
+          "id": "Asia/Bahrain",
+          "parts": [
+            "亚洲",
+            "巴林"
+          ]
+        },
+        {
+          "country": "伊拉克",
+          "id": "Asia/Baghdad",
+          "parts": [
+            "亚洲",
+            "巴格达"
+          ]
+        },
+        {
+          "country": "巴勒斯坦领土",
+          "id": "Asia/Hebron",
+          "parts": [
+            "亚洲",
+            "希伯伦"
+          ]
+        },
+        {
+          "country": "东帝汶",
+          "id": "Asia/Dili",
+          "parts": [
+            "亚洲",
+            "帝力"
+          ]
+        },
+        {
+          "country": "朝鲜",
+          "id": "Asia/Pyongyang",
+          "parts": [
+            "亚洲",
+            "平壤"
+          ]
+        },
+        {
+          "country": "不丹",
+          "id": "Asia/Thimphu",
+          "parts": [
+            "亚洲",
+            "廷布"
+          ]
+        },
+        {
+          "country": "伊朗",
+          "id": "Asia/Tehran",
+          "parts": [
+            "亚洲",
+            "德黑兰"
+          ]
+        },
+        {
+          "country": "乌兹别克斯坦",
+          "id": "Asia/Samarkand",
+          "parts": [
+            "亚洲",
+            "撒马尔罕"
+          ]
+        },
+        {
+          "country": "文莱",
+          "id": "Asia/Brunei",
+          "parts": [
+            "亚洲",
+            "文莱"
+          ]
+        },
+        {
+          "country": "新加坡",
+          "id": "Asia/Singapore",
+          "parts": [
+            "亚洲",
+            "新加坡"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Novokuznetsk",
+          "parts": [
+            "亚洲",
+            "新库兹涅茨克"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Novosibirsk",
+          "parts": [
+            "亚洲",
+            "新西伯利亚"
+          ]
+        },
+        {
+          "country": "泰国",
+          "id": "Asia/Bangkok",
+          "parts": [
+            "亚洲",
+            "曼谷"
+          ]
+        },
+        {
+          "country": "印度尼西亚",
+          "id": "Asia/Makassar",
+          "parts": [
+            "亚洲",
+            "望加锡"
+          ]
+        },
+        {
+          "country": "塔吉克斯坦",
+          "id": "Asia/Dushanbe",
+          "parts": [
+            "亚洲",
+            "杜尚别"
+          ]
+        },
+        {
+          "country": "印度尼西亚",
+          "id": "Asia/Jayapura",
+          "parts": [
+            "亚洲",
+            "查亚普拉"
+          ]
+        },
+        {
+          "country": "吉尔吉斯斯坦",
+          "id": "Asia/Bishkek",
+          "parts": [
+            "亚洲",
+            "比什凯克"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Khandyga",
+          "parts": [
+            "亚洲",
+            "汉德加"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Vladivostok",
+          "parts": [
+            "亚洲",
+            "海参崴"
+          ]
+        },
+        {
+          "country": "中国澳门特别行政区",
+          "id": "Asia/Macau",
+          "parts": [
+            "亚洲",
+            "澳门"
+          ]
+        },
+        {
+          "country": "斯里兰卡",
+          "id": "Asia/Colombo",
+          "parts": [
+            "亚洲",
+            "科伦坡"
+          ]
+        },
+        {
+          "country": "科威特",
+          "id": "Asia/Kuwait",
+          "parts": [
+            "亚洲",
+            "科威特"
+          ]
+        },
+        {
+          "country": "蒙古",
+          "id": "Asia/Hovd",
+          "parts": [
+            "亚洲",
+            "科布多"
+          ]
+        },
+        {
+          "country": "格鲁吉亚",
+          "id": "Asia/Tbilisi",
+          "parts": [
+            "亚洲",
+            "第比利斯"
+          ]
+        },
+        {
+          "country": "以色列",
+          "id": "Asia/Jerusalem",
+          "parts": [
+            "亚洲",
+            "耶路撒冷"
+          ]
+        },
+        {
+          "country": "越南",
+          "id": "Asia/Ho_Chi_Minh",
+          "parts": [
+            "亚洲",
+            "胡志明市"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Sakhalin",
+          "parts": [
+            "亚洲",
+            "萨哈林"
+          ]
+        },
+        {
+          "country": "黎巴嫩",
+          "id": "Asia/Beirut",
+          "parts": [
+            "亚洲",
+            "贝鲁特"
+          ]
+        },
+        {
+          "country": "孟加拉国",
+          "id": "Asia/Dhaka",
+          "parts": [
+            "亚洲",
+            "达卡"
+          ]
+        },
+        {
+          "country": "阿拉伯联合酋长国",
+          "id": "Asia/Dubai",
+          "parts": [
+            "亚洲",
+            "迪拜"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Omsk",
+          "parts": [
+            "亚洲",
+            "鄂木斯克"
+          ]
+        },
+        {
+          "country": "柬埔寨",
+          "id": "Asia/Phnom_Penh",
+          "parts": [
+            "亚洲",
+            "金边"
+          ]
+        },
+        {
+          "country": "土库曼斯坦",
+          "id": "Asia/Ashgabat",
+          "parts": [
+            "亚洲",
+            "阿什哈巴德"
+          ]
+        },
+        {
+          "country": "哈萨克斯坦",
+          "id": "Asia/Aqtau",
+          "parts": [
+            "亚洲",
+            "阿克套"
+          ]
+        },
+        {
+          "country": "哈萨克斯坦",
+          "id": "Asia/Aqtobe",
+          "parts": [
+            "亚洲",
+            "阿克托别"
+          ]
+        },
+        {
+          "country": "哈萨克斯坦",
+          "id": "Asia/Almaty",
+          "parts": [
+            "亚洲",
+            "阿拉木图"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Anadyr",
+          "parts": [
+            "亚洲",
+            "阿纳德尔"
+          ]
+        },
+        {
+          "country": "印度尼西亚",
+          "id": "Asia/Jakarta",
+          "parts": [
+            "亚洲",
+            "雅加达"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Yakutsk",
+          "parts": [
+            "亚洲",
+            "雅库茨克"
+          ]
+        },
+        {
+          "country": "韩国",
+          "id": "Asia/Seoul",
+          "parts": [
+            "亚洲",
+            "首尔"
+          ]
+        },
+        {
+          "country": "中国香港特别行政区",
+          "id": "Asia/Hong_Kong",
+          "parts": [
+            "亚洲",
+            "香港"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Asia/Magadan",
+          "parts": [
+            "亚洲",
+            "马加丹"
+          ]
+        },
+        {
+          "country": "菲律宾",
+          "id": "Asia/Manila",
+          "parts": [
+            "亚洲",
+            "马尼拉"
+          ]
+        },
+        {
+          "country": "阿曼",
+          "id": "Asia/Muscat",
+          "parts": [
+            "亚洲",
+            "马斯喀特"
+          ]
+        },
+        {
+          "country": "斯瓦尔巴和扬马延",
+          "id": "Arctic/Longyearbyen",
+          "parts": [
+            "北冰洋",
+            "朗伊尔城"
+          ]
+        },
+        {
+          "id": "UTC",
+          "parts": [
+            "协调世界时"
+          ]
+        },
+        {
+          "id": "Antarctica/South_Pole",
+          "parts": [
+            "南极洲",
+            "南极"
+          ]
+        },
+        {
+          "country": "南极洲",
+          "id": "Antarctica/Casey",
+          "parts": [
+            "南极洲",
+            "卡塞"
+          ]
+        },
+        {
+          "country": "南极洲",
+          "id": "Antarctica/Palmer",
+          "parts": [
+            "南极洲",
+            "帕尔默"
+          ]
+        },
+        {
+          "country": "南极洲",
+          "id": "Antarctica/Davis",
+          "parts": [
+            "南极洲",
+            "戴维斯"
+          ]
+        },
+        {
+          "country": "南极洲",
+          "id": "Antarctica/Syowa",
+          "parts": [
+            "南极洲",
+            "昭和"
+          ]
+        },
+        {
+          "country": "南极洲",
+          "id": "Antarctica/Vostok",
+          "parts": [
+            "南极洲",
+            "沃斯托克"
+          ]
+        },
+        {
+          "country": "南极洲",
+          "id": "Antarctica/Rothera",
+          "parts": [
+            "南极洲",
+            "罗瑟拉"
+          ]
+        },
+        {
+          "country": "南极洲",
+          "id": "Antarctica/Mawson",
+          "parts": [
+            "南极洲",
+            "莫森"
+          ]
+        },
+        {
+          "country": "南极洲",
+          "id": "Antarctica/DumontDUrville",
+          "parts": [
+            "南极洲",
+            "迪蒙·迪维尔"
+          ]
+        },
+        {
+          "country": "南极洲",
+          "id": "Antarctica/McMurdo",
+          "parts": [
+            "南极洲",
+            "麦克默多"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Antarctica/Macquarie",
+          "parts": [
+            "南极洲",
+            "麦夸里岛"
+          ]
+        },
+        {
+          "country": "科科斯（基林）群岛",
+          "id": "Indian/Cocos",
+          "parts": [
+            "印度洋",
+            "可可斯"
+          ]
+        },
+        {
+          "country": "圣诞岛",
+          "id": "Indian/Christmas",
+          "parts": [
+            "印度洋",
+            "圣诞岛"
+          ]
+        },
+        {
+          "country": "马达加斯加",
+          "id": "Indian/Antananarivo",
+          "parts": [
+            "印度洋",
+            "安塔那那利佛"
+          ]
+        },
+        {
+          "country": "查戈斯群岛",
+          "id": "Indian/Chagos",
+          "parts": [
+            "印度洋",
+            "查戈斯"
+          ]
+        },
+        {
+          "country": "毛里求斯",
+          "id": "Indian/Mauritius",
+          "parts": [
+            "印度洋",
+            "毛里求斯"
+          ]
+        },
+        {
+          "country": "留尼汪",
+          "id": "Indian/Reunion",
+          "parts": [
+            "印度洋",
+            "留尼汪"
+          ]
+        },
+        {
+          "country": "科摩罗",
+          "id": "Indian/Comoro",
+          "parts": [
+            "印度洋",
+            "科摩罗"
+          ]
+        },
+        {
+          "country": "塞舌尔",
+          "id": "Indian/Mahe",
+          "parts": [
+            "印度洋",
+            "马埃岛"
+          ]
+        },
+        {
+          "country": "马尔代夫",
+          "id": "Indian/Maldives",
+          "parts": [
+            "印度洋",
+            "马尔代夫"
+          ]
+        },
+        {
+          "country": "马约特",
+          "id": "Indian/Mayotte",
+          "parts": [
+            "印度洋",
+            "马约特"
+          ]
+        },
+        {
+          "country": "葡萄牙",
+          "id": "Atlantic/Azores",
+          "parts": [
+            "大西洋",
+            "亚速尔群岛"
+          ]
+        },
+        {
+          "country": "佛得角",
+          "id": "Atlantic/Cape_Verde",
+          "parts": [
+            "大西洋",
+            "佛得角"
+          ]
+        },
+        {
+          "country": "西班牙",
+          "id": "Atlantic/Canary",
+          "parts": [
+            "大西洋",
+            "加那利"
+          ]
+        },
+        {
+          "country": "南乔治亚和南桑威奇群岛",
+          "id": "Atlantic/South_Georgia",
+          "parts": [
+            "大西洋",
+            "南乔治亚"
+          ]
+        },
+        {
+          "country": "圣赫勒拿",
+          "id": "Atlantic/St_Helena",
+          "parts": [
+            "大西洋",
+            "圣赫勒拿"
+          ]
+        },
+        {
+          "country": "福克兰群岛",
+          "id": "Atlantic/Stanley",
+          "parts": [
+            "大西洋",
+            "斯坦利"
+          ]
+        },
+        {
+          "country": "法罗群岛",
+          "id": "Atlantic/Faroe",
+          "parts": [
+            "大西洋",
+            "法罗"
+          ]
+        },
+        {
+          "country": "百慕大",
+          "id": "Atlantic/Bermuda",
+          "parts": [
+            "大西洋",
+            "百慕大"
+          ]
+        },
+        {
+          "country": "冰岛",
+          "id": "Atlantic/Reykjavik",
+          "parts": [
+            "大西洋",
+            "雷克雅未克"
+          ]
+        },
+        {
+          "country": "葡萄牙",
+          "id": "Atlantic/Madeira",
+          "parts": [
+            "大西洋",
+            "马德拉"
+          ]
+        },
+        {
+          "country": "汤加",
+          "id": "Pacific/Tongatapu",
+          "parts": [
+            "太平洋",
+            "东加塔布"
+          ]
+        },
+        {
+          "country": "美国本土外小岛屿",
+          "id": "Pacific/Midway",
+          "parts": [
+            "太平洋",
+            "中途岛"
+          ]
+        },
+        {
+          "country": "关岛",
+          "id": "Pacific/Guam",
+          "parts": [
+            "太平洋",
+            "关岛"
+          ]
+        },
+        {
+          "country": "新喀里多尼亚",
+          "id": "Pacific/Noumea",
+          "parts": [
+            "太平洋",
+            "努美阿"
+          ]
+        },
+        {
+          "country": "瓦努阿图",
+          "id": "Pacific/Efate",
+          "parts": [
+            "太平洋",
+            "埃法特"
+          ]
+        },
+        {
+          "country": "基里巴斯",
+          "id": "Pacific/Kiritimati",
+          "parts": [
+            "太平洋",
+            "基里地马地岛"
+          ]
+        },
+        {
+          "country": "法属波利尼西亚",
+          "id": "Pacific/Tahiti",
+          "parts": [
+            "太平洋",
+            "塔希提"
+          ]
+        },
+        {
+          "country": "基里巴斯",
+          "id": "Pacific/Tarawa",
+          "parts": [
+            "太平洋",
+            "塔拉瓦"
+          ]
+        },
+        {
+          "country": "北马里亚纳群岛",
+          "id": "Pacific/Saipan",
+          "parts": [
+            "太平洋",
+            "塞班"
+          ]
+        },
+        {
+          "country": "智利",
+          "id": "Pacific/Easter",
+          "parts": [
+            "太平洋",
+            "复活节岛"
+          ]
+        },
+        {
+          "country": "马绍尔群岛",
+          "id": "Pacific/Kwajalein",
+          "parts": [
+            "太平洋",
+            "夸贾林"
+          ]
+        },
+        {
+          "country": "新西兰",
+          "id": "Pacific/Auckland",
+          "parts": [
+            "太平洋",
+            "奥克兰"
+          ]
+        },
+        {
+          "country": "美国本土外小岛屿",
+          "id": "Pacific/Wake",
+          "parts": [
+            "太平洋",
+            "威克"
+          ]
+        },
+        {
+          "country": "图瓦卢",
+          "id": "Pacific/Funafuti",
+          "parts": [
+            "太平洋",
+            "富纳富提"
+          ]
+        },
+        {
+          "country": "帕劳",
+          "id": "Pacific/Palau",
+          "parts": [
+            "太平洋",
+            "帕劳"
+          ]
+        },
+        {
+          "country": "美属萨摩亚",
+          "id": "Pacific/Pago_Pago",
+          "parts": [
+            "太平洋",
+            "帕果帕果"
+          ]
+        },
+        {
+          "country": "密克罗尼西亚",
+          "id": "Pacific/Kosrae",
+          "parts": [
+            "太平洋",
+            "库赛埃"
+          ]
+        },
+        {
+          "country": "库克群岛",
+          "id": "Pacific/Rarotonga",
+          "parts": [
+            "太平洋",
+            "拉罗汤加"
+          ]
+        },
+        {
+          "country": "斐济",
+          "id": "Pacific/Fiji",
+          "parts": [
+            "太平洋",
+            "斐济"
+          ]
+        },
+        {
+          "country": "新西兰",
+          "id": "Pacific/Chatham",
+          "parts": [
+            "太平洋",
+            "查塔姆"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "Pacific/Honolulu",
+          "parts": [
+            "太平洋",
+            "檀香山"
+          ]
+        },
+        {
+          "country": "托克劳",
+          "id": "Pacific/Fakaofo",
+          "parts": [
+            "太平洋",
+            "法考福"
+          ]
+        },
+        {
+          "country": "密克罗尼西亚",
+          "id": "Pacific/Pohnpei",
+          "parts": [
+            "太平洋",
+            "波纳佩岛"
+          ]
+        },
+        {
+          "country": "密克罗尼西亚",
+          "id": "Pacific/Chuuk",
+          "parts": [
+            "太平洋",
+            "特鲁克群岛"
+          ]
+        },
+        {
+          "country": "瑙鲁",
+          "id": "Pacific/Nauru",
+          "parts": [
+            "太平洋",
+            "瑙鲁"
+          ]
+        },
+        {
+          "country": "所罗门群岛",
+          "id": "Pacific/Guadalcanal",
+          "parts": [
+            "太平洋",
+            "瓜达尔卡纳尔"
+          ]
+        },
+        {
+          "country": "瓦利斯和富图纳",
+          "id": "Pacific/Wallis",
+          "parts": [
+            "太平洋",
+            "瓦利斯"
+          ]
+        },
+        {
+          "country": "法属波利尼西亚",
+          "id": "Pacific/Gambier",
+          "parts": [
+            "太平洋",
+            "甘比尔"
+          ]
+        },
+        {
+          "country": "皮特凯恩群岛",
+          "id": "Pacific/Pitcairn",
+          "parts": [
+            "太平洋",
+            "皮特凯恩"
+          ]
+        },
+        {
+          "country": "厄瓜多尔",
+          "id": "Pacific/Galapagos",
+          "parts": [
+            "太平洋",
+            "科隆群岛"
+          ]
+        },
+        {
+          "country": "纽埃",
+          "id": "Pacific/Niue",
+          "parts": [
+            "太平洋",
+            "纽埃"
+          ]
+        },
+        {
+          "country": "巴布亚新几内亚",
+          "id": "Pacific/Port_Moresby",
+          "parts": [
+            "太平洋",
+            "莫尔兹比港"
+          ]
+        },
+        {
+          "country": "诺福克岛",
+          "id": "Pacific/Norfolk",
+          "parts": [
+            "太平洋",
+            "诺福克"
+          ]
+        },
+        {
+          "country": "萨摩亚",
+          "id": "Pacific/Apia",
+          "parts": [
+            "太平洋",
+            "阿皮亚"
+          ]
+        },
+        {
+          "country": "法属波利尼西亚",
+          "id": "Pacific/Marquesas",
+          "parts": [
+            "太平洋",
+            "马克萨斯"
+          ]
+        },
+        {
+          "country": "马绍尔群岛",
+          "id": "Pacific/Majuro",
+          "parts": [
+            "太平洋",
+            "马朱罗"
+          ]
+        },
+        {
+          "country": "土耳其",
+          "id": "Europe/Istanbul",
+          "parts": [
+            "欧洲",
+            "伊斯坦布尔"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Europe/Volgograd",
+          "parts": [
+            "欧洲",
+            "伏尔加格勒"
+          ]
+        },
+        {
+          "country": "英国",
+          "id": "Europe/London",
+          "parts": [
+            "欧洲",
+            "伦敦"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Europe/Kaliningrad",
+          "parts": [
+            "欧洲",
+            "加里宁格勒"
+          ]
+        },
+        {
+          "country": "波兰",
+          "id": "Europe/Warsaw",
+          "parts": [
+            "欧洲",
+            "华沙"
+          ]
+        },
+        {
+          "country": "斯洛文尼亚",
+          "id": "Europe/Ljubljana",
+          "parts": [
+            "欧洲",
+            "卢布尔雅那"
+          ]
+        },
+        {
+          "country": "卢森堡",
+          "id": "Europe/Luxembourg",
+          "parts": [
+            "欧洲",
+            "卢森堡"
+          ]
+        },
+        {
+          "country": "丹麦",
+          "id": "Europe/Copenhagen",
+          "parts": [
+            "欧洲",
+            "哥本哈根"
+          ]
+        },
+        {
+          "country": "圣马力诺",
+          "id": "Europe/San_Marino",
+          "parts": [
+            "欧洲",
+            "圣马力诺"
+          ]
+        },
+        {
+          "country": "阿尔巴尼亚",
+          "id": "Europe/Tirane",
+          "parts": [
+            "欧洲",
+            "地拉那"
+          ]
+        },
+        {
+          "country": "摩尔多瓦",
+          "id": "Europe/Chisinau",
+          "parts": [
+            "欧洲",
+            "基希讷乌"
+          ]
+        },
+        {
+          "country": "乌克兰",
+          "id": "Europe/Kiev",
+          "parts": [
+            "欧洲",
+            "基辅"
+          ]
+        },
+        {
+          "country": "爱沙尼亚",
+          "id": "Europe/Tallinn",
+          "parts": [
+            "欧洲",
+            "塔林"
+          ]
+        },
+        {
+          "country": "挪威",
+          "id": "Europe/Oslo",
+          "parts": [
+            "欧洲",
+            "奥斯陆"
+          ]
+        },
+        {
+          "country": "安道尔",
+          "id": "Europe/Andorra",
+          "parts": [
+            "欧洲",
+            "安道尔"
+          ]
+        },
+        {
+          "country": "法国",
+          "id": "Europe/Paris",
+          "parts": [
+            "欧洲",
+            "巴黎"
+          ]
+        },
+        {
+          "country": "罗马尼亚",
+          "id": "Europe/Bucharest",
+          "parts": [
+            "欧洲",
+            "布加勒斯特"
+          ]
+        },
+        {
+          "country": "捷克",
+          "id": "Europe/Prague",
+          "parts": [
+            "欧洲",
+            "布拉格"
+          ]
+        },
+        {
+          "country": "斯洛伐克",
+          "id": "Europe/Bratislava",
+          "parts": [
+            "欧洲",
+            "布拉迪斯拉发"
+          ]
+        },
+        {
+          "country": "德国",
+          "id": "Europe/Busingen",
+          "parts": [
+            "欧洲",
+            "布辛根"
+          ]
+        },
+        {
+          "country": "匈牙利",
+          "id": "Europe/Budapest",
+          "parts": [
+            "欧洲",
+            "布达佩斯"
+          ]
+        },
+        {
+          "country": "比利时",
+          "id": "Europe/Brussels",
+          "parts": [
+            "欧洲",
+            "布鲁塞尔"
+          ]
+        },
+        {
+          "country": "摩纳哥",
+          "id": "Europe/Monaco",
+          "parts": [
+            "欧洲",
+            "摩纳哥"
+          ]
+        },
+        {
+          "country": "瑞典",
+          "id": "Europe/Stockholm",
+          "parts": [
+            "欧洲",
+            "斯德哥尔摩"
+          ]
+        },
+        {
+          "country": "北马其顿",
+          "id": "Europe/Skopje",
+          "parts": [
+            "欧洲",
+            "斯科普里"
+          ]
+        },
+        {
+          "country": "白俄罗斯",
+          "id": "Europe/Minsk",
+          "parts": [
+            "欧洲",
+            "明斯克"
+          ]
+        },
+        {
+          "country": "德国",
+          "id": "Europe/Berlin",
+          "parts": [
+            "欧洲",
+            "柏林"
+          ]
+        },
+        {
+          "country": "根西岛",
+          "id": "Europe/Guernsey",
+          "parts": [
+            "欧洲",
+            "根西岛"
+          ]
+        },
+        {
+          "country": "梵蒂冈",
+          "id": "Europe/Vatican",
+          "parts": [
+            "欧洲",
+            "梵蒂冈"
+          ]
+        },
+        {
+          "country": "黑山",
+          "id": "Europe/Podgorica",
+          "parts": [
+            "欧洲",
+            "波德戈里察"
+          ]
+        },
+        {
+          "country": "泽西岛",
+          "id": "Europe/Jersey",
+          "parts": [
+            "欧洲",
+            "泽西岛"
+          ]
+        },
+        {
+          "country": "奥兰群岛",
+          "id": "Europe/Mariehamn",
+          "parts": [
+            "欧洲",
+            "玛丽港"
+          ]
+        },
+        {
+          "country": "列支敦士登",
+          "id": "Europe/Vaduz",
+          "parts": [
+            "欧洲",
+            "瓦杜兹"
+          ]
+        },
+        {
+          "country": "直布罗陀",
+          "id": "Europe/Gibraltar",
+          "parts": [
+            "欧洲",
+            "直布罗陀"
+          ]
+        },
+        {
+          "country": "保加利亚",
+          "id": "Europe/Sofia",
+          "parts": [
+            "欧洲",
+            "索非亚"
+          ]
+        },
+        {
+          "country": "奥地利",
+          "id": "Europe/Vienna",
+          "parts": [
+            "欧洲",
+            "维也纳"
+          ]
+        },
+        {
+          "country": "立陶宛",
+          "id": "Europe/Vilnius",
+          "parts": [
+            "欧洲",
+            "维尔纽斯"
+          ]
+        },
+        {
+          "country": "意大利",
+          "id": "Europe/Rome",
+          "parts": [
+            "欧洲",
+            "罗马"
+          ]
+        },
+        {
+          "country": "瑞士",
+          "id": "Europe/Zurich",
+          "parts": [
+            "欧洲",
+            "苏黎世"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Europe/Moscow",
+          "parts": [
+            "欧洲",
+            "莫斯科"
+          ]
+        },
+        {
+          "country": "波斯尼亚和黑塞哥维那",
+          "id": "Europe/Sarajevo",
+          "parts": [
+            "欧洲",
+            "萨拉热窝"
+          ]
+        },
+        {
+          "country": "克罗地亚",
+          "id": "Europe/Zagreb",
+          "parts": [
+            "欧洲",
+            "萨格勒布"
+          ]
+        },
+        {
+          "country": "俄罗斯",
+          "id": "Europe/Samara",
+          "parts": [
+            "欧洲",
+            "萨马拉"
+          ]
+        },
+        {
+          "country": "塞尔维亚",
+          "id": "Europe/Belgrade",
+          "parts": [
+            "欧洲",
+            "贝尔格莱德"
+          ]
+        },
+        {
+          "country": "芬兰",
+          "id": "Europe/Helsinki",
+          "parts": [
+            "欧洲",
+            "赫尔辛基"
+          ]
+        },
+        {
+          "country": "乌克兰",
+          "id": "Europe/Simferopol",
+          "parts": [
+            "欧洲",
+            "辛菲罗波尔"
+          ]
+        },
+        {
+          "country": "爱尔兰",
+          "id": "Europe/Dublin",
+          "parts": [
+            "欧洲",
+            "都柏林"
+          ]
+        },
+        {
+          "country": "拉脱维亚",
+          "id": "Europe/Riga",
+          "parts": [
+            "欧洲",
+            "里加"
+          ]
+        },
+        {
+          "country": "葡萄牙",
+          "id": "Europe/Lisbon",
+          "parts": [
+            "欧洲",
+            "里斯本"
+          ]
+        },
+        {
+          "country": "荷兰",
+          "id": "Europe/Amsterdam",
+          "parts": [
+            "欧洲",
+            "阿姆斯特丹"
+          ]
+        },
+        {
+          "country": "希腊",
+          "id": "Europe/Athens",
+          "parts": [
+            "欧洲",
+            "雅典"
+          ]
+        },
+        {
+          "country": "西班牙",
+          "id": "Europe/Madrid",
+          "parts": [
+            "欧洲",
+            "马德里"
+          ]
+        },
+        {
+          "country": "马恩岛",
+          "id": "Europe/Isle_of_Man",
+          "parts": [
+            "欧洲",
+            "马恩岛"
+          ]
+        },
+        {
+          "country": "马耳他",
+          "id": "Europe/Malta",
+          "parts": [
+            "欧洲",
+            "马耳他"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Australia/Melbourne",
+          "parts": [
+            "澳大利亚",
+            "墨尔本"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Australia/Eucla",
+          "parts": [
+            "澳大利亚",
+            "尤克拉"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Australia/Broken_Hill",
+          "parts": [
+            "澳大利亚",
+            "布罗肯希尔"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Australia/Brisbane",
+          "parts": [
+            "澳大利亚",
+            "布里斯班"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Australia/Sydney",
+          "parts": [
+            "澳大利亚",
+            "悉尼"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Australia/Lindeman",
+          "parts": [
+            "澳大利亚",
+            "林德曼"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Australia/Perth",
+          "parts": [
+            "澳大利亚",
+            "珀斯"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Australia/Lord_Howe",
+          "parts": [
+            "澳大利亚",
+            "豪勋爵岛"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Australia/Darwin",
+          "parts": [
+            "澳大利亚",
+            "达尔文"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Australia/Adelaide",
+          "parts": [
+            "澳大利亚",
+            "阿德莱德"
+          ]
+        },
+        {
+          "country": "澳大利亚",
+          "id": "Australia/Hobart",
+          "parts": [
+            "澳大利亚",
+            "霍巴特"
+          ]
+        },
+        {
+          "country": "智利",
+          "id": "America/Coyhaique",
+          "parts": [
+            "美洲",
+            "Coyhaique"
+          ]
+        },
+        {
+          "country": "荷属圣马丁",
+          "id": "America/Lower_Princes",
+          "parts": [
+            "美洲",
+            "下太子区"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Denver",
+          "parts": [
+            "美洲",
+            "丹佛"
+          ]
+        },
+        {
+          "country": "格陵兰",
+          "id": "America/Danmarkshavn",
+          "parts": [
+            "美洲",
+            "丹马沙文"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Yakutat",
+          "parts": [
+            "美洲",
+            "亚库塔特"
+          ]
+        },
+        {
+          "country": "巴拉圭",
+          "id": "America/Asuncion",
+          "parts": [
+            "美洲",
+            "亚松森"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Inuvik",
+          "parts": [
+            "美洲",
+            "伊努维克"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Iqaluit",
+          "parts": [
+            "美洲",
+            "伊魁特"
+          ]
+        },
+        {
+          "country": "伯利兹",
+          "id": "America/Belize",
+          "parts": [
+            "美洲",
+            "伯利兹"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Eirunepe",
+          "parts": [
+            "美洲",
+            "依伦尼贝"
+          ]
+        },
+        {
+          "country": "荷属加勒比区",
+          "id": "America/Kralendijk",
+          "parts": [
+            "美洲",
+            "克拉伦代克"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Creston",
+          "parts": [
+            "美洲",
+            "克雷斯顿"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Rankin_Inlet",
+          "parts": [
+            "美洲",
+            "兰今湾"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Phoenix",
+          "parts": [
+            "美洲",
+            "凤凰城"
+          ]
+        },
+        {
+          "country": "秘鲁",
+          "id": "America/Lima",
+          "parts": [
+            "美洲",
+            "利马"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Cambridge_Bay",
+          "parts": [
+            "美洲",
+            "剑桥湾"
+          ]
+        },
+        {
+          "country": "委内瑞拉",
+          "id": "America/Caracas",
+          "parts": [
+            "美洲",
+            "加拉加斯"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/North_Dakota/New_Salem",
+          "parts": [
+            "美洲",
+            "北达科他州",
+            "新塞勒姆"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/North_Dakota/Beulah",
+          "parts": [
+            "美洲",
+            "北达科他州",
+            "比尤拉"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/North_Dakota/Center",
+          "parts": [
+            "美洲",
+            "北达科他州",
+            "申特"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Boise",
+          "parts": [
+            "美洲",
+            "博伊西"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Boa_Vista",
+          "parts": [
+            "美洲",
+            "博阿维斯塔"
+          ]
+        },
+        {
+          "country": "法属圭亚那",
+          "id": "America/Cayenne",
+          "parts": [
+            "美洲",
+            "卡宴"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Indiana/Indianapolis",
+          "parts": [
+            "美洲",
+            "印第安纳州",
+            "印第安纳波利斯"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Indiana/Winamac",
+          "parts": [
+            "美洲",
+            "印第安纳州",
+            "威纳马克"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Indiana/Petersburg",
+          "parts": [
+            "美洲",
+            "印第安纳州",
+            "彼得斯堡"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Indiana/Vincennes",
+          "parts": [
+            "美洲",
+            "印第安纳州",
+            "温森斯"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Indiana/Tell_City",
+          "parts": [
+            "美洲",
+            "印第安纳州",
+            "特尔城"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Indiana/Vevay",
+          "parts": [
+            "美洲",
+            "印第安纳州",
+            "维维市"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Indiana/Knox",
+          "parts": [
+            "美洲",
+            "印第安纳州",
+            "诺克斯"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Indiana/Marengo",
+          "parts": [
+            "美洲",
+            "印第安纳州",
+            "马伦戈"
+          ]
+        },
+        {
+          "country": "危地马拉",
+          "id": "America/Guatemala",
+          "parts": [
+            "美洲",
+            "危地马拉"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Goose_Bay",
+          "parts": [
+            "美洲",
+            "古斯湾"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Halifax",
+          "parts": [
+            "美洲",
+            "哈利法克斯"
+          ]
+        },
+        {
+          "country": "古巴",
+          "id": "America/Havana",
+          "parts": [
+            "美洲",
+            "哈瓦那"
+          ]
+        },
+        {
+          "country": "哥斯达黎加",
+          "id": "America/Costa_Rica",
+          "parts": [
+            "美洲",
+            "哥斯达黎加"
+          ]
+        },
+        {
+          "country": "格陵兰",
+          "id": "America/Thule",
+          "parts": [
+            "美洲",
+            "图勒"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Sao_Paulo",
+          "parts": [
+            "美洲",
+            "圣保罗"
+          ]
+        },
+        {
+          "country": "圣卢西亚",
+          "id": "America/St_Lucia",
+          "parts": [
+            "美洲",
+            "圣卢西亚"
+          ]
+        },
+        {
+          "country": "智利",
+          "id": "America/Santiago",
+          "parts": [
+            "美洲",
+            "圣地亚哥"
+          ]
+        },
+        {
+          "country": "圣基茨和尼维斯",
+          "id": "America/St_Kitts",
+          "parts": [
+            "美洲",
+            "圣基茨"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Santarem",
+          "parts": [
+            "美洲",
+            "圣塔伦"
+          ]
+        },
+        {
+          "country": "多米尼加共和国",
+          "id": "America/Santo_Domingo",
+          "parts": [
+            "美洲",
+            "圣多明各"
+          ]
+        },
+        {
+          "country": "圣巴泰勒米",
+          "id": "America/St_Barthelemy",
+          "parts": [
+            "美洲",
+            "圣巴泰勒米岛"
+          ]
+        },
+        {
+          "country": "美属维尔京群岛",
+          "id": "America/St_Thomas",
+          "parts": [
+            "美洲",
+            "圣托马斯"
+          ]
+        },
+        {
+          "country": "圣文森特和格林纳丁斯",
+          "id": "America/St_Vincent",
+          "parts": [
+            "美洲",
+            "圣文森特"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/St_Johns",
+          "parts": [
+            "美洲",
+            "圣约翰斯"
+          ]
+        },
+        {
+          "country": "圭亚那",
+          "id": "America/Guyana",
+          "parts": [
+            "美洲",
+            "圭亚那"
+          ]
+        },
+        {
+          "country": "墨西哥",
+          "id": "America/Cancun",
+          "parts": [
+            "美洲",
+            "坎昆"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Edmonton",
+          "parts": [
+            "美洲",
+            "埃德蒙顿"
+          ]
+        },
+        {
+          "country": "墨西哥",
+          "id": "America/Hermosillo",
+          "parts": [
+            "美洲",
+            "埃莫西约"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Adak",
+          "parts": [
+            "美洲",
+            "埃达克"
+          ]
+        },
+        {
+          "country": "墨西哥",
+          "id": "America/Mexico_City",
+          "parts": [
+            "美洲",
+            "墨西哥城"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Toronto",
+          "parts": [
+            "美洲",
+            "多伦多"
+          ]
+        },
+        {
+          "country": "多米尼克",
+          "id": "America/Dominica",
+          "parts": [
+            "美洲",
+            "多米尼加"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Campo_Grande",
+          "parts": [
+            "美洲",
+            "大坎普"
+          ]
+        },
+        {
+          "country": "特克斯和凯科斯群岛",
+          "id": "America/Grand_Turk",
+          "parts": [
+            "美洲",
+            "大特克"
+          ]
+        },
+        {
+          "country": "海地",
+          "id": "America/Port-au-Prince",
+          "parts": [
+            "美洲",
+            "太子港"
+          ]
+        },
+        {
+          "country": "墨西哥",
+          "id": "America/Chihuahua",
+          "parts": [
+            "美洲",
+            "奇瓦瓦"
+          ]
+        },
+        {
+          "country": "墨西哥",
+          "id": "America/Ojinaga",
+          "parts": [
+            "美洲",
+            "奥希纳加"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Anchorage",
+          "parts": [
+            "美洲",
+            "安克雷奇"
+          ]
+        },
+        {
+          "country": "安圭拉",
+          "id": "America/Anguilla",
+          "parts": [
+            "美洲",
+            "安圭拉"
+          ]
+        },
+        {
+          "country": "安提瓜和巴布达",
+          "id": "America/Antigua",
+          "parts": [
+            "美洲",
+            "安提瓜"
+          ]
+        },
+        {
+          "country": "圣皮埃尔和密克隆群岛",
+          "id": "America/Miquelon",
+          "parts": [
+            "美洲",
+            "密克隆"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Bahia",
+          "parts": [
+            "美洲",
+            "巴伊亚"
+          ]
+        },
+        {
+          "country": "墨西哥",
+          "id": "America/Bahia_Banderas",
+          "parts": [
+            "美洲",
+            "巴伊亚班德拉斯"
+          ]
+        },
+        {
+          "country": "巴巴多斯",
+          "id": "America/Barbados",
+          "parts": [
+            "美洲",
+            "巴巴多斯"
+          ]
+        },
+        {
+          "country": "巴拿马",
+          "id": "America/Panama",
+          "parts": [
+            "美洲",
+            "巴拿马"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Blanc-Sablon",
+          "parts": [
+            "美洲",
+            "布兰克萨布隆"
+          ]
+        },
+        {
+          "country": "苏里南",
+          "id": "America/Paramaribo",
+          "parts": [
+            "美洲",
+            "帕拉马里博"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Cuiaba",
+          "parts": [
+            "美洲",
+            "库亚巴"
+          ]
+        },
+        {
+          "country": "库拉索",
+          "id": "America/Curacao",
+          "parts": [
+            "美洲",
+            "库拉索"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Detroit",
+          "parts": [
+            "美洲",
+            "底特律"
+          ]
+        },
+        {
+          "country": "开曼群岛",
+          "id": "America/Cayman",
+          "parts": [
+            "美洲",
+            "开曼"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Whitehorse",
+          "parts": [
+            "美洲",
+            "怀特霍斯"
+          ]
+        },
+        {
+          "country": "英属维尔京群岛",
+          "id": "America/Tortola",
+          "parts": [
+            "美洲",
+            "托尔托拉"
+          ]
+        },
+        {
+          "country": "玻利维亚",
+          "id": "America/La_Paz",
+          "parts": [
+            "美洲",
+            "拉巴斯"
+          ]
+        },
+        {
+          "country": "巴哈马",
+          "id": "America/Nassau",
+          "parts": [
+            "美洲",
+            "拿骚"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Swift_Current",
+          "parts": [
+            "美洲",
+            "斯威夫特卡伦特"
+          ]
+        },
+        {
+          "country": "格陵兰",
+          "id": "America/Scoresbysund",
+          "parts": [
+            "美洲",
+            "斯科列斯比桑德"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Juneau",
+          "parts": [
+            "美洲",
+            "朱诺"
+          ]
+        },
+        {
+          "country": "格林纳达",
+          "id": "America/Grenada",
+          "parts": [
+            "美洲",
+            "格林纳达"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Glace_Bay",
+          "parts": [
+            "美洲",
+            "格莱斯贝"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Metlakatla",
+          "parts": [
+            "美洲",
+            "梅特拉卡特拉"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Menominee",
+          "parts": [
+            "美洲",
+            "梅诺米尼"
+          ]
+        },
+        {
+          "country": "墨西哥",
+          "id": "America/Merida",
+          "parts": [
+            "美洲",
+            "梅里达"
+          ]
+        },
+        {
+          "country": "哥伦比亚",
+          "id": "America/Bogota",
+          "parts": [
+            "美洲",
+            "波哥大"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Porto_Velho",
+          "parts": [
+            "美洲",
+            "波多韦柳"
+          ]
+        },
+        {
+          "country": "波多黎各",
+          "id": "America/Puerto_Rico",
+          "parts": [
+            "美洲",
+            "波多黎各"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Los_Angeles",
+          "parts": [
+            "美洲",
+            "洛杉矶"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Noronha",
+          "parts": [
+            "美洲",
+            "洛罗尼亚"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Vancouver",
+          "parts": [
+            "美洲",
+            "温哥华"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Winnipeg",
+          "parts": [
+            "美洲",
+            "温尼伯"
+          ]
+        },
+        {
+          "country": "牙买加",
+          "id": "America/Jamaica",
+          "parts": [
+            "美洲",
+            "牙买加"
+          ]
+        },
+        {
+          "country": "洪都拉斯",
+          "id": "America/Tegucigalpa",
+          "parts": [
+            "美洲",
+            "特古西加尔巴"
+          ]
+        },
+        {
+          "country": "厄瓜多尔",
+          "id": "America/Guayaquil",
+          "parts": [
+            "美洲",
+            "瓜亚基尔"
+          ]
+        },
+        {
+          "country": "瓜德罗普",
+          "id": "America/Guadeloupe",
+          "parts": [
+            "美洲",
+            "瓜德罗普"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Fortaleza",
+          "parts": [
+            "美洲",
+            "福塔雷萨"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Recife",
+          "parts": [
+            "美洲",
+            "累西腓"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/New_York",
+          "parts": [
+            "美洲",
+            "纽约"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Kentucky/Monticello",
+          "parts": [
+            "美洲",
+            "肯塔基州",
+            "蒙蒂塞洛"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Kentucky/Louisville",
+          "parts": [
+            "美洲",
+            "肯塔基州",
+            "路易斯维尔"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Chicago",
+          "parts": [
+            "美洲",
+            "芝加哥"
+          ]
+        },
+        {
+          "country": "萨尔瓦多",
+          "id": "America/El_Salvador",
+          "parts": [
+            "美洲",
+            "萨尔瓦多"
+          ]
+        },
+        {
+          "country": "墨西哥",
+          "id": "America/Tijuana",
+          "parts": [
+            "美洲",
+            "蒂华纳"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Moncton",
+          "parts": [
+            "美洲",
+            "蒙克顿"
+          ]
+        },
+        {
+          "country": "乌拉圭",
+          "id": "America/Montevideo",
+          "parts": [
+            "美洲",
+            "蒙得维的亚"
+          ]
+        },
+        {
+          "country": "蒙特塞拉特",
+          "id": "America/Montserrat",
+          "parts": [
+            "美洲",
+            "蒙特塞拉特"
+          ]
+        },
+        {
+          "country": "墨西哥",
+          "id": "America/Monterrey",
+          "parts": [
+            "美洲",
+            "蒙特雷"
+          ]
+        },
+        {
+          "country": "特立尼达和多巴哥",
+          "id": "America/Port_of_Spain",
+          "parts": [
+            "美洲",
+            "西班牙港"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Nome",
+          "parts": [
+            "美洲",
+            "诺姆"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Belem",
+          "parts": [
+            "美洲",
+            "贝伦"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Dawson",
+          "parts": [
+            "美洲",
+            "道森"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Dawson_Creek",
+          "parts": [
+            "美洲",
+            "道森克里克"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Rio_Branco",
+          "parts": [
+            "美洲",
+            "里奥布郎库"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Regina",
+          "parts": [
+            "美洲",
+            "里贾纳"
+          ]
+        },
+        {
+          "country": "美国",
+          "id": "America/Sitka",
+          "parts": [
+            "美洲",
+            "锡特卡"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Araguaina",
+          "parts": [
+            "美洲",
+            "阿拉瓜伊纳"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/Ushuaia",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "乌斯怀亚"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/Catamarca",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "卡塔马卡"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/Tucuman",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "图库曼"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/San_Juan",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "圣胡安"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/San_Luis",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "圣路易斯"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/Buenos_Aires",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "布宜诺斯艾利斯"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/La_Rioja",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "拉里奥哈"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/Cordoba",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "科尔多瓦"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/Jujuy",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "胡胡伊"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/Salta",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "萨尔塔"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/Rio_Gallegos",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "里奥加耶戈斯"
+          ]
+        },
+        {
+          "country": "阿根廷",
+          "id": "America/Argentina/Mendoza",
+          "parts": [
+            "美洲",
+            "阿根廷",
+            "门多萨"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Atikokan",
+          "parts": [
+            "美洲",
+            "阿蒂科肯"
+          ]
+        },
+        {
+          "country": "阿鲁巴",
+          "id": "America/Aruba",
+          "parts": [
+            "美洲",
+            "阿鲁巴"
+          ]
+        },
+        {
+          "country": "加拿大",
+          "id": "America/Resolute",
+          "parts": [
+            "美洲",
+            "雷索卢特"
+          ]
+        },
+        {
+          "country": "墨西哥",
+          "id": "America/Matamoros",
+          "parts": [
+            "美洲",
+            "马塔莫罗斯"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Maceio",
+          "parts": [
+            "美洲",
+            "马塞约"
+          ]
+        },
+        {
+          "country": "马提尼克",
+          "id": "America/Martinique",
+          "parts": [
+            "美洲",
+            "马提尼克"
+          ]
+        },
+        {
+          "country": "巴西",
+          "id": "America/Manaus",
+          "parts": [
+            "美洲",
+            "马瑙斯"
+          ]
+        },
+        {
+          "country": "墨西哥",
+          "id": "America/Mazatlan",
+          "parts": [
+            "美洲",
+            "马萨特兰"
+          ]
+        },
+        {
+          "country": "尼加拉瓜",
+          "id": "America/Managua",
+          "parts": [
+            "美洲",
+            "马那瓜"
+          ]
+        },
+        {
+          "country": "法属圣马丁",
+          "id": "America/Marigot",
+          "parts": [
+            "美洲",
+            "马里戈特"
+          ]
+        },
+        {
+          "country": "埃塞俄比亚",
+          "id": "Africa/Addis_Ababa",
+          "parts": [
+            "非洲",
+            "亚的斯亚贝巴"
+          ]
+        },
+        {
+          "country": "西班牙",
+          "id": "Africa/Ceuta",
+          "parts": [
+            "非洲",
+            "休达"
+          ]
+        },
+        {
+          "country": "肯尼亚",
+          "id": "Africa/Nairobi",
+          "parts": [
+            "非洲",
+            "内罗毕"
+          ]
+        },
+        {
+          "country": "加蓬",
+          "id": "Africa/Libreville",
+          "parts": [
+            "非洲",
+            "利伯维尔"
+          ]
+        },
+        {
+          "country": "毛里塔尼亚",
+          "id": "Africa/Nouakchott",
+          "parts": [
+            "非洲",
+            "努瓦克肖特"
+          ]
+        },
+        {
+          "country": "摩洛哥",
+          "id": "Africa/Casablanca",
+          "parts": [
+            "非洲",
+            "卡萨布兰卡"
+          ]
+        },
+        {
+          "country": "刚果（金）",
+          "id": "Africa/Lubumbashi",
+          "parts": [
+            "非洲",
+            "卢本巴希"
+          ]
+        },
+        {
+          "country": "赞比亚",
+          "id": "Africa/Lusaka",
+          "parts": [
+            "非洲",
+            "卢萨卡"
+          ]
+        },
+        {
+          "country": "吉布提",
+          "id": "Africa/Djibouti",
+          "parts": [
+            "非洲",
+            "吉布提"
+          ]
+        },
+        {
+          "country": "博茨瓦纳",
+          "id": "Africa/Gaborone",
+          "parts": [
+            "非洲",
+            "哈博罗内"
+          ]
+        },
+        {
+          "country": "津巴布韦",
+          "id": "Africa/Harare",
+          "parts": [
+            "非洲",
+            "哈拉雷"
+          ]
+        },
+        {
+          "country": "苏丹",
+          "id": "Africa/Khartoum",
+          "parts": [
+            "非洲",
+            "喀土穆"
+          ]
+        },
+        {
+          "country": "圣多美和普林西比",
+          "id": "Africa/Sao_Tome",
+          "parts": [
+            "非洲",
+            "圣多美"
+          ]
+        },
+        {
+          "country": "乌干达",
+          "id": "Africa/Kampala",
+          "parts": [
+            "非洲",
+            "坎帕拉"
+          ]
+        },
+        {
+          "country": "卢旺达",
+          "id": "Africa/Kigali",
+          "parts": [
+            "非洲",
+            "基加利"
+          ]
+        },
+        {
+          "country": "斯威士兰",
+          "id": "Africa/Mbabane",
+          "parts": [
+            "非洲",
+            "姆巴巴纳"
+          ]
+        },
+        {
+          "country": "尼日尔",
+          "id": "Africa/Niamey",
+          "parts": [
+            "非洲",
+            "尼亚美"
+          ]
+        },
+        {
+          "country": "马里",
+          "id": "Africa/Bamako",
+          "parts": [
+            "非洲",
+            "巴马科"
+          ]
+        },
+        {
+          "country": "马拉维",
+          "id": "Africa/Blantyre",
+          "parts": [
+            "非洲",
+            "布兰太尔"
+          ]
+        },
+        {
+          "country": "刚果（布）",
+          "id": "Africa/Brazzaville",
+          "parts": [
+            "非洲",
+            "布拉柴维尔"
+          ]
+        },
+        {
+          "country": "布隆迪",
+          "id": "Africa/Bujumbura",
+          "parts": [
+            "非洲",
+            "布琼布拉"
+          ]
+        },
+        {
+          "country": "埃及",
+          "id": "Africa/Cairo",
+          "parts": [
+            "非洲",
+            "开罗"
+          ]
+        },
+        {
+          "country": "塞拉利昂",
+          "id": "Africa/Freetown",
+          "parts": [
+            "非洲",
+            "弗里敦"
+          ]
+        },
+        {
+          "country": "乍得",
+          "id": "Africa/Ndjamena",
+          "parts": [
+            "非洲",
+            "恩贾梅纳"
+          ]
+        },
+        {
+          "country": "尼日利亚",
+          "id": "Africa/Lagos",
+          "parts": [
+            "非洲",
+            "拉各斯"
+          ]
+        },
+        {
+          "country": "索马里",
+          "id": "Africa/Mogadishu",
+          "parts": [
+            "非洲",
+            "摩加迪沙"
+          ]
+        },
+        {
+          "country": "南苏丹",
+          "id": "Africa/Juba",
+          "parts": [
+            "非洲",
+            "朱巴"
+          ]
+        },
+        {
+          "country": "喀麦隆",
+          "id": "Africa/Douala",
+          "parts": [
+            "非洲",
+            "杜阿拉"
+          ]
+        },
+        {
+          "country": "几内亚比绍",
+          "id": "Africa/Bissau",
+          "parts": [
+            "非洲",
+            "比绍"
+          ]
+        },
+        {
+          "country": "贝宁",
+          "id": "Africa/Porto-Novo",
+          "parts": [
+            "非洲",
+            "波多诺伏"
+          ]
+        },
+        {
+          "country": "多哥",
+          "id": "Africa/Lome",
+          "parts": [
+            "非洲",
+            "洛美"
+          ]
+        },
+        {
+          "country": "纳米比亚",
+          "id": "Africa/Windhoek",
+          "parts": [
+            "非洲",
+            "温得和克"
+          ]
+        },
+        {
+          "country": "中非共和国",
+          "id": "Africa/Bangui",
+          "parts": [
+            "非洲",
+            "班吉"
+          ]
+        },
+        {
+          "country": "冈比亚",
+          "id": "Africa/Banjul",
+          "parts": [
+            "非洲",
+            "班珠尔"
+          ]
+        },
+        {
+          "country": "布基纳法索",
+          "id": "Africa/Ouagadougou",
+          "parts": [
+            "非洲",
+            "瓦加杜古"
+          ]
+        },
+        {
+          "country": "利比亚",
+          "id": "Africa/Tripoli",
+          "parts": [
+            "非洲",
+            "的黎波里"
+          ]
+        },
+        {
+          "country": "几内亚",
+          "id": "Africa/Conakry",
+          "parts": [
+            "非洲",
+            "科纳克里"
+          ]
+        },
+        {
+          "country": "突尼斯",
+          "id": "Africa/Tunis",
+          "parts": [
+            "非洲",
+            "突尼斯"
+          ]
+        },
+        {
+          "country": "南非",
+          "id": "Africa/Johannesburg",
+          "parts": [
+            "非洲",
+            "约翰内斯堡"
+          ]
+        },
+        {
+          "country": "安哥拉",
+          "id": "Africa/Luanda",
+          "parts": [
+            "非洲",
+            "罗安达"
+          ]
+        },
+        {
+          "country": "利比里亚",
+          "id": "Africa/Monrovia",
+          "parts": [
+            "非洲",
+            "蒙罗维亚"
+          ]
+        },
+        {
+          "country": "塞内加尔",
+          "id": "Africa/Dakar",
+          "parts": [
+            "非洲",
+            "达喀尔"
+          ]
+        },
+        {
+          "country": "坦桑尼亚",
+          "id": "Africa/Dar_es_Salaam",
+          "parts": [
+            "非洲",
+            "达累斯萨拉姆"
+          ]
+        },
+        {
+          "country": "刚果（金）",
+          "id": "Africa/Kinshasa",
+          "parts": [
+            "非洲",
+            "金沙萨"
+          ]
+        },
+        {
+          "country": "加纳",
+          "id": "Africa/Accra",
+          "parts": [
+            "非洲",
+            "阿克拉"
+          ]
+        },
+        {
+          "country": "阿尔及利亚",
+          "id": "Africa/Algiers",
+          "parts": [
+            "非洲",
+            "阿尔及尔"
+          ]
+        },
+        {
+          "country": "西撒哈拉",
+          "id": "Africa/El_Aaiun",
+          "parts": [
+            "非洲",
+            "阿尤恩"
+          ]
+        },
+        {
+          "country": "厄立特里亚",
+          "id": "Africa/Asmara",
+          "parts": [
+            "非洲",
+            "阿斯马拉"
+          ]
+        },
+        {
+          "country": "科特迪瓦",
+          "id": "Africa/Abidjan",
+          "parts": [
+            "非洲",
+            "阿比让"
+          ]
+        },
+        {
+          "country": "莱索托",
+          "id": "Africa/Maseru",
+          "parts": [
+            "非洲",
+            "马塞卢"
+          ]
+        },
+        {
+          "country": "赤道几内亚",
+          "id": "Africa/Malabo",
+          "parts": [
+            "非洲",
+            "马拉博"
+          ]
+        },
+        {
+          "country": "莫桑比克",
+          "id": "Africa/Maputo",
+          "parts": [
+            "非洲",
+            "马普托"
+          ]
+        }
+      ]
+    },
+    "licenses": [
+      {
+        "id": "license.beta",
+        "name": "针对 Beta 软件的 SUSE(r) 最终用户许可协议"
+      },
+      {
+        "id": "license.opensuse",
+        "name": "LICENSE AGREEMENT openSUSE® Leap 16.1"
+      },
+      {
+        "id": "license.final",
+        "name": "SUSE 软件 最终用户许可协议"
+      }
+    ],
+    "network": {
+      "accessPoints": [],
+      "connections": [
+        {
+          "autoconnect": true,
+          "id": "Wired connection 1",
+          "ignoreAutoDns": false,
+          "interface": "enp0s3",
+          "method4": "auto",
+          "method6": "auto",
+          "persistent": true,
+          "state": "activated",
+          "status": "up"
+        }
+      ],
+      "devices": [
+        {
+          "carrier": true,
+          "connection": "lo",
+          "driver": "unknown",
+          "ipConfig": {
+            "addresses": [
+              "127.0.0.1/8",
+              "::1"
+            ],
+            "ignoreAutoDns": false,
+            "linkLocal4": "default"
+          },
+          "macAddress": "00:00:00:00:00:00",
+          "mtu": 65536,
+          "name": "lo",
+          "state": "connected",
+          "type": "loopback"
+        },
+        {
+          "busPath": "pci-0000:00:03.0",
+          "carrier": true,
+          "connection": "Wired connection 1",
+          "driver": "virtio_net",
+          "ipConfig": {
+            "addresses": [
+              "192.168.122.100/24",
+              "2001:db8:122:0::100/64",
+              "2001:db8:122:0::101/64",
+              "fe80::100/64"
+            ],
+            "gateway4": "192.168.122.1",
+            "ignoreAutoDns": false,
+            "linkLocal4": "default",
+            "nameservers": [
+              "192.168.122.1"
+            ],
+            "routes4": [
+              {
+                "destination": "192.168.122.0/24",
+                "metric": 100
+              },
+              {
+                "destination": "0.0.0.0/0",
+                "metric": 100,
+                "nextHop": "192.168.122.1"
+              }
+            ],
+            "routes6": [
+              {
+                "destination": "fe80::/64",
+                "metric": 1024
+              },
+              {
+                "destination": "2001:db8:122:0::/64",
+                "metric": 100
+              }
+            ]
+          },
+          "macAddress": "52:54:00:12:34:56",
+          "mtu": 1500,
+          "name": "enp0s3",
+          "state": "connected",
+          "type": "ethernet"
+        }
+      ],
+      "state": {
+        "connectivity": "full",
+        "copyNetwork": true,
+        "networkingEnabled": true,
+        "wirelessEnabled": true
+      }
+    },
+    "products": [
+      {
+        "description": "A quick, small distribution designed to host container workloads with automated administration & patching. openSUSE MicroOS provides transactional (atomic) updates upon a read-only btrfs root file system. As rolling release distribution the software is always up-to-date.",
+        "icon": "MicroOS.svg",
+        "id": "MicroOS",
+        "licenses": [],
+        "modes": [],
+        "name": "openSUSE MicroOS",
+        "registration": false
+      },
+      {
+        "description": "A pure rolling release version of openSUSE containing the latest \"stable\" versions of all software instead of relying on rigid periodic release cycles. The project does this for users that want the newest stable software.",
+        "desktopSelection": "suggested",
+        "icon": "Tumbleweed.svg",
+        "id": "Tumbleweed",
+        "licenses": [],
+        "modes": [],
+        "name": "openSUSE Tumbleweed",
+        "registration": false
+      },
+      {
+        "description": "An experimental and slightly slower rolling release of openSUSE designed to update less often than Tumbleweed but more often than Leap without forcing users to choose between \"stable\" and newer packages.",
+        "desktopSelection": "suggested",
+        "icon": "Slowroll.svg",
+        "id": "Slowroll",
+        "licenses": [],
+        "modes": [],
+        "name": "Slowroll",
+        "registration": false
+      }
+    ],
+    "software": {
+      "patterns": [
+        {
+          "category": "Server Functions",
+          "description": "Software to set up electronic mail and message services to handle email, mailing, and news lists, including a virus scanner to scan messages at the server level.",
+          "desktop": false,
+          "name": "mail_server",
+          "order": "2980",
+          "preselected": false,
+          "summary": "Mail and News Server"
+        },
+        {
+          "category": "Desktop Functions",
+          "description": "Office software for your desktop environment including LibreOffice.",
+          "desktop": false,
+          "name": "office",
+          "order": "1640",
+          "preselected": false,
+          "summary": "Office Software"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "Packages providing the Plasma desktop environment and applications from KDE.",
+          "desktop": true,
+          "name": "kde",
+          "order": "1110",
+          "preselected": false,
+          "summary": "KDE Applications and Plasma Desktop"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "Hyprland is a dynamic tiling Wayland compositor.\n\nThis pattern installs a minimal Hyprland session with common essentials:\na bar, notifications, launcher, screenshot tools, wallpaper daemon, and a file\nmanager.",
+          "desktop": true,
+          "name": "hyprland",
+          "order": "1815",
+          "preselected": false,
+          "summary": "Hyprland (Wayland compositor)"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "The GNOME desktop environment is an intuitive and attractive desktop for users.\nThis pattern installs components for GNOME to run with Wayland and X11 technologies.",
+          "desktop": true,
+          "name": "gnome",
+          "order": "1010",
+          "preselected": false,
+          "summary": "GNOME Desktop Environment (Wayland)"
+        },
+        {
+          "category": "Desktop Functions",
+          "description": "Multimedia players, sound editing tools, video and image manipulation applications.",
+          "desktop": false,
+          "name": "multimedia",
+          "order": "1580",
+          "preselected": false,
+          "summary": "Multimedia"
+        },
+        {
+          "category": "Advanced Systems Management",
+          "description": "Packages required to run the Cockpit system management service.",
+          "desktop": false,
+          "name": "cockpit",
+          "order": "9060",
+          "preselected": false,
+          "summary": "Pattern for Cockpit, a web based remote system management interface"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "Experimental Xfce desktop environment adapted for Wayland, using a lighter and modern graphical stack\nwhile keeping the familiar experience. This variant avoids traditional X11 components.",
+          "desktop": true,
+          "name": "xfce_wayland",
+          "order": "1311",
+          "preselected": false,
+          "summary": "XFCE Desktop Environment (Experimental Wayland Variant)"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "Security-Enhanced Linux (SELinux) provides a mechanism for supporting access control security policies, including mandatory access controls (MAC).\nIts architecture strives to separate enforcement of security decisions from the security policy, and streamlines the amount of software involved with security policy enforcement.",
+          "desktop": false,
+          "name": "selinux",
+          "order": "1110",
+          "preselected": true,
+          "summary": "SELinux Support"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "This pattern installs the openSUSE look and feel for sway.",
+          "desktop": true,
+          "name": "openSUSEway",
+          "order": "1460",
+          "preselected": false,
+          "summary": "The openSUSEway desktop environment pattern"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "This will provide all minimal system to get a running KVM Hypervisor\nand be able to configure, manage, and monitor virtual machines on a\nsingle physical machine.",
+          "desktop": false,
+          "name": "kvm_tools",
+          "order": "1090",
+          "preselected": false,
+          "summary": "KVM Virtualization Host and tools"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a server for configuring, managing, and monitoring virtual machines on a single physical machine.",
+          "desktop": false,
+          "name": "kvm_server",
+          "order": "3099",
+          "preselected": false,
+          "summary": "KVM Host Server"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a proxy, firewall, and gateway server, including a virtual private network (VPN) gateway.",
+          "desktop": false,
+          "name": "gateway_server",
+          "order": "3020",
+          "preselected": false,
+          "summary": "Internet Gateway"
+        },
+        {
+          "category": "Documentation",
+          "description": "Man tool and Man pages for various tools and POSIX API.",
+          "desktop": false,
+          "name": "documentation",
+          "order": "1005",
+          "preselected": false,
+          "summary": "Help and Support Documentation"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a directory server with 389-DS. The Lightweight Directory Access Protocol (LDAP) is used to access online directory services.",
+          "desktop": false,
+          "name": "directory_server",
+          "order": "3060",
+          "preselected": false,
+          "summary": "Directory Server (LDAP)"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a server for the Dynamic Host Configuration Protocol (DHCP) and the Domain Name System (DNS) services. DHCP provides configuration parameters to client computers to integrate them into a network, whereas DNS delivers information associated with domain names, in particular, the IP address.",
+          "desktop": false,
+          "name": "dhcp_dns_server",
+          "order": "3040",
+          "preselected": false,
+          "summary": "DHCP and DNS Server"
+        },
+        {
+          "category": "Containers",
+          "description": "This pattern installs Podman as the container runtime for non-clustered systems.",
+          "desktop": false,
+          "name": "container_runtime_podman",
+          "order": "9030",
+          "preselected": false,
+          "summary": "Podman Container Runtime for non-clustered systems"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "This pattern installs a rather basic desktop (icewm)",
+          "desktop": true,
+          "name": "basic_desktop",
+          "order": "1802",
+          "preselected": false,
+          "summary": "A basic desktop (based on IceWM)"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "This pattern provides a graphical application and a command line tool for keeping your system up to date.",
+          "desktop": false,
+          "name": "sw_management",
+          "order": "1360",
+          "preselected": false,
+          "summary": "Software Management"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a Web server that is able to serve static, dynamic, and interactive content (like a Web shop). This includes Apache HTTP Server, the database management system MySQL, and scripting languages such as PHP, Python, Ruby on Rails, or Perl.",
+          "desktop": false,
+          "name": "lamp_server",
+          "order": "3000",
+          "preselected": false,
+          "summary": "Web and LAMP Server"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "This pattern installs the FIPS 140-3 specific packages that are required\nif you want to run the machine with \"fips=1\".\n\nPlease note that this pattern only enables FIPS 140-3 compliant operation, it does\nnot directly make the system FIPS 140-3 certified nor validated.\n\nPlease refer to SUSE official statements on the state of FIPS 140-3 certification.",
+          "desktop": false,
+          "name": "fips",
+          "order": "3010",
+          "preselected": false,
+          "summary": "FIPS 140-3 specific packages"
+        },
+        {
+          "category": "Server Functions",
+          "description": "File services to host files so that they may be accessed or retrieved by other computers on the same network. This includes the FTP, SMB, and NFS protocols.",
+          "desktop": false,
+          "name": "file_server",
+          "order": "2900",
+          "preselected": false,
+          "summary": "File Server"
+        }
+      ]
+    },
+    "storage": {
+      "availableDrives": [
+        1
+      ],
+      "availableMdRaids": [],
+      "availableVolumeGroups": [],
+      "candidateDrives": [
+        1
+      ],
+      "candidateMdRaids": [],
+      "devices": [
+        {
+          "block": {
+            "encrypted": false,
+            "shrinking": {
+              "reasons": [
+                "Resizing is not supported by this device."
+              ],
+              "supported": false
+            },
+            "size": 34359738368,
+            "start": 0,
+            "systems": [
+              "openSUSE Tumbleweed"
+            ],
+            "udevIds": [
+              "ata-DISK1"
+            ],
+            "udevPaths": [
+              "pci-0000:00:0d.0-ata-1",
+              "pci-0000:00:0d.0-ata-1.0"
+            ]
+          },
+          "class": "drive",
+          "description": "DISK1",
+          "drive": {
+            "bus": "IDE",
+            "drivers": [
+              "ahci",
+              "sd"
+            ],
+            "info": {
+              "boss": false,
+              "sdCard": false
+            },
+            "model": "DISK1",
+            "type": "disk",
+            "vendor": "DISK1"
+          },
+          "name": "/dev/sda",
+          "partitionTable": {
+            "type": "gpt",
+            "unusedSlots": []
+          },
+          "partitions": [
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "reasons": [
+                    "This filesystem does not support shrinking.",
+                    "The filesystem is full.",
+                    "Combined limitations of partition and filesystem prevent resizing."
+                  ],
+                  "supported": false
+                },
+                "size": 1073741824,
+                "start": 2048,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part1"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part1",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/1",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/3295f6a8-a989-470b-9873-adee7c414688",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/0A89-9766",
+                  "pci-0000:00:0d.0-ata-1.0-part1"
+                ]
+              },
+              "class": "partition",
+              "description": "EFI 系统分区 Partition",
+              "filesystem": {
+                "sid": 9,
+                "type": "vfat"
+              },
+              "name": "/dev/sda1",
+              "partition": {
+                "efi": true,
+                "id": "esp"
+              },
+              "sid": 8
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 3017871360,
+                  "supported": true
+                },
+                "size": 31136415744,
+                "start": 2099200,
+                "systems": [
+                  "openSUSE Tumbleweed"
+                ],
+                "udevIds": [
+                  "ata-DISK1-part2"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part2",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/2",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/325867ae-7219-4d49-b6ee-764af80a987f",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/496b19ad-95ed-4803-b5f3-fff1af5fd12c",
+                  "pci-0000:00:0d.0-ata-1.0-part2"
+                ]
+              },
+              "class": "partition",
+              "description": "Btrfs Partition",
+              "filesystem": {
+                "sid": 11,
+                "type": "btrfs"
+              },
+              "name": "/dev/sda2",
+              "partition": {
+                "efi": false,
+                "id": "linux"
+              },
+              "sid": 10
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 40960,
+                  "supported": true
+                },
+                "size": 2148515328,
+                "start": 62912512,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part3"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part3",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/3",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/47a22a9f-9aa5-4d30-a258-919cddbbe5e5",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/f8796dea-ffe6-4080-92f6-b3ccd0f1e6ab",
+                  "pci-0000:00:0d.0-ata-1.0-part3"
+                ]
+              },
+              "class": "partition",
+              "description": "Swap Partition",
+              "filesystem": {
+                "sid": 13,
+                "type": "swap"
+              },
+              "name": "/dev/sda3",
+              "partition": {
+                "efi": false,
+                "id": "swap"
+              },
+              "sid": 12
+            }
+          ],
+          "sid": 1
+        }
+      ],
+      "issues": [],
+      "productMountPoints": [
+        "/",
+        "swap",
+        "/home"
+      ],
+      "volumeTemplates": [
+        {
+          "autoSize": true,
+          "fsType": "btrfsSnapshots",
+          "maxSize": 16106127360,
+          "minSize": 5368709120,
+          "mountOptions": [],
+          "mountPath": "/",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "btrfs",
+              "btrfsSnapshots",
+              "ext2",
+              "ext3",
+              "ext4",
+              "xfs"
+            ],
+            "required": true,
+            "sizeRelevantVolumes": [
+              "/home"
+            ],
+            "snapshotsAffectSizes": true,
+            "supportAutoSize": true
+          }
+        },
+        {
+          "autoSize": false,
+          "fsType": "swap",
+          "maxSize": 2147483648,
+          "minSize": 1073741824,
+          "mountOptions": [],
+          "mountPath": "swap",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "swap"
+            ],
+            "required": false,
+            "sizeRelevantVolumes": [],
+            "snapshotsAffectSizes": false,
+            "supportAutoSize": false
+          }
+        },
+        {
+          "autoSize": false,
+          "fsType": "xfs",
+          "minSize": 5368709120,
+          "mountOptions": [],
+          "mountPath": "/home",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "btrfs",
+              "ext2",
+              "ext3",
+              "ext4",
+              "xfs"
+            ],
+            "required": false,
+            "sizeRelevantVolumes": [],
+            "snapshotsAffectSizes": false,
+            "supportAutoSize": false
+          }
+        },
+        {
+          "autoSize": false,
+          "fsType": "xfs",
+          "minSize": 536870912,
+          "mountOptions": [],
+          "mountPath": "",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "btrfs",
+              "ext2",
+              "ext3",
+              "ext4",
+              "xfs",
+              "vfat"
+            ],
+            "required": false,
+            "sizeRelevantVolumes": [],
+            "snapshotsAffectSizes": false,
+            "supportAutoSize": false
+          }
+        }
+      ]
+    }
+  }
+}

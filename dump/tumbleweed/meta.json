@@ -1,0 +1,27 @@
+{
+  "defaultLanguage": "en-US",
+  "id": "tumbleweed",
+  "languages": [
+    "ca-ES",
+    "de-DE",
+    "en-US",
+    "es-ES",
+    "fr-FR",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ka-GE",
+    "pt-BR",
+    "ru-RU",
+    "sv-SE",
+    "uk-UA",
+    "zh-CN",
+    "zh-TW"
+  ],
+  "openapi": {
+    "sha256": "82003e77bf932aa03a405f2a8ddeee8d1aa4d464b1f4a6643e271afb99156525",
+    "source": "agama/rust/out/openapi-full.json",
+    "version": "0.1.0"
+  },
+  "title": "openSUSE Tumbleweed"
+}

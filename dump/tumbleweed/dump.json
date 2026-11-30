@@ -1,0 +1,147 @@
+{
+  "/api/config": {
+    "product": {
+      "id": "Tumbleweed"
+    }
+  },
+  "/api/extended_config": {
+    "access": {},
+    "hostname": {
+      "hostname": "agama"
+    },
+    "l10n": {
+      "keymap": "us",
+      "locale": "en_US.UTF-8",
+      "timezone": "Europe/Berlin"
+    },
+    "network": {
+      "connections": [
+        {
+          "autoconnect": true,
+          "id": "Wired connection 1",
+          "ignoreAutoDns": false,
+          "interface": "enp0s3",
+          "method4": "auto",
+          "method6": "auto",
+          "persistent": true,
+          "status": "up"
+        }
+      ],
+      "state": {
+        "connectivity": "full",
+        "copyNetwork": true,
+        "networkingEnabled": true,
+        "wirelessEnabled": true
+      }
+    },
+    "ntp": {},
+    "product": {
+      "id": "Tumbleweed"
+    },
+    "storage": {
+      "drives": [
+        {
+          "partitions": [
+            {
+              "delete": true,
+              "search": "*"
+            },
+            {
+              "generate": "default"
+            }
+          ],
+          "search": "/dev/sda"
+        }
+      ]
+    }
+  },
+  "/api/private/storage_model": {
+    "boot": {
+      "bootloader": "systemd-boot",
+      "configure": true,
+      "device": {
+        "default": true,
+        "name": "/dev/sda"
+      }
+    },
+    "drives": [
+      {
+        "name": "/dev/sda",
+        "partitions": [
+          {
+            "delete": true,
+            "deleteIfNeeded": false,
+            "name": "/dev/sda1",
+            "resize": false,
+            "resizeIfNeeded": false,
+            "size": {
+              "default": true,
+              "max": 1073741824,
+              "min": 1073741824
+            }
+          },
+          {
+            "delete": true,
+            "deleteIfNeeded": false,
+            "name": "/dev/sda2",
+            "resize": false,
+            "resizeIfNeeded": false,
+            "size": {
+              "default": true,
+              "max": 31136415744,
+              "min": 31136415744
+            }
+          },
+          {
+            "delete": true,
+            "deleteIfNeeded": false,
+            "name": "/dev/sda3",
+            "resize": false,
+            "resizeIfNeeded": false,
+            "size": {
+              "default": true,
+              "max": 2148515328,
+              "min": 2148515328
+            }
+          },
+          {
+            "delete": false,
+            "deleteIfNeeded": false,
+            "filesystem": {
+              "default": true,
+              "reuse": false,
+              "type": "btrfsSnapshots"
+            },
+            "mountPath": "/",
+            "resize": false,
+            "resizeIfNeeded": false,
+            "size": {
+              "default": true,
+              "min": 18790481920
+            }
+          },
+          {
+            "delete": false,
+            "deleteIfNeeded": false,
+            "filesystem": {
+              "default": true,
+              "reuse": false,
+              "type": "swap"
+            },
+            "mountPath": "swap",
+            "resize": false,
+            "resizeIfNeeded": false,
+            "size": {
+              "default": true,
+              "max": 2147483648,
+              "min": 1073741824
+            }
+          }
+        ],
+        "spacePolicy": "delete"
+      }
+    ],
+    "mdRaids": [],
+    "volumeGroups": []
+  }
+}

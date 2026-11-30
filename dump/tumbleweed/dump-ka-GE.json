@@ -1,0 +1,6689 @@
+{
+  "/api/issues": [
+    {
+      "class": "noAuth",
+      "description": "მომხმარებლის აღწერა, root პაროლის დაყენება და SSH საჯარო გასაღები აუცილებელია",
+      "scope": "users"
+    }
+  ],
+  "/api/proposal": {
+    "access": {
+      "ssh": "default",
+      "webConsole": "default"
+    },
+    "bootloader": {
+      "type": "systemd-boot"
+    },
+    "hostname": {
+      "hostname": "agama"
+    },
+    "l10n": {
+      "keymap": "us",
+      "locale": "en_US.UTF-8",
+      "timezone": "Europe/Berlin"
+    },
+    "network": {
+      "connections": [
+        {
+          "autoconnect": true,
+          "id": "Wired connection 1",
+          "ignoreAutoDns": false,
+          "interface": "enp0s3",
+          "method4": "auto",
+          "method6": "auto",
+          "persistent": true,
+          "status": "up"
+        }
+      ],
+      "state": {
+        "connectivity": "full",
+        "copyNetwork": true,
+        "networkingEnabled": true,
+        "wirelessEnabled": true
+      }
+    },
+    "software": {
+      "patterns": {
+        "basic_desktop": "none",
+        "cockpit": "none",
+        "container_runtime_podman": "none",
+        "dhcp_dns_server": "none",
+        "directory_server": "none",
+        "documentation": "auto",
+        "file_server": "none",
+        "fips": "none",
+        "gateway_server": "none",
+        "gnome": "none",
+        "hyprland": "none",
+        "kde": "none",
+        "kvm_server": "none",
+        "kvm_tools": "none",
+        "lamp_server": "none",
+        "mail_server": "none",
+        "multimedia": "none",
+        "office": "none",
+        "openSUSEway": "none",
+        "selinux": "user",
+        "sw_management": "auto",
+        "xfce_wayland": "none"
+      },
+      "usedSpace": 2669659
+    },
+    "storage": {
+      "actions": [
+        {
+          "delete": true,
+          "device": 10,
+          "resize": false,
+          "subvol": false,
+          "text": "/dev/sda2 დანაყოფის წაშლა (29.00 გიბ)"
+        },
+        {
+          "delete": true,
+          "device": 12,
+          "resize": false,
+          "subvol": false,
+          "text": "/dev/sda3 დანაყოფის წაშლა (2.00 გიბ)"
+        },
+        {
+          "delete": true,
+          "device": 8,
+          "resize": false,
+          "subvol": false,
+          "text": "/dev/sda1 დანაყოფის წაშლა (1.00 გიბ)"
+        },
+        {
+          "delete": true,
+          "device": 1,
+          "resize": false,
+          "subvol": false,
+          "text": "/dev/sda-ზე GPT-ის წაშლა"
+        },
+        {
+          "delete": false,
+          "device": 1,
+          "resize": false,
+          "subvol": false,
+          "text": "/dev/sda-ზე GPT-ის შექმნა"
+        },
+        {
+          "delete": false,
+          "device": 2,
+          "resize": false,
+          "subvol": false,
+          "text": "დანაყოფის /dev/sda1 (1.00 გიბ) შექმნა /boot-სთვის ფაილური სისტემით vfat"
+        },
+        {
+          "delete": false,
+          "device": 4,
+          "resize": false,
+          "subvol": false,
+          "text": "დანაყოფის /dev/sda2 (29.00 გიბ) შექმნა /-სთვის ფაილური სისტემით btrfs"
+        },
+        {
+          "delete": false,
+          "device": 6,
+          "resize": false,
+          "subvol": false,
+          "text": "სვოპისთვის /dev/sda3 (2.00 გიბ) დანაყოფის შექმნა"
+        },
+        {
+          "delete": true,
+          "device": 14,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომი @/.snapshots/1/snapshot-ის წაშლა"
+        },
+        {
+          "delete": true,
+          "device": 15,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომი @/.snapshots-ის წაშლა"
+        },
+        {
+          "delete": true,
+          "device": 16,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომი @/home-ის წაშლა"
+        },
+        {
+          "delete": true,
+          "device": 17,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომი @/opt-ის წაშლა"
+        },
+        {
+          "delete": true,
+          "device": 18,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომი @/root-ის წაშლა"
+        },
+        {
+          "delete": true,
+          "device": 19,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომი @/srv-ის წაშლა"
+        },
+        {
+          "delete": true,
+          "device": 20,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომი @/usr/local-ის წაშლა"
+        },
+        {
+          "delete": true,
+          "device": 21,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომი @/var-ის წაშლა"
+        },
+        {
+          "delete": true,
+          "device": 22,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომი @-ის წაშლა"
+        },
+        {
+          "delete": false,
+          "device": 23,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომის (@) შექმნა"
+        },
+        {
+          "delete": false,
+          "device": 24,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომის (@/var) შექმნა"
+        },
+        {
+          "delete": false,
+          "device": 25,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომის (@/usr/local) შექმნა"
+        },
+        {
+          "delete": false,
+          "device": 26,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომის (@/srv) შექმნა"
+        },
+        {
+          "delete": false,
+          "device": 27,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომის (@/root) შექმნა"
+        },
+        {
+          "delete": false,
+          "device": 28,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომის (@/opt) შექმნა"
+        },
+        {
+          "delete": false,
+          "device": 29,
+          "resize": false,
+          "subvol": true,
+          "text": "/dev/sda2 (29.00 გიბ)-ზე ქვეტომის (@/home) შექმნა"
+        }
+      ],
+      "devices": [
+        {
+          "block": {
+            "encrypted": false,
+            "shrinking": {
+              "reasons": [
+                "Resizing is not supported by this device."
+              ],
+              "supported": false
+            },
+            "size": 34359738368,
+            "start": 0,
+            "systems": [],
+            "udevIds": [
+              "ata-DISK1"
+            ],
+            "udevPaths": [
+              "pci-0000:00:0d.0-ata-1",
+              "pci-0000:00:0d.0-ata-1.0"
+            ]
+          },
+          "class": "drive",
+          "description": "DISK1",
+          "drive": {
+            "bus": "IDE",
+            "drivers": [
+              "ahci",
+              "sd"
+            ],
+            "info": {
+              "boss": false,
+              "sdCard": false
+            },
+            "model": "DISK1",
+            "type": "disk",
+            "vendor": "DISK1"
+          },
+          "name": "/dev/sda",
+          "partitionTable": {
+            "type": "gpt",
+            "unusedSlots": []
+          },
+          "partitions": [
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 65536,
+                  "supported": true
+                },
+                "size": 1073741824,
+                "start": 2048,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part1"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part1",
+                  "pci-0000:00:0d.0-ata-1.0-part1"
+                ]
+              },
+              "class": "partition",
+              "description": "EFI-ის სისტემური დანაყოფი Partition",
+              "filesystem": {
+                "mountPath": "/boot",
+                "sid": 3,
+                "type": "vfat"
+              },
+              "name": "/dev/sda1",
+              "partition": {
+                "efi": true,
+                "id": "esp"
+              },
+              "sid": 2
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 268435456,
+                  "supported": true
+                },
+                "size": 31136415744,
+                "start": 2099200,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part2"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part2",
+                  "pci-0000:00:0d.0-ata-1.0-part2"
+                ]
+              },
+              "class": "partition",
+              "description": "Btrfs Partition",
+              "filesystem": {
+                "mountPath": "/",
+                "sid": 5,
+                "type": "btrfs"
+              },
+              "name": "/dev/sda2",
+              "partition": {
+                "efi": false,
+                "id": "linux_root_x86_64"
+              },
+              "sid": 4
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 40960,
+                  "supported": true
+                },
+                "size": 2148515328,
+                "start": 62912512,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part3"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part3",
+                  "pci-0000:00:0d.0-ata-1.0-part3"
+                ]
+              },
+              "class": "partition",
+              "description": "Swap Partition",
+              "filesystem": {
+                "mountPath": "swap",
+                "sid": 7,
+                "type": "swap"
+              },
+              "name": "/dev/sda3",
+              "partition": {
+                "efi": false,
+                "id": "swap"
+              },
+              "sid": 6
+            }
+          ],
+          "sid": 1
+        }
+      ]
+    }
+  },
+  "/api/questions": [],
+  "/api/status": {
+    "progresses": [],
+    "stage": "configuring",
+    "tasks": []
+  },
+  "/api/system": {
+    "bootloader": {
+      "availableBootloaders": [
+        {
+          "encryptionAuth": [
+            "password"
+          ],
+          "type": "grub2"
+        },
+        {
+          "encryptionAuth": [
+            "password"
+          ],
+          "type": "systemd-boot"
+        },
+        {
+          "encryptionAuth": [
+            "password"
+          ],
+          "type": "none"
+        }
+      ]
+    },
+    "hardware": {
+      "cpu": "Demo CPU @ 3.00GHz",
+      "memory": 4294967296,
+      "model": "Demo Computer"
+    },
+    "hostname": {
+      "hostname": "agama"
+    },
+    "iscsi": {
+      "initiator": {
+        "ibft": false,
+        "name": "iqn.2016-04.com.open-iscsi:bcc77e536d4"
+      },
+      "targets": []
+    },
+    "l10n": {
+      "keymap": "us",
+      "keymaps": [
+        {
+          "description": "აკანი",
+          "id": "gh(akan)"
+        },
+        {
+          "description": "ალბანური",
+          "id": "al"
+        },
+        {
+          "description": "ალბანური (პლისი)",
+          "id": "al(plisi)"
+        },
+        {
+          "description": "ასტურიული (ესპანეთი, ქვედა წერტილის H-ით და L-ით)",
+          "id": "es(ast)"
+        },
+        {
+          "description": "ავატიმური",
+          "id": "gh(avn)"
+        },
+        {
+          "description": "აზერბაიჯანული",
+          "id": "az"
+        },
+        {
+          "description": "ბამბარა",
+          "id": "ml"
+        },
+        {
+          "description": "ბელორუსული ლათინური",
+          "id": "by(latin)"
+        },
+        {
+          "description": "ბელგიური",
+          "id": "be"
+        },
+        {
+          "description": "ბელგიური (ISO, ალტ.)",
+          "id": "be(iso-alternate)"
+        },
+        {
+          "description": "ბელგიური (მხოლოდ Latin-9. ალტ.)",
+          "id": "be(oss_latin9)"
+        },
+        {
+          "description": "ბელგიური (Wang 724 AZERTY)",
+          "id": "be(wang)"
+        },
+        {
+          "description": "ბელგიური (ალტ.)",
+          "id": "be(oss)"
+        },
+        {
+          "description": "ბელგიური (მკვდარი ღილაკების გარეშე)",
+          "id": "be(nodeadkeys)"
+        },
+        {
+          "description": "ბერბერული (ალჟირი, ლათინური)",
+          "id": "dz"
+        },
+        {
+          "description": "ბოსნიური",
+          "id": "ba"
+        },
+        {
+          "description": "ბოსნიური (აშშ)",
+          "id": "ba(us)"
+        },
+        {
+          "description": "ბოსნიური (აშშ-ს კლავიატურა ბოსნიური დიგრაფებით)",
+          "id": "ba(unicodeus)"
+        },
+        {
+          "description": "ბოსნიური (ბოსნიური დიგრაფებით)",
+          "id": "ba(unicode)"
+        },
+        {
+          "description": "ბოსნიური (გილმეტებით)",
+          "id": "ba(alternatequotes)"
+        },
+        {
+          "description": "ბრეტონი (საფრანგეთი)",
+          "id": "fr(bre)"
+        },
+        {
+          "description": "ბირმული",
+          "id": "mm"
+        },
+        {
+          "description": "კამერუნული (AZERTY, საერთ.)",
+          "id": "cm(azerty)"
+        },
+        {
+          "description": "კამერუნული (დვორაკი, საერთ.)",
+          "id": "cm(dvorak)"
+        },
+        {
+          "description": "კამერუნული მრავალენოვანი (QWERTY, საერთ.)",
+          "id": "cm(qwerty)"
+        },
+        {
+          "description": "ხორვატული (US)",
+          "id": "ca(multix)"
+        },
+        {
+          "description": "კატალანური საშუალო L-ით",
+          "id": "es(cat)"
+        },
+        {
+          "description": "ჩინური",
+          "id": "cn"
+        },
+        {
+          "description": "ჩუვაშური (ლათინური)",
+          "id": "ru(cv_latin)"
+        },
+        {
+          "description": "CloGaelach",
+          "id": "ie(CloGaelach)"
+        },
+        {
+          "description": "ყირიმის თათრული (თურქული Alt-Q)",
+          "id": "ua(crh_alt)"
+        },
+        {
+          "description": "ყირიმის თათრული (თურქული F)",
+          "id": "ua(crh_f)"
+        },
+        {
+          "description": "ყირიმის თათრული (თურქული Q)",
+          "id": "ua(crh)"
+        },
+        {
+          "description": "ხორვატული",
+          "id": "hr"
+        },
+        {
+          "description": "ხორვატული (US)",
+          "id": "hr(us)"
+        },
+        {
+          "description": "ხორვატული (აშშ-ს კლავიატურა ხორვატული დიგრაფებით)",
+          "id": "hr(unicodeus)"
+        },
+        {
+          "description": "ხორვატული (ხორვატული დიგრაფებით)",
+          "id": "hr(unicode)"
+        },
+        {
+          "description": "ხორვატული (გილმეტებით)",
+          "id": "hr(alternatequotes)"
+        },
+        {
+          "description": "ჩეხური",
+          "id": "cz"
+        },
+        {
+          "description": "ჩეხური (QWERTY)",
+          "id": "cz(qwerty)"
+        },
+        {
+          "description": "ჩეხური (QWERTY, Macintosh)",
+          "id": "cz(qwerty-mac)"
+        },
+        {
+          "description": "ჩეხური (QWERTY, Windows)",
+          "id": "cz(winkeys-qwerty)"
+        },
+        {
+          "description": "ჩეხური (QWERTY, დამატებითი Backslash)",
+          "id": "cz(qwerty_bksl)"
+        },
+        {
+          "description": "ჩეხური (QWERTZ, Windows)",
+          "id": "cz(winkeys)"
+        },
+        {
+          "description": "Czech (აშშ, Dvorak, UCW მხარდაჭერა)",
+          "id": "cz(dvorak-ucw)"
+        },
+        {
+          "description": "ჩეხური (დამატებითი Backslash)",
+          "id": "cz(bksl)"
+        },
+        {
+          "description": "დანიური",
+          "id": "dk"
+        },
+        {
+          "description": "დანიური (Dvorak)",
+          "id": "dk(dvorak)"
+        },
+        {
+          "description": "დანიური (Macintsh)",
+          "id": "dk(mac)"
+        },
+        {
+          "description": "დანიური (Macintosh, მკვდარი ღილაკების გარეშე)",
+          "id": "dk(mac_nodeadkeys)"
+        },
+        {
+          "description": "დანიური (Windows)",
+          "id": "dk(winkeys)"
+        },
+        {
+          "description": "დანიური (მკვდარი ღილაკების გარეშე)",
+          "id": "dk(nodeadkeys)"
+        },
+        {
+          "description": "ჰოლანდიური",
+          "id": "nl"
+        },
+        {
+          "description": "ჰოლანდიური (Macintosh)",
+          "id": "nl(mac)"
+        },
+        {
+          "description": "ჰოლანდიური (აშშ)",
+          "id": "nl(us)"
+        },
+        {
+          "description": "ჰოლანდიური (სტანდარტული)",
+          "id": "nl(std)"
+        },
+        {
+          "description": "ინგლისური (კამერუნი)",
+          "id": "cm"
+        },
+        {
+          "description": "ინგლისური (კანადა)",
+          "id": "ca(eng)"
+        },
+        {
+          "description": "ინგლისური (კოლემაკი)",
+          "id": "us(colemak)"
+        },
+        {
+          "description": "ინგლისური (კოლემაკი-DH ISO)",
+          "id": "us(colemak_dh_iso)"
+        },
+        {
+          "description": "ინგლისური (კოლემაკი-DH ორთოხაზოვანი)",
+          "id": "us(colemak_dh_ortho)"
+        },
+        {
+          "description": "ინგლისური (კოლემაკი-DH ფართო ISO)",
+          "id": "us(colemak_dh_wide_iso)"
+        },
+        {
+          "description": "ინგლისური (კოლემაკი-DH ფართო)",
+          "id": "us(colemak_dh_wide)"
+        },
+        {
+          "description": "ინგლისური (კოლემაკი-DH)",
+          "id": "us(colemak_dh)"
+        },
+        {
+          "description": "ინგლისური (Dvorak)",
+          "id": "us(dvorak)"
+        },
+        {
+          "description": "ინგლისური (Dvorak, Macintosh, ANSI)",
+          "id": "us(dvorak-mac)"
+        },
+        {
+          "description": "ინგლისური (Dvorak, Macintosh, ISO)",
+          "id": "us(dvorak-mac-iso)"
+        },
+        {
+          "description": "ინგლისური (Dvorak, სხვ. საერთ.)",
+          "id": "us(dvorak-alt-intl)"
+        },
+        {
+          "description": "ინგლისური (Dvorak, საერთ., მკვდარი ღილაკებით)",
+          "id": "us(dvorak-intl)"
+        },
+        {
+          "description": "ინგლისური (Dvorak, ერთი ხელით, ცაცია)",
+          "id": "us(dvorak-l)"
+        },
+        {
+          "description": "ინგლისური (Dvorak, ერთი ხელით, მარჯვენა)",
+          "id": "us(dvorak-r)"
+        },
+        {
+          "description": "ინგლისური (განა)",
+          "id": "gh"
+        },
+        {
+          "description": "ინგლისური (განა, GILLBT)",
+          "id": "gh(gillbt)"
+        },
+        {
+          "description": "ინგლისური (განა, მრავალენოვანი)",
+          "id": "gh(generic)"
+        },
+        {
+          "description": "ინგლისური (ინდოეთი, რუპიათი)",
+          "id": "in(eng)"
+        },
+        {
+          "description": "ინგლისური (Macintosh, ABC, ANSI)",
+          "id": "us(mac)"
+        },
+        {
+          "description": "ინგლისური (Macintosh, ABC, ISO)",
+          "id": "us(mac-iso)"
+        },
+        {
+          "description": "ინგლისური (მალი, აშშ, მაკინტოში)",
+          "id": "ml(us-mac)"
+        },
+        {
+          "description": "ინგლისური (მალი, აშშ, საერთ.)",
+          "id": "ml(us-intl)"
+        },
+        {
+          "description": "ინგლისური (ახალი ზელანდია)",
+          "id": "nz"
+        },
+        {
+          "description": "ინგლისური (ნიგერია)",
+          "id": "ng"
+        },
+        {
+          "description": "ინგლისური (ნორმანი)",
+          "id": "us(norman)"
+        },
+        {
+          "description": "ინგლისური (დბ)",
+          "id": "gb"
+        },
+        {
+          "description": "ინგლისური (ბრიტანეთი, კოულმაკი)",
+          "id": "gb(colemak)"
+        },
+        {
+          "description": "ინგლისური (ბრიტანეთი, კოულმაკი-DH)",
+          "id": "gb(colemak_dh)"
+        },
+        {
+          "description": "ინგლისური (გს, დვორჟაკი)",
+          "id": "gb(dvorak)"
+        },
+        {
+          "description": "ინგლისური (გს, დვორჟაკი, გს პუნქტუაციით)",
+          "id": "gb(dvorakukp)"
+        },
+        {
+          "description": "ინგლისური (UK, Macintosh)",
+          "id": "gb(mac)"
+        },
+        {
+          "description": "ინგლისური (დიდი ბრიტანეთი, მაკინტოში, საერთ.)",
+          "id": "gb(mac_intl)"
+        },
+        {
+          "description": "ინგლისური (დიდი ბრიტანეთი, გაფართოებული, Windows)",
+          "id": "gb(extd)"
+        },
+        {
+          "description": "ინგლისური (UK, საერთ., მკვდარი ღილაკებით)",
+          "id": "gb(intl)"
+        },
+        {
+          "description": "ინგლისური (აშშ)",
+          "id": "us"
+        },
+        {
+          "description": "ინგლისური (აშშ, სიმბოლური)",
+          "id": "us(symbolic)"
+        },
+        {
+          "description": "ინგლისური (აშშ, სხვ. საერთ.)",
+          "id": "us(alt-intl)"
+        },
+        {
+          "description": "ინგლისური (US, euro 5-ზე)",
+          "id": "us(euro)"
+        },
+        {
+          "description": "ინგლისური (აშშ, საერთ., მკვდარი ღილაკებით)",
+          "id": "us(intl)"
+        },
+        {
+          "description": "ინგლისური (ვორკმანი)",
+          "id": "us(workman)"
+        },
+        {
+          "description": "ინგლისური (Workman, საერთ., მკვდარი ღილაკებით)",
+          "id": "us(workman-intl)"
+        },
+        {
+          "description": "ინგლისური (კლასიკური Dvorak)",
+          "id": "us(dvorak-classic)"
+        },
+        {
+          "description": "ინგლისური (საერთ., AltGr მკვდარი ღილაკებით)",
+          "id": "us(altgr-intl)"
+        },
+        {
+          "description": "ინგლისური (Dvorak, პროგრამისტის)",
+          "id": "us(dvp)"
+        },
+        {
+          "description": "ინგლისური (გაყოფა / გამრავლება განლაგების გადასართავად)",
+          "id": "us(olpc2)"
+        },
+        {
+          "description": "ესპერანტო",
+          "id": "epo"
+        },
+        {
+          "description": "ესპერანტო (ბრაზილია, Nativo)",
+          "id": "br(nativo-epo)"
+        },
+        {
+          "description": "ესპერანტო (პორტუგალია, ნატივო)",
+          "id": "pt(nativo-epo)"
+        },
+        {
+          "description": "ესპერანტო (მოძველებული)",
+          "id": "epo(legacy)"
+        },
+        {
+          "description": "ესტონური",
+          "id": "ee"
+        },
+        {
+          "description": "ესტონური (დვორაკი)",
+          "id": "ee(dvorak)"
+        },
+        {
+          "description": "ესტონური (აშშ)",
+          "id": "ee(us)"
+        },
+        {
+          "description": "ესტონური (მკვდარი ღილაკების გარეშე)",
+          "id": "ee(nodeadkeys)"
+        },
+        {
+          "description": "Ewe",
+          "id": "gh(ewe)"
+        },
+        {
+          "description": "ფაროული",
+          "id": "fo"
+        },
+        {
+          "description": "ფაროული (მკვდარი ღილაკების გარეშე)",
+          "id": "fo(nodeadkeys)"
+        },
+        {
+          "description": "ფილიპინები",
+          "id": "ph"
+        },
+        {
+          "description": "ფილიპინური (კეიპველ-დვორაკი, ლათინური)",
+          "id": "ph(capewell-dvorak)"
+        },
+        {
+          "description": "ფილიპინური (Capewell-QWERF 2006, ლათინური)",
+          "id": "ph(capewell-qwerf2k6)"
+        },
+        {
+          "description": "ფილიპინური (კოულმაკი, ლათინური)",
+          "id": "ph(colemak)"
+        },
+        {
+          "description": "ფილიპინური (დვორაკი, ლათინური)",
+          "id": "ph(dvorak)"
+        },
+        {
+          "description": "ფინური (Macintosh)",
+          "id": "fi(mac)"
+        },
+        {
+          "description": "ფინური (Windows)",
+          "id": "fi(winkeys)"
+        },
+        {
+          "description": "ფინური (კლასიკური)",
+          "id": "fi(classic)"
+        },
+        {
+          "description": "ფინური (კლასიკური, მკვდარი ღილაკების გარეშე)",
+          "id": "fi(nodeadkeys)"
+        },
+        {
+          "description": "Finnish (official)",
+          "id": "fi(kotoistus)"
+        },
+        {
+          "description": "ფრანგული",
+          "id": "fr"
+        },
+        {
+          "description": "ფრანგული (AZERTY)",
+          "id": "fr(azerty)"
+        },
+        {
+          "description": "ფრანგული (AZERTY, AFNOR)",
+          "id": "fr(afnor)"
+        },
+        {
+          "description": "ფრანგული (BEPO)",
+          "id": "fr(bepo)"
+        },
+        {
+          "description": "ფრანგული (BEPO, AFNOR)",
+          "id": "fr(bepo_afnor)"
+        },
+        {
+          "description": "ფრანგული (BEPO, Latin-9)",
+          "id": "fr(bepo_latin9)"
+        },
+        {
+          "description": "ფრანგული (კამერუნი)",
+          "id": "cm(french)"
+        },
+        {
+          "description": "ფრანგული (კანადა)",
+          "id": "ca"
+        },
+        {
+          "description": "ფრანგული (კანადა, Dvorak)",
+          "id": "ca(fr-dvorak)"
+        },
+        {
+          "description": "ფრანგული (კანადა, მოძველებული)",
+          "id": "ca(fr-legacy)"
+        },
+        {
+          "description": "ფრანგული (Dvorak)",
+          "id": "fr(dvorak)"
+        },
+        {
+          "description": "ფრანგული (Ergo‑L)",
+          "id": "fr(ergol)"
+        },
+        {
+          "description": "ფრანგული (Ergo‑L, ISO ვარიანტი)",
+          "id": "fr(ergol_iso)"
+        },
+        {
+          "description": "ფრანგული (Macintosh)",
+          "id": "fr(mac)"
+        },
+        {
+          "description": "ფრანგული (მალი, სხვ.)",
+          "id": "ml(fr-oss)"
+        },
+        {
+          "description": "ფრანგული (მოროკო)",
+          "id": "ma(french)"
+        },
+        {
+          "description": "ფრანგული (შვეიცარია)",
+          "id": "ch(fr)"
+        },
+        {
+          "description": "ფრანგული (შვეიცარია, Macintosh)",
+          "id": "ch(fr_mac)"
+        },
+        {
+          "description": "ფრანგული (შვეიცარია, მკვდარი ღილაკების გარეშე)",
+          "id": "ch(fr_nodeadkeys)"
+        },
+        {
+          "description": "ფრანგული (აშშ)",
+          "id": "fr(us)"
+        },
+        {
+          "description": "ფრანგული (სხვ.)",
+          "id": "fr(oss)"
+        },
+        {
+          "description": "ფრანგული (ალტ., მხოლოდ Latin-9)",
+          "id": "fr(oss_latin9)"
+        },
+        {
+          "description": "ფრანგული (სხვ., მკვდარი ღილაკების გარეშე)",
+          "id": "fr(oss_nodeadkeys)"
+        },
+        {
+          "description": "ფრანგული (მოძველებული, სხვ.)",
+          "id": "fr(latin9)"
+        },
+        {
+          "description": "ფრანგული (მოძველებული, სხვ., მკვდარი ღილაკების გარეშე)",
+          "id": "fr(latin9_nodeadkeys)"
+        },
+        {
+          "description": "ფრანგული (მკვდარი ღილაკების გარეშე)",
+          "id": "fr(nodeadkeys)"
+        },
+        {
+          "description": "ფრიულური (იტალია)",
+          "id": "it(fur)"
+        },
+        {
+          "description": "ფულა",
+          "id": "gh(fula)"
+        },
+        {
+          "description": "გა",
+          "id": "gh(ga)"
+        },
+        {
+          "description": "გაგაუზური (მოლდოვა)",
+          "id": "md(gag)"
+        },
+        {
+          "description": "ქართული",
+          "id": "ge"
+        },
+        {
+          "description": "ქართული (იტალია)",
+          "id": "it(geo)"
+        },
+        {
+          "description": "ქართული (MESS)",
+          "id": "ge(mess)"
+        },
+        {
+          "description": "ქართული (ერგონომიული)",
+          "id": "ge(ergonomic)"
+        },
+        {
+          "description": "გერმანული",
+          "id": "de"
+        },
+        {
+          "description": "გერმანული (ავსტრია)",
+          "id": "at"
+        },
+        {
+          "description": "გერმანული (ავსტრიულ, Macintosh)",
+          "id": "at(mac)"
+        },
+        {
+          "description": "გერმანული (ავსტრია, მკვდარი ღილაკების გარეშე)",
+          "id": "at(nodeadkeys)"
+        },
+        {
+          "description": "გერმანული (Dvorak)",
+          "id": "de(dvorak)"
+        },
+        {
+          "description": "გერმანული (E1)",
+          "id": "de(e1)"
+        },
+        {
+          "description": "გერმანული (E2)",
+          "id": "de(e2)"
+        },
+        {
+          "description": "გერმანული (Macintosh)",
+          "id": "de(mac)"
+        },
+        {
+          "description": "გერმანული (Macintosh, მკვდარი ღილაკების გარეშე)",
+          "id": "de(mac_nodeadkeys)"
+        },
+        {
+          "description": "გერმანული (Neo 2)",
+          "id": "de(neo)"
+        },
+        {
+          "description": "გერმანული (QWERTY)",
+          "id": "de(qwerty)"
+        },
+        {
+          "description": "გერმანული (შვეიცარია)",
+          "id": "ch"
+        },
+        {
+          "description": "გერმანული (შვეიცარია, Macintosh)",
+          "id": "ch(de_mac)"
+        },
+        {
+          "description": "გერმანული (შვეიცარია, მოძველებული)",
+          "id": "ch(legacy)"
+        },
+        {
+          "description": "გერმანული (შვეიცარია, მკვდარი ღილაკების გარეშე)",
+          "id": "ch(de_nodeadkeys)"
+        },
+        {
+          "description": "გერმანული (T3)",
+          "id": "de(T3)"
+        },
+        {
+          "description": "გერმანული (US)",
+          "id": "de(us)"
+        },
+        {
+          "description": "გერმანული (მწარედ მკვდარი)",
+          "id": "de(deadacute)"
+        },
+        {
+          "description": "გერმანული (მწარედ მკვდარი)",
+          "id": "de(deadgraveacute)"
+        },
+        {
+          "description": "გერმანული (მკვდარი ტილდა)",
+          "id": "de(deadtilde)"
+        },
+        {
+          "description": "გერმანული (მკვდარი ღილაკების გარეშე)",
+          "id": "de(nodeadkeys)"
+        },
+        {
+          "description": "ბერძნული",
+          "id": "gr"
+        },
+        {
+          "description": "ჰანიუ პინუინნის ასოები (AltGR მკვდარი ღილაკებით)",
+          "id": "cn(altgr-pinyin)"
+        },
+        {
+          "description": "ჰაუსა (განა)",
+          "id": "gh(hausa)"
+        },
+        {
+          "description": "ჰაუსა (ნიგერია)",
+          "id": "ng(hausa)"
+        },
+        {
+          "description": "ჰავაიური",
+          "id": "us(haw)"
+        },
+        {
+          "description": "ივრითი",
+          "id": "il"
+        },
+        {
+          "description": "ივრითი (SI-1452-2)",
+          "id": "il(si2)"
+        },
+        {
+          "description": "უნგრული",
+          "id": "hu"
+        },
+        {
+          "description": "უნგრული (QWERTY)",
+          "id": "hu(qwerty)"
+        },
+        {
+          "description": "უნგრული (QWERTY, 101 ღილაკით, მძიმით, მკვდარი ღილაკებით)",
+          "id": "hu(101_qwerty_comma_dead)"
+        },
+        {
+          "description": "უნგრული (QWERTY, 101 ღილაკით, მძიმით, მკვდარი ღილაკების გარეშე)",
+          "id": "hu(101_qwerty_comma_nodead)"
+        },
+        {
+          "description": "უნგრული (QWERTY, 101 ღილაკით, წერტილით, მკვდარი ღილაკებით)",
+          "id": "hu(101_qwerty_dot_dead)"
+        },
+        {
+          "description": "უნგრული (QWERTY, 101 ღილაკით, წერტილით, მკვდარი ღილაკების გარეშე)",
+          "id": "hu(101_qwerty_dot_nodead)"
+        },
+        {
+          "description": "უნგრული (QWERTY, 102 ღილაკით, მძიმით, მკვდარი ღილაკებით)",
+          "id": "hu(102_qwerty_comma_dead)"
+        },
+        {
+          "description": "უნგრული (QWERTY, 102 ღილაკით, მძიმით, მკვდარი ღილაკების გარეშე)",
+          "id": "hu(102_qwerty_comma_nodead)"
+        },
+        {
+          "description": "უნგრული (QWERTY, 102 ღილაკით, წერტილით, მკვდარი ღილაკებით)",
+          "id": "hu(102_qwerty_dot_dead)"
+        },
+        {
+          "description": "უნგრული (QWERTY, 102 ღილაკით, წერტილით, მკვდარი ღილაკების გარეშე)",
+          "id": "hu(102_qwerty_dot_nodead)"
+        },
+        {
+          "description": "უნგრული (QWERTZ, 101 ღილაკით, მძიმით, მკვდარი ღილაკებით)",
+          "id": "hu(101_qwertz_comma_dead)"
+        },
+        {
+          "description": "უნგრული (QWERTZ, 101 ღილაკით, მძიმით, მკვდარი ღილაკების გარეშე)",
+          "id": "hu(101_qwertz_comma_nodead)"
+        },
+        {
+          "description": "უნგრული (QWERTZ, 101 ღილაკით, წერტილით, მკვდარი ღილაკებით)",
+          "id": "hu(101_qwertz_dot_dead)"
+        },
+        {
+          "description": "უნგრული (QWERTZ, 101 ღილაკით, წერტილით, მკვდარი ღილაკების გარეშე)",
+          "id": "hu(101_qwertz_dot_nodead)"
+        },
+        {
+          "description": "უნგრული (QWERTZ, 102 ღილაკით, მძიმით, მკვდარი ღილაკებით)",
+          "id": "hu(102_qwertz_comma_dead)"
+        },
+        {
+          "description": "უნგრული (QWERTZ, 102 ღილაკით, მძიმით, მკვდარი ღილაკების გარეშე)",
+          "id": "hu(102_qwertz_comma_nodead)"
+        },
+        {
+          "description": "უნგრული (QWERTZ, 102 ღილაკით, წერტილით, მკვდარი ღილაკებით)",
+          "id": "hu(102_qwertz_dot_dead)"
+        },
+        {
+          "description": "უნგრული (QWERTZ, 102 ღილაკით, წერტილით, მკვდარი ღილაკების გარეშე)",
+          "id": "hu(102_qwertz_dot_nodead)"
+        },
+        {
+          "description": "უნგრული (მკვდარი ღილაკების გარეშე)",
+          "id": "hu(nodeadkeys)"
+        },
+        {
+          "description": "უნგრული (სტანდარტული)",
+          "id": "hu(standard)"
+        },
+        {
+          "description": "ისლანდიური",
+          "id": "is"
+        },
+        {
+          "description": "ისლანდიური (Dvorak)",
+          "id": "is(dvorak)"
+        },
+        {
+          "description": "ისლანდიური (Macintosh)",
+          "id": "is(mac)"
+        },
+        {
+          "description": "ისლანდიური (Macintosh, მოძველებული)",
+          "id": "is(mac_legacy)"
+        },
+        {
+          "description": "იგბო",
+          "id": "ng(igbo)"
+        },
+        {
+          "description": "ინდური IPA",
+          "id": "in(iipa)"
+        },
+        {
+          "description": "ინდონეზიური (ლათინური)",
+          "id": "id"
+        },
+        {
+          "description": "ირლანდიური",
+          "id": "ie"
+        },
+        {
+          "description": "ირლანდიური (UnicodeExpert)",
+          "id": "ie(UnicodeExpert)"
+        },
+        {
+          "description": "იტალიური",
+          "id": "it"
+        },
+        {
+          "description": "იტალიური (IBM 142)",
+          "id": "it(ibm)"
+        },
+        {
+          "description": "იტალიური (Macintosh)",
+          "id": "it(mac)"
+        },
+        {
+          "description": "იტალიური (US)",
+          "id": "it(us)"
+        },
+        {
+          "description": "იტალიური (Windows)",
+          "id": "it(winkeys)"
+        },
+        {
+          "description": "იტალიური (მკვდარი ღილაკების გარეშე)",
+          "id": "it(nodeadkeys)"
+        },
+        {
+          "description": "იაპონური",
+          "id": "jp"
+        },
+        {
+          "description": "იაპონური (Dvorak)",
+          "id": "jp(dvorak)"
+        },
+        {
+          "description": "იაპონური (OADG 109A)",
+          "id": "jp(OADG109A)"
+        },
+        {
+          "description": "კაბილური (AZERTY, მკვდარი ღილაკებით)",
+          "id": "dz(azerty-deadkeys)"
+        },
+        {
+          "description": "კაბილური (QWERTY, გს, მკვდარი ღილაკებით)",
+          "id": "dz(qwerty-gb-deadkeys)"
+        },
+        {
+          "description": "კაბილური (QWERTY, აშშ, მკვდარი ღილაკებით)",
+          "id": "dz(qwerty-us-deadkeys)"
+        },
+        {
+          "description": "კაშუბური",
+          "id": "pl(csb)"
+        },
+        {
+          "description": "ყაზახური (ლათინური)",
+          "id": "kz(latin)"
+        },
+        {
+          "description": "კიკუიუ",
+          "id": "ke(kik)"
+        },
+        {
+          "description": "კორეული",
+          "id": "kr"
+        },
+        {
+          "description": "101/104 ღილაკიანი თავსებადი",
+          "id": "kr(kr104)"
+        },
+        {
+          "description": "ქურთული (ირანი, არაბულ-ლათინური)",
+          "id": "ir(ku_ara)"
+        },
+        {
+          "description": "ქურთული, (ირანი, F)",
+          "id": "ir(ku_f)"
+        },
+        {
+          "description": "ქურთული (ირანი, ლათინური Alt-Q)",
+          "id": "ir(ku_alt)"
+        },
+        {
+          "description": "ქურთული (ირანი, ლათინური Q)",
+          "id": "ir(ku)"
+        },
+        {
+          "description": "ქურთული (ერაყი, არაბულ-ლათინური)",
+          "id": "iq(ku_ara)"
+        },
+        {
+          "description": "ქურთული, (ერაყი, F)",
+          "id": "iq(ku_f)"
+        },
+        {
+          "description": "ქურთული (ერაყი, ლათინური Alt-Q)",
+          "id": "iq(ku_alt)"
+        },
+        {
+          "description": "ქურთული (ერაყი, ლათინური Q)",
+          "id": "iq(ku)"
+        },
+        {
+          "description": "ქურთული, (სირია, F)",
+          "id": "sy(ku_f)"
+        },
+        {
+          "description": "ქურთული (სირია, ლათინური Alt-Q)",
+          "id": "sy(ku_alt)"
+        },
+        {
+          "description": "ქურთული (სირია, ლათინური Q)",
+          "id": "sy(ku)"
+        },
+        {
+          "description": "ქურთული, (თურქული, F)",
+          "id": "tr(ku_f)"
+        },
+        {
+          "description": "ქურთული (თურქეთი, ლათინური Alt-Q)",
+          "id": "tr(ku_alt)"
+        },
+        {
+          "description": "ქურთული (თურქული, ლათინური Q)",
+          "id": "tr(ku)"
+        },
+        {
+          "description": "ლატვიური",
+          "id": "lv"
+        },
+        {
+          "description": "ლატვიური (F)",
+          "id": "lv(fkey)"
+        },
+        {
+          "description": "ლატვიური (თანამედროვე ლათინური)",
+          "id": "lv(modern)"
+        },
+        {
+          "description": "ლატვიური (ადაპტირებული)",
+          "id": "lv(adapted)"
+        },
+        {
+          "description": "ლატვიური (აპოსტროფი)",
+          "id": "lv(apostrophe)"
+        },
+        {
+          "description": "ლატვიური (ერგონომიული, ŪGJRMV)",
+          "id": "lv(ergonomic)"
+        },
+        {
+          "description": "ლატვიური (ტილდა)",
+          "id": "lv(tilde)"
+        },
+        {
+          "description": "ლიეტუვური",
+          "id": "lt"
+        },
+        {
+          "description": "ლიეტუვური (IBM)",
+          "id": "lt(ibm)"
+        },
+        {
+          "description": "ლიეტუვური (LEKP)",
+          "id": "lt(lekp)"
+        },
+        {
+          "description": "ლიეტუვური (LEKPa)",
+          "id": "lt(lekpa)"
+        },
+        {
+          "description": "ლიეტუვური (Ratise)",
+          "id": "lt(ratise)"
+        },
+        {
+          "description": "ლიეტუვური (აშშ)",
+          "id": "lt(us)"
+        },
+        {
+          "description": "ლიეტუვური (სტანდარტული)",
+          "id": "lt(std)"
+        },
+        {
+          "description": "ქვედა სორბული",
+          "id": "de(dsb)"
+        },
+        {
+          "description": "ქვემო სორბიური (QWERTZ)",
+          "id": "de(dsb_qwertz)"
+        },
+        {
+          "description": "მალტური",
+          "id": "mt"
+        },
+        {
+          "description": "მალტური (დიდი ბრიტანეთი, AltGr გადაფარვებით)",
+          "id": "mt(alt-gb)"
+        },
+        {
+          "description": "მალტურ (აშშ)",
+          "id": "mt(us)"
+        },
+        {
+          "description": "მალტური (აშშ, AltGr გადაფარვებით)",
+          "id": "mt(alt-us)"
+        },
+        {
+          "description": "მაორული",
+          "id": "nz(mao)"
+        },
+        {
+          "description": "მარა",
+          "id": "in(mara)"
+        },
+        {
+          "description": "მარა",
+          "id": "mm(mara)"
+        },
+        {
+          "description": "მოკური",
+          "id": "cm(mmuock)"
+        },
+        {
+          "description": "მოლდავური",
+          "id": "md"
+        },
+        {
+          "description": "ორშ",
+          "id": "mm(mnw)"
+        },
+        {
+          "description": "მონტენეგრული",
+          "id": "me"
+        },
+        {
+          "description": "მონტენეგრული (ლათინური, QWERTY)",
+          "id": "me(latinyz)"
+        },
+        {
+          "description": "მონტენეგრული (ლათინური, უნიკოდი)",
+          "id": "me(latinunicode)"
+        },
+        {
+          "description": "მონტენეგრული (ლათინური, უნიკოდი, QWERTY)",
+          "id": "me(latinunicodeyz)"
+        },
+        {
+          "description": "მონტენეგრული (ლათინური, გილმეტებით)",
+          "id": "me(latinalternatequotes)"
+        },
+        {
+          "description": "ჩრდილოეთ საამი (ფინეთი)",
+          "id": "fi(smi)"
+        },
+        {
+          "description": "ჩრდილოეთ საამი (ნორვეგია)",
+          "id": "no(smi)"
+        },
+        {
+          "description": "ჩრდილოეთ საამი (ნორვეგია, მკვდარი ღილაკების გარეშე)",
+          "id": "no(smi_nodeadkeys)"
+        },
+        {
+          "description": "ჩრდილოეთ საამი (შვედეთი)",
+          "id": "se(smi)"
+        },
+        {
+          "description": "ნორვეგიული",
+          "id": "no"
+        },
+        {
+          "description": "ნორვეგიული (კოლემაკი)",
+          "id": "no(colemak)"
+        },
+        {
+          "description": "ნორვეგიული (კოლემაკი-DH ფართო)",
+          "id": "no(colemak_dh_wide)"
+        },
+        {
+          "description": "ნორვეგიული (კოლემაკი-DH)",
+          "id": "no(colemak_dh)"
+        },
+        {
+          "description": "ნორვეგიული (Dvorak)",
+          "id": "no(dvorak)"
+        },
+        {
+          "description": "ნორვეგიული (Macintosh)",
+          "id": "no(mac)"
+        },
+        {
+          "description": "ნორვეგიული (Macintosh, მკვდარი ღილაკების გარეშე)",
+          "id": "no(mac_nodeadkeys)"
+        },
+        {
+          "description": "ნორვეგიული (Windows)",
+          "id": "no(winkeys)"
+        },
+        {
+          "description": "ნორვეგიული (მკვდარი ღილაკების გარეშე)",
+          "id": "no(nodeadkeys)"
+        },
+        {
+          "description": "ოციტანი",
+          "id": "fr(oci)"
+        },
+        {
+          "description": "Ogham (IS434)",
+          "id": "ie(ogam_is434)"
+        },
+        {
+          "description": "პოლონური",
+          "id": "pl"
+        },
+        {
+          "description": "პოლონური (ბრიტანული კლავიატურა)",
+          "id": "gb(pl)"
+        },
+        {
+          "description": "პოლონური (Dvorak)",
+          "id": "pl(dvorak)"
+        },
+        {
+          "description": "პოლონური (Dvorak, პოლონური ფრჩხილები \"1/!\" ღილაკზეა)",
+          "id": "pl(dvorak_altquotes)"
+        },
+        {
+          "description": "პოლონური (Dvorak, პოლონური ფრჩხილები, ფრჩხილების კლავიშზე)",
+          "id": "pl(dvorak_quotes)"
+        },
+        {
+          "description": "პოლონური (QWERTZ)",
+          "id": "pl(qwertz)"
+        },
+        {
+          "description": "პოლონური (მოძველებული)",
+          "id": "pl(legacy)"
+        },
+        {
+          "description": "პოლონური (პროგრამისტის დვორაკი)",
+          "id": "pl(dvp)"
+        },
+        {
+          "description": "პორტუგალიური",
+          "id": "pt"
+        },
+        {
+          "description": "ბრაზილიური პორტუგალიური",
+          "id": "br"
+        },
+        {
+          "description": "პორტუგალიური (ბრაზილია, დვორაკი)",
+          "id": "br(dvorak)"
+        },
+        {
+          "description": "პორტუგალიური (ბრაზილია, IBM/Lenovo ThinkPad)",
+          "id": "br(thinkpad)"
+        },
+        {
+          "description": "პორტუგალიური (ბრაზილია, IBM/Lenovo ThinkPad, მკვდარი ღილაკების გარეშე)",
+          "id": "br(thinkpad_nodeadkeys)"
+        },
+        {
+          "description": "პორტუგალიური (ბრაზილია, Nativo აშშ-ის კლავიატურებისთვის)",
+          "id": "br(nativo-us)"
+        },
+        {
+          "description": "პორტუგალიური (ბრაზილია, Nativo)",
+          "id": "br(nativo)"
+        },
+        {
+          "description": "პორტუგალიური (ბრაზილია, მკვდარი ღილაკების გარეშე)",
+          "id": "br(nodeadkeys)"
+        },
+        {
+          "description": "პორტუგალიური (Macintosh)",
+          "id": "pt(mac)"
+        },
+        {
+          "description": "პორტუგალიური (Macintosh, მკვდარი ღილაკების გარეშე)",
+          "id": "pt(mac_nodeadkeys)"
+        },
+        {
+          "description": "პორტუგალიური (Nativo აშშ-ის კლავიატურებისთვის)",
+          "id": "pt(nativo-us)"
+        },
+        {
+          "description": "პორტუგალიური (Nativo)",
+          "id": "pt(nativo)"
+        },
+        {
+          "description": "პორტუგალიური (მკვდარი ღილაკების გარეშე)",
+          "id": "pt(nodeadkeys)"
+        },
+        {
+          "description": "რუმინული",
+          "id": "ro"
+        },
+        {
+          "description": "რუმინული (გერმანია)",
+          "id": "de(ro)"
+        },
+        {
+          "description": "რუმინული (გერმანია, მკვდარ ღილაკების გარეშე)",
+          "id": "de(ro_nodeadkeys)"
+        },
+        {
+          "description": "რუმინული (Windows)",
+          "id": "ro(winkeys)"
+        },
+        {
+          "description": "რუმინული (სტანდარტული)",
+          "id": "ro(std)"
+        },
+        {
+          "description": "რუსული (ჩეხეთი, ფონეტიკური)",
+          "id": "cz(rus)"
+        },
+        {
+          "description": "რუსული (საქართველო)",
+          "id": "ge(ru)"
+        },
+        {
+          "description": "რუსული (ფონეტიკური, AZERTY)",
+          "id": "ru(ruchey_en)"
+        },
+        {
+          "description": "საისიატური (ტაივანი)",
+          "id": "tw(saisiyat)"
+        },
+        {
+          "description": "სამოგიტიური",
+          "id": "lt(sgs)"
+        },
+        {
+          "description": "შოტლანდიური გალური",
+          "id": "gb(gla)"
+        },
+        {
+          "description": "სერბული (ლათინური)",
+          "id": "rs(latin)"
+        },
+        {
+          "description": "სერბული (ლათინური, QWERTY)",
+          "id": "rs(latinyz)"
+        },
+        {
+          "description": "სერბული (ლათინური, უნიკოდი)",
+          "id": "rs(latinunicode)"
+        },
+        {
+          "description": "სერბული (ლათინური, უნიკოდი, QWERTY)",
+          "id": "rs(latinunicodeyz)"
+        },
+        {
+          "description": "სერბული (ლათინური, გილმეტებით)",
+          "id": "rs(latinalternatequotes)"
+        },
+        {
+          "description": "სერბო-ხორვატული (US)",
+          "id": "us(hbs)"
+        },
+        {
+          "description": "შანი",
+          "id": "mm(shn)"
+        },
+        {
+          "description": "სიცილიური",
+          "id": "it(scn)"
+        },
+        {
+          "description": "სილენსური",
+          "id": "pl(szl)"
+        },
+        {
+          "description": "სინჰალა (აშშ)",
+          "id": "lk(us)"
+        },
+        {
+          "description": "სლოვაკური",
+          "id": "sk"
+        },
+        {
+          "description": "სლოვაკური (QWERTY)",
+          "id": "sk(qwerty)"
+        },
+        {
+          "description": "სლოვაკური (QWERTY, დამატებითი Backslash)",
+          "id": "sk(qwerty_bksl)"
+        },
+        {
+          "description": "სლოვაკური (დამატებითი Backslash)",
+          "id": "sk(bksl)"
+        },
+        {
+          "description": "სლოვენიური",
+          "id": "si"
+        },
+        {
+          "description": "სლოვენიური (US)",
+          "id": "si(us)"
+        },
+        {
+          "description": "სლოვენიური (გილმეტებით)",
+          "id": "si(alternatequotes)"
+        },
+        {
+          "description": "ესპანური",
+          "id": "es"
+        },
+        {
+          "description": "ესპანური (Dvorak)",
+          "id": "es(dvorak)"
+        },
+        {
+          "description": "ესპანური (ლათინური ამერიკა)",
+          "id": "latam"
+        },
+        {
+          "description": "ესპანური (ლათინური ამერიკა, კოულმაკი)",
+          "id": "latam(colemak)"
+        },
+        {
+          "description": "ესპანური (ლათინური ამერიკა, Dvorak)",
+          "id": "latam(dvorak)"
+        },
+        {
+          "description": "ესპანური (ლათინური ამერიკა, მკვდარი ტილდათი)",
+          "id": "latam(deadtilde)"
+        },
+        {
+          "description": "ესპანური (ლათინური ამერიკა, მკვდარი ღილაკების გარეშე)",
+          "id": "latam(nodeadkeys)"
+        },
+        {
+          "description": "ესპანური (Windows)",
+          "id": "es(winkeys)"
+        },
+        {
+          "description": "ესპანური (მკვდარი ტილდით)",
+          "id": "es(deadtilde)"
+        },
+        {
+          "description": "ესპანური (მკვდარი ღილაკების გარეშე)",
+          "id": "es(nodeadkeys)"
+        },
+        {
+          "description": "სუაჰილი (კენია)",
+          "id": "ke"
+        },
+        {
+          "description": "შვედური",
+          "id": "se"
+        },
+        {
+          "description": "შვედური (კოლემაკი)",
+          "id": "se(colemak)"
+        },
+        {
+          "description": "შვედური (Dvorak)",
+          "id": "se(dvorak)"
+        },
+        {
+          "description": "შვედური (დვორჟაკი, საერთ.)",
+          "id": "se(us_dvorak)"
+        },
+        {
+          "description": "შვედური (Macintosh)",
+          "id": "se(mac)"
+        },
+        {
+          "description": "შვედური (Svdvorak)",
+          "id": "se(svdvorak)"
+        },
+        {
+          "description": "შვედური (აშშ)",
+          "id": "se(us)"
+        },
+        {
+          "description": "შვედური (მკვდარი ღილაკების გარეშე)",
+          "id": "se(nodeadkeys)"
+        },
+        {
+          "description": "ტაივანური",
+          "id": "tw"
+        },
+        {
+          "description": "ტაივანური (მკვიდრი)",
+          "id": "tw(indigenous)"
+        },
+        {
+          "description": "რიფიული",
+          "id": "ma(rif)"
+        },
+        {
+          "description": "თურქული",
+          "id": "tr"
+        },
+        {
+          "description": "თურქული Alt-Q",
+          "id": "tr(alt)"
+        },
+        {
+          "description": "თურქული (E)",
+          "id": "tr(e)"
+        },
+        {
+          "description": "თურქული (F)",
+          "id": "tr(f)"
+        },
+        {
+          "description": "თურქული (გერმანია)",
+          "id": "de(tr)"
+        },
+        {
+          "description": "თურქული (საერთ., მკვდარი ღილაკებით0",
+          "id": "tr(intl)"
+        },
+        {
+          "description": "თურქმენული",
+          "id": "tm"
+        },
+        {
+          "description": "თურქმენული (Alt-Q)",
+          "id": "tm(alt)"
+        },
+        {
+          "description": "უზბეკური (ლათინური)",
+          "id": "uz(latin)"
+        },
+        {
+          "description": "ვიეტნამური",
+          "id": "vn"
+        },
+        {
+          "description": "ვიეტნამური (საფრანგეთი)",
+          "id": "vn(fr)"
+        },
+        {
+          "description": "ვიეტნამური (აშშ)",
+          "id": "vn(us)"
+        },
+        {
+          "description": "იორუბა",
+          "id": "ng(yoruba)"
+        }
+      ],
+      "locale": "ka_GE.UTF-8",
+      "locales": [
+        {
+          "consolefont": "eurlatgr",
+          "id": "bhb_IN.UTF-8",
+          "language": "Bhili",
+          "territory": "ინდოეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hrx_BR.UTF-8",
+          "language": "Hunsrik",
+          "territory": "ბრაზილია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ltg_LV.UTF-8",
+          "language": "Latgalian",
+          "territory": "ლატვია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tl_PH.UTF-8",
+          "language": "Tagalog",
+          "territory": "ფილიპინები"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tcy_IN.UTF-8",
+          "language": "Tulu",
+          "territory": "ინდოეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sq_AL.UTF-8",
+          "language": "ალბანური",
+          "territory": "ალბანეთი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_DZ.UTF-8",
+          "language": "არაბული",
+          "territory": "ალჟირი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_AE.UTF-8",
+          "language": "არაბული",
+          "territory": "არაბთა გაერთიანებული საამიროები"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_BH.UTF-8",
+          "language": "არაბული",
+          "territory": "ბაჰრეინი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_EG.UTF-8",
+          "language": "არაბული",
+          "territory": "ეგვიპტე"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_IQ.UTF-8",
+          "language": "არაბული",
+          "territory": "ერაყი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_YE.UTF-8",
+          "language": "არაბული",
+          "territory": "იემენი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_JO.UTF-8",
+          "language": "არაბული",
+          "territory": "იორდანია"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_QA.UTF-8",
+          "language": "არაბული",
+          "territory": "კატარი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_LB.UTF-8",
+          "language": "არაბული",
+          "territory": "ლიბანი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_LY.UTF-8",
+          "language": "არაბული",
+          "territory": "ლიბია"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_MA.UTF-8",
+          "language": "არაბული",
+          "territory": "მაროკო"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_OM.UTF-8",
+          "language": "არაბული",
+          "territory": "ომანი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_SA.UTF-8",
+          "language": "არაბული",
+          "territory": "საუდის არაბეთი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_SY.UTF-8",
+          "language": "არაბული",
+          "territory": "სირია"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_SD.UTF-8",
+          "language": "არაბული",
+          "territory": "სუდანი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_TN.UTF-8",
+          "language": "არაბული",
+          "territory": "ტუნისი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_KW.UTF-8",
+          "language": "არაბული",
+          "territory": "ქუვეითი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "an_ES.UTF-8",
+          "language": "არაგონული",
+          "territory": "ესპანეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ast_ES.UTF-8",
+          "language": "ასტურიული",
+          "territory": "ესპანეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "aa_DJ.UTF-8",
+          "language": "აფარი",
+          "territory": "ჯიბუტი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "af_ZA.UTF-8",
+          "language": "აფრიკაანსი",
+          "territory": "სამხრეთ აფრიკის რესპუბლიკა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "eu_ES.UTF-8",
+          "language": "ბასკური",
+          "territory": "ესპანეთი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "be_BY.UTF-8",
+          "language": "ბელარუსული",
+          "territory": "ბელარუსი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "el_CY.UTF-8",
+          "language": "ბერძნული",
+          "territory": "კვიპროსი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "el_GR.UTF-8",
+          "language": "ბერძნული",
+          "territory": "საბერძნეთი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "bs_BA.UTF-8",
+          "language": "ბოსნიური",
+          "territory": "ბოსნია და ჰერცეგოვინა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "br_FR.UTF-8",
+          "language": "ბრეტონული",
+          "territory": "საფრანგეთი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "bg_BG.UTF-8",
+          "language": "ბულგარული",
+          "territory": "ბულგარეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "gl_ES.UTF-8",
+          "language": "გალისიური",
+          "territory": "ესპანეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "lg_UG.UTF-8",
+          "language": "განდა",
+          "territory": "უგანდა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_AT.UTF-8",
+          "language": "გერმანული",
+          "territory": "ავსტრია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_BE.UTF-8",
+          "language": "გერმანული",
+          "territory": "ბელგია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_DE.UTF-8",
+          "language": "გერმანული",
+          "territory": "გერმანია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_IT.UTF-8",
+          "language": "გერმანული",
+          "territory": "იტალია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_LI.UTF-8",
+          "language": "გერმანული",
+          "territory": "ლიხტენშტაინი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_LU.UTF-8",
+          "language": "გერმანული",
+          "territory": "ლუქსემბურგი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_CH.UTF-8",
+          "language": "გერმანული",
+          "territory": "შვეიცარია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "da_DK.UTF-8",
+          "language": "დანიური",
+          "territory": "დანია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "kl_GL.UTF-8",
+          "language": "დასავლეთ გრენლანდიური",
+          "territory": "გრენლანდია"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "he_IL.UTF-8",
+          "language": "ებრაული",
+          "territory": "ისრაელი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_US.UTF-8",
+          "language": "ესპანური",
+          "territory": "ამერიკის შეერთებული შტატები"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_AR.UTF-8",
+          "language": "ესპანური",
+          "territory": "არგენტინა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_BO.UTF-8",
+          "language": "ესპანური",
+          "territory": "ბოლივია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_GT.UTF-8",
+          "language": "ესპანური",
+          "territory": "გვატემალა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_DO.UTF-8",
+          "language": "ესპანური",
+          "territory": "დომინიკელთა რესპუბლიკა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_EC.UTF-8",
+          "language": "ესპანური",
+          "territory": "ეკვადორი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_ES.UTF-8",
+          "language": "ესპანური",
+          "territory": "ესპანეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_VE.UTF-8",
+          "language": "ესპანური",
+          "territory": "ვენესუელა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_CO.UTF-8",
+          "language": "ესპანური",
+          "territory": "კოლუმბია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_CR.UTF-8",
+          "language": "ესპანური",
+          "territory": "კოსტა-რიკა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_MX.UTF-8",
+          "language": "ესპანური",
+          "territory": "მექსიკა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_NI.UTF-8",
+          "language": "ესპანური",
+          "territory": "ნიკარაგუა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PA.UTF-8",
+          "language": "ესპანური",
+          "territory": "პანამა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PY.UTF-8",
+          "language": "ესპანური",
+          "territory": "პარაგვაი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PE.UTF-8",
+          "language": "ესპანური",
+          "territory": "პერუ"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PR.UTF-8",
+          "language": "ესპანური",
+          "territory": "პუერტო-რიკო"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_SV.UTF-8",
+          "language": "ესპანური",
+          "territory": "სალვადორი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_UY.UTF-8",
+          "language": "ესპანური",
+          "territory": "ურუგვაი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_CL.UTF-8",
+          "language": "ესპანური",
+          "territory": "ჩილე"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_HN.UTF-8",
+          "language": "ესპანური",
+          "territory": "ჰონდურასი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "et_EE.UTF-8",
+          "language": "ესტონური",
+          "territory": "ესტონეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "wa_BE.UTF-8",
+          "language": "ვალონური",
+          "territory": "ბელგია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hsb_DE.UTF-8",
+          "language": "ზემოსორბული",
+          "territory": "გერმანია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zu_ZA.UTF-8",
+          "language": "ზულუ",
+          "territory": "სამხრეთ აფრიკის რესპუბლიკა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tr_TR.UTF-8",
+          "language": "თურქული",
+          "territory": "თურქეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tr_CY.UTF-8",
+          "language": "თურქული",
+          "territory": "კვიპროსი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ja_JP.UTF-8",
+          "language": "იაპონური",
+          "territory": "იაპონია"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "yi_US.UTF-8",
+          "language": "იდიში",
+          "territory": "ამერიკის შეერთებული შტატები"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_AU.UTF-8",
+          "language": "ინგლისური",
+          "territory": "ავსტრალია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_US.UTF-8",
+          "language": "ინგლისური",
+          "territory": "ამერიკის შეერთებული შტატები"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_NZ.UTF-8",
+          "language": "ინგლისური",
+          "territory": "ახალი ზელანდია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_BW.UTF-8",
+          "language": "ინგლისური",
+          "territory": "ბოტსვანა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_GB.UTF-8",
+          "language": "ინგლისური",
+          "territory": "გაერთიანებული სამეფო"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_DK.UTF-8",
+          "language": "ინგლისური",
+          "territory": "დანია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_ZW.UTF-8",
+          "language": "ინგლისური",
+          "territory": "ზიმბაბვე"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_IE.UTF-8",
+          "language": "ინგლისური",
+          "territory": "ირლანდია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_CA.UTF-8",
+          "language": "ინგლისური",
+          "territory": "კანადა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_ZA.UTF-8",
+          "language": "ინგლისური",
+          "territory": "სამხრეთ აფრიკის რესპუბლიკა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_SC.UTF-8",
+          "language": "ინგლისური",
+          "territory": "სეიშელის კუნძულები"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_SG.UTF-8",
+          "language": "ინგლისური",
+          "territory": "სინგაპური"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_PH.UTF-8",
+          "language": "ინგლისური",
+          "territory": "ფილიპინები"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_SE.UTF-8",
+          "language": "ინგლისური",
+          "territory": "შვედეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_HK.UTF-8",
+          "language": "ინგლისური",
+          "territory": "ჰონკონგის სპეციალური ადმინისტრაციული რეგიონი, ჩინეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "id_ID.UTF-8",
+          "language": "ინდონეზიური",
+          "territory": "ინდონეზია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ga_IE.UTF-8",
+          "language": "ირლანდიური",
+          "territory": "ირლანდია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "is_IS.UTF-8",
+          "language": "ისლანდიური",
+          "territory": "ისლანდია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "it_IT.UTF-8",
+          "language": "იტალიური",
+          "territory": "იტალია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "it_CH.UTF-8",
+          "language": "იტალიური",
+          "territory": "შვეიცარია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_AD.UTF-8",
+          "language": "კატალანური",
+          "territory": "ანდორა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_ES.UTF-8",
+          "language": "კატალანური",
+          "territory": "ესპანეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_IT.UTF-8",
+          "language": "კატალანური",
+          "territory": "იტალია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_FR.UTF-8",
+          "language": "კატალანური",
+          "territory": "საფრანგეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ko_KR.UTF-8",
+          "language": "კორეული",
+          "territory": "სამხრეთ კორეა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "kw_GB.UTF-8",
+          "language": "კორნული",
+          "territory": "გაერთიანებული სამეფო"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ku_TR.UTF-8",
+          "language": "კურმანჯი",
+          "territory": "თურქეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "lv_LV.UTF-8",
+          "language": "ლატვიური",
+          "territory": "ლატვია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "lt_LT.UTF-8",
+          "language": "ლიეტუვური",
+          "territory": "ლიეტუვა"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "mk_MK.UTF-8",
+          "language": "მაკედონური",
+          "territory": "ჩრდილოეთ მაკედონია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "mg_MG.UTF-8",
+          "language": "მალაგასიური",
+          "territory": "მადაგასკარი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ms_MY.UTF-8",
+          "language": "მალაიური",
+          "territory": "მალაიზია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "mt_MT.UTF-8",
+          "language": "მალტური",
+          "territory": "მალტა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "mi_NZ.UTF-8",
+          "language": "მაორი",
+          "territory": "ახალი ზელანდია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "gv_GB.UTF-8",
+          "language": "მენური",
+          "territory": "გაერთიანებული სამეფო"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nl_BE.UTF-8",
+          "language": "ნიდერლანდური",
+          "territory": "ბელგია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nl_NL.UTF-8",
+          "language": "ნიდერლანდური",
+          "territory": "ნიდერლანდები"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "no_NO.UTF-8",
+          "language": "ნორვეგიული",
+          "territory": "ნორვეგია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nb_NO.UTF-8",
+          "language": "ნორვეგიული ბუკმოლი",
+          "territory": "ნორვეგია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nn_NO.UTF-8",
+          "language": "ნორვეგიული ნიუნორსკი",
+          "territory": "ნორვეგია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "om_KE.UTF-8",
+          "language": "ორომო",
+          "territory": "კენია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "oc_FR.UTF-8",
+          "language": "ოქსიტანური",
+          "territory": "საფრანგეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "pl_PL.UTF-8",
+          "language": "პოლონური",
+          "territory": "პოლონეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "pt_BR.UTF-8",
+          "language": "პორტუგალიური",
+          "territory": "ბრაზილია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "pt_PT.UTF-8",
+          "language": "პორტუგალიური",
+          "territory": "პორტუგალია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ro_RO.UTF-8",
+          "language": "რუმინული",
+          "territory": "რუმინეთი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ru_RU.UTF-8",
+          "language": "რუსული",
+          "territory": "რუსეთი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ru_UA.UTF-8",
+          "language": "რუსული",
+          "territory": "უკრაინა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "st_ZA.UTF-8",
+          "language": "სამხრეთ სოთოს ენა",
+          "territory": "სამხრეთ აფრიკის რესპუბლიკა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sk_SK.UTF-8",
+          "language": "სლოვაკური",
+          "territory": "სლოვაკეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sl_SI.UTF-8",
+          "language": "სლოვენური",
+          "territory": "სლოვენია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "so_KE.UTF-8",
+          "language": "სომალიური",
+          "territory": "კენია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "so_SO.UTF-8",
+          "language": "სომალიური",
+          "territory": "სომალი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "so_DJ.UTF-8",
+          "language": "სომალიური",
+          "territory": "ჯიბუტი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "th_TH.UTF-8",
+          "language": "ტაილანდური",
+          "territory": "ტაილანდი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "tg_TJ.UTF-8",
+          "language": "ტაჯიკური",
+          "territory": "ტაჯიკეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "cy_GB.UTF-8",
+          "language": "უელსური",
+          "territory": "გაერთიანებული სამეფო"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "uz_UZ.UTF-8",
+          "language": "უზბეკური",
+          "territory": "უზბეკეთი"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "uk_UA.UTF-8",
+          "language": "უკრაინული",
+          "territory": "უკრაინა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hu_HU.UTF-8",
+          "language": "უნგრული",
+          "territory": "უნგრეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fo_FO.UTF-8",
+          "language": "ფარერული",
+          "territory": "ფარერის კუნძულები"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fi_FI.UTF-8",
+          "language": "ფინური",
+          "territory": "ფინეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_BE.UTF-8",
+          "language": "ფრანგული",
+          "territory": "ბელგია"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_CA.UTF-8",
+          "language": "ფრანგული",
+          "territory": "კანადა"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_LU.UTF-8",
+          "language": "ფრანგული",
+          "territory": "ლუქსემბურგი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_FR.UTF-8",
+          "language": "ფრანგული",
+          "territory": "საფრანგეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_CH.UTF-8",
+          "language": "ფრანგული",
+          "territory": "შვეიცარია"
+        },
+        {
+          "consolefont": "LatCyrHebKa-16_GIA",
+          "id": "ka_GE.UTF-8",
+          "language": "ქართული",
+          "territory": "საქართველო"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "xh_ZA.UTF-8",
+          "language": "ქჰოსა",
+          "territory": "სამხრეთ აფრიკის რესპუბლიკა"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "kk_KZ.UTF-8",
+          "language": "ყაზახური",
+          "territory": "ყაზახეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sv_FI.UTF-8",
+          "language": "შვედური",
+          "territory": "ფინეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sv_SE.UTF-8",
+          "language": "შვედური",
+          "territory": "შვედეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "gd_GB.UTF-8",
+          "language": "შოტლანდიური გელური",
+          "territory": "გაერთიანებული სამეფო"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "cs_CZ.UTF-8",
+          "language": "ჩეხური",
+          "territory": "ჩეხეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_SG.UTF-8",
+          "language": "ჩინური",
+          "territory": "სინგაპური"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_TW.UTF-8",
+          "language": "ჩინური",
+          "territory": "ტაივანი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_CN.UTF-8",
+          "language": "ჩინური",
+          "territory": "ჩინეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_HK.UTF-8",
+          "language": "ჩინური",
+          "territory": "ჰონკონგის სპეციალური ადმინისტრაციული რეგიონი, ჩინეთი"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hr_HR.UTF-8",
+          "language": "ხორვატული",
+          "territory": "ხორვატია"
+        }
+      ],
+      "timezone": "Europe/Berlin",
+      "timezones": [
+        {
+          "country": "ავსტრალია",
+          "id": "Australia/Adelaide",
+          "parts": [
+            "ავსტრალია",
+            "ადელაიდა"
+          ]
+        },
+        {
+          "country": "ავსტრალია",
+          "id": "Australia/Brisbane",
+          "parts": [
+            "ავსტრალია",
+            "ბრისბეინი"
+          ]
+        },
+        {
+          "country": "ავსტრალია",
+          "id": "Australia/Broken_Hill",
+          "parts": [
+            "ავსტრალია",
+            "ბროუკენ ჰილი"
+          ]
+        },
+        {
+          "country": "ავსტრალია",
+          "id": "Australia/Darwin",
+          "parts": [
+            "ავსტრალია",
+            "დარვინი"
+          ]
+        },
+        {
+          "country": "ავსტრალია",
+          "id": "Australia/Eucla",
+          "parts": [
+            "ავსტრალია",
+            "ეუკლა"
+          ]
+        },
+        {
+          "country": "ავსტრალია",
+          "id": "Australia/Lindeman",
+          "parts": [
+            "ავსტრალია",
+            "ლინდმანი"
+          ]
+        },
+        {
+          "country": "ავსტრალია",
+          "id": "Australia/Lord_Howe",
+          "parts": [
+            "ავსტრალია",
+            "ლორდ ჰოუი"
+          ]
+        },
+        {
+          "country": "ავსტრალია",
+          "id": "Australia/Melbourne",
+          "parts": [
+            "ავსტრალია",
+            "მელბურნი"
+          ]
+        },
+        {
+          "country": "ავსტრალია",
+          "id": "Australia/Perth",
+          "parts": [
+            "ავსტრალია",
+            "პერთი"
+          ]
+        },
+        {
+          "country": "ავსტრალია",
+          "id": "Australia/Sydney",
+          "parts": [
+            "ავსტრალია",
+            "სიდნეი"
+          ]
+        },
+        {
+          "country": "ავსტრალია",
+          "id": "Australia/Hobart",
+          "parts": [
+            "ავსტრალია",
+            "ჰობარტი"
+          ]
+        },
+        {
+          "country": "იემენი",
+          "id": "Asia/Aden",
+          "parts": [
+            "აზია",
+            "ადენი"
+          ]
+        },
+        {
+          "country": "ყაზახეთი",
+          "id": "Asia/Almaty",
+          "parts": [
+            "აზია",
+            "ალმატი"
+          ]
+        },
+        {
+          "country": "იორდანია",
+          "id": "Asia/Amman",
+          "parts": [
+            "აზია",
+            "ამანი"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Anadyr",
+          "parts": [
+            "აზია",
+            "ანადირი"
+          ]
+        },
+        {
+          "country": "ყაზახეთი",
+          "id": "Asia/Aqtau",
+          "parts": [
+            "აზია",
+            "აქტაუ"
+          ]
+        },
+        {
+          "country": "ყაზახეთი",
+          "id": "Asia/Aqtobe",
+          "parts": [
+            "აზია",
+            "აქტობე"
+          ]
+        },
+        {
+          "country": "თურქმენეთი",
+          "id": "Asia/Ashgabat",
+          "parts": [
+            "აზია",
+            "აშხაბადი"
+          ]
+        },
+        {
+          "country": "ტაილანდი",
+          "id": "Asia/Bangkok",
+          "parts": [
+            "აზია",
+            "ბანგკოკი"
+          ]
+        },
+        {
+          "country": "აზერბაიჯანი",
+          "id": "Asia/Baku",
+          "parts": [
+            "აზია",
+            "ბაქო"
+          ]
+        },
+        {
+          "country": "ერაყი",
+          "id": "Asia/Baghdad",
+          "parts": [
+            "აზია",
+            "ბაღდადი"
+          ]
+        },
+        {
+          "country": "ბაჰრეინი",
+          "id": "Asia/Bahrain",
+          "parts": [
+            "აზია",
+            "ბაჰრეინი"
+          ]
+        },
+        {
+          "country": "ლიბანი",
+          "id": "Asia/Beirut",
+          "parts": [
+            "აზია",
+            "ბეირუთი"
+          ]
+        },
+        {
+          "country": "ყირგიზეთი",
+          "id": "Asia/Bishkek",
+          "parts": [
+            "აზია",
+            "ბიშკეკი"
+          ]
+        },
+        {
+          "country": "ბრუნეი",
+          "id": "Asia/Brunei",
+          "parts": [
+            "აზია",
+            "ბრუნეი"
+          ]
+        },
+        {
+          "country": "პალესტინის ტერიტორიები",
+          "id": "Asia/Gaza",
+          "parts": [
+            "აზია",
+            "გაზა"
+          ]
+        },
+        {
+          "country": "ბანგლადეში",
+          "id": "Asia/Dhaka",
+          "parts": [
+            "აზია",
+            "დაკა"
+          ]
+        },
+        {
+          "country": "სირია",
+          "id": "Asia/Damascus",
+          "parts": [
+            "აზია",
+            "დამასკი"
+          ]
+        },
+        {
+          "country": "ტიმორ-ლესტე",
+          "id": "Asia/Dili",
+          "parts": [
+            "აზია",
+            "დილი"
+          ]
+        },
+        {
+          "country": "არაბთა გაერთიანებული საამიროები",
+          "id": "Asia/Dubai",
+          "parts": [
+            "აზია",
+            "დუბაი"
+          ]
+        },
+        {
+          "country": "ტაჯიკეთი",
+          "id": "Asia/Dushanbe",
+          "parts": [
+            "აზია",
+            "დუშანბე"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Yekaterinburg",
+          "parts": [
+            "აზია",
+            "ეკატერინბურგი"
+          ]
+        },
+        {
+          "country": "საუდის არაბეთი",
+          "id": "Asia/Riyadh",
+          "parts": [
+            "აზია",
+            "ერ-რიადი"
+          ]
+        },
+        {
+          "country": "სომხეთი",
+          "id": "Asia/Yerevan",
+          "parts": [
+            "აზია",
+            "ერევანი"
+          ]
+        },
+        {
+          "country": "ლაოსი",
+          "id": "Asia/Vientiane",
+          "parts": [
+            "აზია",
+            "ვიენტიანი"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Vladivostok",
+          "parts": [
+            "აზია",
+            "ვლადივოსტოკი"
+          ]
+        },
+        {
+          "country": "საქართველო",
+          "id": "Asia/Tbilisi",
+          "parts": [
+            "აზია",
+            "თბილისი"
+          ]
+        },
+        {
+          "country": "ირანი",
+          "id": "Asia/Tehran",
+          "parts": [
+            "აზია",
+            "თეირანი"
+          ]
+        },
+        {
+          "country": "ბუტანი",
+          "id": "Asia/Thimphu",
+          "parts": [
+            "აზია",
+            "თხიმფხუ"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Yakutsk",
+          "parts": [
+            "აზია",
+            "იაკუტსკი"
+          ]
+        },
+        {
+          "country": "ისრაელი",
+          "id": "Asia/Jerusalem",
+          "parts": [
+            "აზია",
+            "იერუსალიმი"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Irkutsk",
+          "parts": [
+            "აზია",
+            "ირკუტსკი"
+          ]
+        },
+        {
+          "country": "ინდოეთი",
+          "id": "Asia/Kolkata",
+          "parts": [
+            "აზია",
+            "კალკუტა"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Kamchatka",
+          "parts": [
+            "აზია",
+            "კამჩატკა"
+          ]
+        },
+        {
+          "country": "პაკისტანი",
+          "id": "Asia/Karachi",
+          "parts": [
+            "აზია",
+            "კარაჩი"
+          ]
+        },
+        {
+          "country": "კატარი",
+          "id": "Asia/Qatar",
+          "parts": [
+            "აზია",
+            "კატარი"
+          ]
+        },
+        {
+          "country": "ნეპალი",
+          "id": "Asia/Kathmandu",
+          "parts": [
+            "აზია",
+            "კატმანდუ"
+          ]
+        },
+        {
+          "country": "შრი-ლანკა",
+          "id": "Asia/Colombo",
+          "parts": [
+            "აზია",
+            "კოლომბო"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Krasnoyarsk",
+          "parts": [
+            "აზია",
+            "კრასნოიარსკი"
+          ]
+        },
+        {
+          "country": "მალაიზია",
+          "id": "Asia/Kuala_Lumpur",
+          "parts": [
+            "აზია",
+            "კუალა-ლუმპური"
+          ]
+        },
+        {
+          "country": "მალაიზია",
+          "id": "Asia/Kuching",
+          "parts": [
+            "აზია",
+            "კუჩინგი"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Magadan",
+          "parts": [
+            "აზია",
+            "მაგადანი"
+          ]
+        },
+        {
+          "country": "მაკაოს სპეციალური ადმინისტრაციული რეგიონი, ჩინეთი",
+          "id": "Asia/Macau",
+          "parts": [
+            "აზია",
+            "მაკაო"
+          ]
+        },
+        {
+          "country": "ინდონეზია",
+          "id": "Asia/Makassar",
+          "parts": [
+            "აზია",
+            "მაკასარი"
+          ]
+        },
+        {
+          "country": "ფილიპინები",
+          "id": "Asia/Manila",
+          "parts": [
+            "აზია",
+            "მანილა"
+          ]
+        },
+        {
+          "country": "ომანი",
+          "id": "Asia/Muscat",
+          "parts": [
+            "აზია",
+            "მუსკატი"
+          ]
+        },
+        {
+          "country": "კვიპროსი",
+          "id": "Asia/Nicosia",
+          "parts": [
+            "აზია",
+            "ნიკოსია"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Novokuznetsk",
+          "parts": [
+            "აზია",
+            "ნოვოკუზნეცკი"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Novosibirsk",
+          "parts": [
+            "აზია",
+            "ნოვოსიბირსკი"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Omsk",
+          "parts": [
+            "აზია",
+            "ომსკი"
+          ]
+        },
+        {
+          "country": "ყაზახეთი",
+          "id": "Asia/Oral",
+          "parts": [
+            "აზია",
+            "ორალი"
+          ]
+        },
+        {
+          "country": "კამბოჯა",
+          "id": "Asia/Phnom_Penh",
+          "parts": [
+            "აზია",
+            "პნომპენი"
+          ]
+        },
+        {
+          "country": "ინდონეზია",
+          "id": "Asia/Pontianak",
+          "parts": [
+            "აზია",
+            "პონტიანაკი"
+          ]
+        },
+        {
+          "country": "მიანმარი (ბირმა)",
+          "id": "Asia/Rangoon",
+          "parts": [
+            "აზია",
+            "რანგუნი"
+          ]
+        },
+        {
+          "country": "უზბეკეთი",
+          "id": "Asia/Samarkand",
+          "parts": [
+            "აზია",
+            "სამარყანდი"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Sakhalin",
+          "parts": [
+            "აზია",
+            "სახალინი"
+          ]
+        },
+        {
+          "country": "სამხრეთ კორეა",
+          "id": "Asia/Seoul",
+          "parts": [
+            "აზია",
+            "სეული"
+          ]
+        },
+        {
+          "country": "სინგაპური",
+          "id": "Asia/Singapore",
+          "parts": [
+            "აზია",
+            "სინგაპური"
+          ]
+        },
+        {
+          "country": "ტაივანი",
+          "id": "Asia/Taipei",
+          "parts": [
+            "აზია",
+            "ტაიპეი"
+          ]
+        },
+        {
+          "country": "უზბეკეთი",
+          "id": "Asia/Tashkent",
+          "parts": [
+            "აზია",
+            "ტაშკენტი"
+          ]
+        },
+        {
+          "country": "იაპონია",
+          "id": "Asia/Tokyo",
+          "parts": [
+            "აზია",
+            "ტოკიო"
+          ]
+        },
+        {
+          "country": "მონღოლეთი",
+          "id": "Asia/Ulaanbaatar",
+          "parts": [
+            "აზია",
+            "ულანბატარი"
+          ]
+        },
+        {
+          "country": "ჩინეთი",
+          "id": "Asia/Urumqi",
+          "parts": [
+            "აზია",
+            "ურუმქი"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Ust-Nera",
+          "parts": [
+            "აზია",
+            "უსტ-ნერა"
+          ]
+        },
+        {
+          "country": "ჩრდილოეთ კორეა",
+          "id": "Asia/Pyongyang",
+          "parts": [
+            "აზია",
+            "ფხენიანი"
+          ]
+        },
+        {
+          "country": "ავღანეთი",
+          "id": "Asia/Kabul",
+          "parts": [
+            "აზია",
+            "ქაბული"
+          ]
+        },
+        {
+          "country": "ქუვეითი",
+          "id": "Asia/Kuwait",
+          "parts": [
+            "აზია",
+            "ქუვეითი"
+          ]
+        },
+        {
+          "country": "ყაზახეთი",
+          "id": "Asia/Qyzylorda",
+          "parts": [
+            "აზია",
+            "ყიზილორდა"
+          ]
+        },
+        {
+          "country": "ჩინეთი",
+          "id": "Asia/Shanghai",
+          "parts": [
+            "აზია",
+            "შანხაი"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Asia/Khandyga",
+          "parts": [
+            "აზია",
+            "ხანდიგა"
+          ]
+        },
+        {
+          "country": "ინდონეზია",
+          "id": "Asia/Jayapura",
+          "parts": [
+            "აზია",
+            "ჯაიაპურა"
+          ]
+        },
+        {
+          "country": "ინდონეზია",
+          "id": "Asia/Jakarta",
+          "parts": [
+            "აზია",
+            "ჯაკარტა"
+          ]
+        },
+        {
+          "country": "პალესტინის ტერიტორიები",
+          "id": "Asia/Hebron",
+          "parts": [
+            "აზია",
+            "ჰებრონი"
+          ]
+        },
+        {
+          "country": "მონღოლეთი",
+          "id": "Asia/Hovd",
+          "parts": [
+            "აზია",
+            "ჰოვდი"
+          ]
+        },
+        {
+          "country": "ჰონკონგის სპეციალური ადმინისტრაციული რეგიონი, ჩინეთი",
+          "id": "Asia/Hong_Kong",
+          "parts": [
+            "აზია",
+            "ჰონკონგი"
+          ]
+        },
+        {
+          "country": "ვიეტნამი",
+          "id": "Asia/Ho_Chi_Minh",
+          "parts": [
+            "აზია",
+            "ჰოჩიმინი"
+          ]
+        },
+        {
+          "country": "ჩილე",
+          "id": "America/Coyhaique",
+          "parts": [
+            "ამერიკები",
+            "Coyhaique"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Adak",
+          "parts": [
+            "ამერიკები",
+            "ადაკი"
+          ]
+        },
+        {
+          "country": "ანგილია",
+          "id": "America/Anguilla",
+          "parts": [
+            "ამერიკები",
+            "ანგილია"
+          ]
+        },
+        {
+          "country": "ანტიგუა და ბარბუდა",
+          "id": "America/Antigua",
+          "parts": [
+            "ამერიკები",
+            "ანტიგუა"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Araguaina",
+          "parts": [
+            "ამერიკები",
+            "არაგუაინა"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/Buenos_Aires",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "ბუენოს-აირესი"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/Catamarca",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "კატამარკა"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/Cordoba",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "კორდობა"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/La_Rioja",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "ლა რიოხა"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/Mendoza",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "მენდოზა"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/Rio_Gallegos",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "რიო გალეგოსი"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/Salta",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "სალტა"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/San_Juan",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "სან ხუანი"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/San_Luis",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "სან-ლუისი"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/Tucuman",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "ტუკუმანი"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/Ushuaia",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "უშუაია"
+          ]
+        },
+        {
+          "country": "არგენტინა",
+          "id": "America/Argentina/Jujuy",
+          "parts": [
+            "ამერიკები",
+            "არგენტინა",
+            "ჯუჯუი"
+          ]
+        },
+        {
+          "country": "არუბა",
+          "id": "America/Aruba",
+          "parts": [
+            "ამერიკები",
+            "არუბა"
+          ]
+        },
+        {
+          "country": "პარაგვაი",
+          "id": "America/Asuncion",
+          "parts": [
+            "ამერიკები",
+            "ასუნსიონი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Atikokan",
+          "parts": [
+            "ამერიკები",
+            "ატიკოკანი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Bahia",
+          "parts": [
+            "ამერიკები",
+            "ბაია"
+          ]
+        },
+        {
+          "country": "ბარბადოსი",
+          "id": "America/Barbados",
+          "parts": [
+            "ამერიკები",
+            "ბარბადოსი"
+          ]
+        },
+        {
+          "country": "მექსიკა",
+          "id": "America/Bahia_Banderas",
+          "parts": [
+            "ამერიკები",
+            "ბაჰია ბანდერასი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Belem",
+          "parts": [
+            "ამერიკები",
+            "ბელემი"
+          ]
+        },
+        {
+          "country": "ბელიზი",
+          "id": "America/Belize",
+          "parts": [
+            "ამერიკები",
+            "ბელიზი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Blanc-Sablon",
+          "parts": [
+            "ამერიკები",
+            "ბლან-საბლონი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Boa_Vista",
+          "parts": [
+            "ამერიკები",
+            "ბოა ვისტა"
+          ]
+        },
+        {
+          "country": "კოლუმბია",
+          "id": "America/Bogota",
+          "parts": [
+            "ამერიკები",
+            "ბოგოტა"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Boise",
+          "parts": [
+            "ამერიკები",
+            "ბუასი"
+          ]
+        },
+        {
+          "country": "გაიანა",
+          "id": "America/Guyana",
+          "parts": [
+            "ამერიკები",
+            "გაიანა"
+          ]
+        },
+        {
+          "country": "გვადელუპა",
+          "id": "America/Guadeloupe",
+          "parts": [
+            "ამერიკები",
+            "გვადელუპა"
+          ]
+        },
+        {
+          "country": "გვატემალა",
+          "id": "America/Guatemala",
+          "parts": [
+            "ამერიკები",
+            "გვატემალა"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Glace_Bay",
+          "parts": [
+            "ამერიკები",
+            "გლეის ბეი"
+          ]
+        },
+        {
+          "country": "თერქს-ქაიქოსის კუნძულები",
+          "id": "America/Grand_Turk",
+          "parts": [
+            "ამერიკები",
+            "გრანდ-ტურკი"
+          ]
+        },
+        {
+          "country": "გრენადა",
+          "id": "America/Grenada",
+          "parts": [
+            "ამერიკები",
+            "გრენადა"
+          ]
+        },
+        {
+          "country": "ეკვადორი",
+          "id": "America/Guayaquil",
+          "parts": [
+            "ამერიკები",
+            "გუაიაკილი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Goose_Bay",
+          "parts": [
+            "ამერიკები",
+            "გუზ ბეი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Denver",
+          "parts": [
+            "ამერიკები",
+            "დენვერი"
+          ]
+        },
+        {
+          "country": "გრენლანდია",
+          "id": "America/Danmarkshavn",
+          "parts": [
+            "ამერიკები",
+            "დენმარკშავნი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Detroit",
+          "parts": [
+            "ამერიკები",
+            "დეტროიტი"
+          ]
+        },
+        {
+          "country": "დომინიკა",
+          "id": "America/Dominica",
+          "parts": [
+            "ამერიკები",
+            "დომინიკა"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Dawson_Creek",
+          "parts": [
+            "ამერიკები",
+            "დოუსონ ქრიკი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Dawson",
+          "parts": [
+            "ამერიკები",
+            "დოუსონი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Edmonton",
+          "parts": [
+            "ამერიკები",
+            "ედმონტონი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Eirunepe",
+          "parts": [
+            "ამერიკები",
+            "ეირუნეპე"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Anchorage",
+          "parts": [
+            "ამერიკები",
+            "ენქორაჯი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Vancouver",
+          "parts": [
+            "ამერიკები",
+            "ვანკუვერი"
+          ]
+        },
+        {
+          "country": "გრენლანდია",
+          "id": "America/Thule",
+          "parts": [
+            "ამერიკები",
+            "თულე"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Yakutat",
+          "parts": [
+            "ამერიკები",
+            "იაკუტატი"
+          ]
+        },
+        {
+          "country": "იამაიკა",
+          "id": "America/Jamaica",
+          "parts": [
+            "ამერიკები",
+            "იამაიკა"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Indiana/Vevay",
+          "parts": [
+            "ამერიკები",
+            "ინდიანა",
+            "ვივეი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Indiana/Vincennes",
+          "parts": [
+            "ამერიკები",
+            "ინდიანა",
+            "ვინსენი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Indiana/Tell_City",
+          "parts": [
+            "ამერიკები",
+            "ინდიანა",
+            "თელ სითი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Indiana/Indianapolis",
+          "parts": [
+            "ამერიკები",
+            "ინდიანა",
+            "ინდიანაპოლისი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Indiana/Marengo",
+          "parts": [
+            "ამერიკები",
+            "ინდიანა",
+            "მარენგო"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Indiana/Knox",
+          "parts": [
+            "ამერიკები",
+            "ინდიანა",
+            "ნოქსი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Indiana/Petersburg",
+          "parts": [
+            "ამერიკები",
+            "ინდიანა",
+            "პიტერსბურგი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Indiana/Winamac",
+          "parts": [
+            "ამერიკები",
+            "ინდიანა",
+            "უინემაკი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Inuvik",
+          "parts": [
+            "ამერიკები",
+            "ინუვიკი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Iqaluit",
+          "parts": [
+            "ამერიკები",
+            "იქალუიტი"
+          ]
+        },
+        {
+          "country": "საფრანგეთის გვიანა",
+          "id": "America/Cayenne",
+          "parts": [
+            "ამერიკები",
+            "კაიენა"
+          ]
+        },
+        {
+          "country": "კაიმანის კუნძულები",
+          "id": "America/Cayman",
+          "parts": [
+            "ამერიკები",
+            "კაიმანი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Campo_Grande",
+          "parts": [
+            "ამერიკები",
+            "კამპო გრანდე"
+          ]
+        },
+        {
+          "country": "მექსიკა",
+          "id": "America/Cancun",
+          "parts": [
+            "ამერიკები",
+            "კანკუნი"
+          ]
+        },
+        {
+          "country": "ვენესუელა",
+          "id": "America/Caracas",
+          "parts": [
+            "ამერიკები",
+            "კარაკასი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Cambridge_Bay",
+          "parts": [
+            "ამერიკები",
+            "კემბრიჯ ბეი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Kentucky/Louisville",
+          "parts": [
+            "ამერიკები",
+            "კენტუკი",
+            "ლუისვილი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Kentucky/Monticello",
+          "parts": [
+            "ამერიკები",
+            "კენტუკი",
+            "მონტიჩელო"
+          ]
+        },
+        {
+          "country": "კიურასაო",
+          "id": "America/Curacao",
+          "parts": [
+            "ამერიკები",
+            "კიურასაო"
+          ]
+        },
+        {
+          "country": "კოსტა-რიკა",
+          "id": "America/Costa_Rica",
+          "parts": [
+            "ამერიკები",
+            "კოსტა-რიკა"
+          ]
+        },
+        {
+          "country": "კარიბის ნიდერლანდები",
+          "id": "America/Kralendijk",
+          "parts": [
+            "ამერიკები",
+            "კრალენდიიკი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Creston",
+          "parts": [
+            "ამერიკები",
+            "კრესტონი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Cuiaba",
+          "parts": [
+            "ამერიკები",
+            "კუიაბა"
+          ]
+        },
+        {
+          "country": "ბოლივია",
+          "id": "America/La_Paz",
+          "parts": [
+            "ამერიკები",
+            "ლა-პაზი"
+          ]
+        },
+        {
+          "country": "პერუ",
+          "id": "America/Lima",
+          "parts": [
+            "ამერიკები",
+            "ლიმა"
+          ]
+        },
+        {
+          "country": "სინტ-მარტენი",
+          "id": "America/Lower_Princes",
+          "parts": [
+            "ამერიკები",
+            "ლოერ პრინც კვორტერი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Los_Angeles",
+          "parts": [
+            "ამერიკები",
+            "ლოს-ანჯელესი"
+          ]
+        },
+        {
+          "country": "მექსიკა",
+          "id": "America/Mazatlan",
+          "parts": [
+            "ამერიკები",
+            "მაზატლანი"
+          ]
+        },
+        {
+          "country": "ნიკარაგუა",
+          "id": "America/Managua",
+          "parts": [
+            "ამერიკები",
+            "მანაგუა"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Manaus",
+          "parts": [
+            "ამერიკები",
+            "მანაუსი"
+          ]
+        },
+        {
+          "country": "სენ-მარტენი",
+          "id": "America/Marigot",
+          "parts": [
+            "ამერიკები",
+            "მარიგო"
+          ]
+        },
+        {
+          "country": "მარტინიკა",
+          "id": "America/Martinique",
+          "parts": [
+            "ამერიკები",
+            "მარტინიკი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Maceio",
+          "parts": [
+            "ამერიკები",
+            "მასეიო"
+          ]
+        },
+        {
+          "country": "მექსიკა",
+          "id": "America/Matamoros",
+          "parts": [
+            "ამერიკები",
+            "მატამოროსი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Menominee",
+          "parts": [
+            "ამერიკები",
+            "მენომინი"
+          ]
+        },
+        {
+          "country": "მექსიკა",
+          "id": "America/Merida",
+          "parts": [
+            "ამერიკები",
+            "მერიდა"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Metlakatla",
+          "parts": [
+            "ამერიკები",
+            "მეტლაკატლა"
+          ]
+        },
+        {
+          "country": "მექსიკა",
+          "id": "America/Mexico_City",
+          "parts": [
+            "ამერიკები",
+            "მეხიკო"
+          ]
+        },
+        {
+          "country": "სენ-პიერი და მიკელონი",
+          "id": "America/Miquelon",
+          "parts": [
+            "ამერიკები",
+            "მიკელონი"
+          ]
+        },
+        {
+          "country": "მონსერატი",
+          "id": "America/Montserrat",
+          "parts": [
+            "ამერიკები",
+            "მონსერატი"
+          ]
+        },
+        {
+          "country": "ურუგვაი",
+          "id": "America/Montevideo",
+          "parts": [
+            "ამერიკები",
+            "მონტევიდეო"
+          ]
+        },
+        {
+          "country": "მექსიკა",
+          "id": "America/Monterrey",
+          "parts": [
+            "ამერიკები",
+            "მონტერეი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Moncton",
+          "parts": [
+            "ამერიკები",
+            "მონქტონი"
+          ]
+        },
+        {
+          "country": "ბაჰამის კუნძულები",
+          "id": "America/Nassau",
+          "parts": [
+            "ამერიკები",
+            "ნასაუ"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/New_York",
+          "parts": [
+            "ამერიკები",
+            "ნიუ-იორკი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Nome",
+          "parts": [
+            "ამერიკები",
+            "ნომი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Noronha",
+          "parts": [
+            "ამერიკები",
+            "ნორონია"
+          ]
+        },
+        {
+          "country": "მექსიკა",
+          "id": "America/Ojinaga",
+          "parts": [
+            "ამერიკები",
+            "ოხინაგა"
+          ]
+        },
+        {
+          "country": "პანამა",
+          "id": "America/Panama",
+          "parts": [
+            "ამერიკები",
+            "პანამა"
+          ]
+        },
+        {
+          "country": "სურინამი",
+          "id": "America/Paramaribo",
+          "parts": [
+            "ამერიკები",
+            "პარამარიბო"
+          ]
+        },
+        {
+          "country": "ჰაიტი",
+          "id": "America/Port-au-Prince",
+          "parts": [
+            "ამერიკები",
+            "პორტ-ა-პრინსი"
+          ]
+        },
+        {
+          "country": "ტრინიდადი და ტობაგო",
+          "id": "America/Port_of_Spain",
+          "parts": [
+            "ამერიკები",
+            "პორტ-ოვ-სპეინი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Porto_Velho",
+          "parts": [
+            "ამერიკები",
+            "პორტუ-ველიო"
+          ]
+        },
+        {
+          "country": "პუერტო-რიკო",
+          "id": "America/Puerto_Rico",
+          "parts": [
+            "ამერიკები",
+            "პუერტო-რიკო"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Resolute",
+          "parts": [
+            "ამერიკები",
+            "რეზოლუტე"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Rankin_Inlet",
+          "parts": [
+            "ამერიკები",
+            "რენკინ ინლეტი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Recife",
+          "parts": [
+            "ამერიკები",
+            "რეციფე"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Regina",
+          "parts": [
+            "ამერიკები",
+            "რეჯინა"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Rio_Branco",
+          "parts": [
+            "ამერიკები",
+            "რიო ბრანკო"
+          ]
+        },
+        {
+          "country": "სალვადორი",
+          "id": "America/El_Salvador",
+          "parts": [
+            "ამერიკები",
+            "სალვადორი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Sao_Paulo",
+          "parts": [
+            "ამერიკები",
+            "სან-პაულუ"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Santarem",
+          "parts": [
+            "ამერიკები",
+            "სანტარემი"
+          ]
+        },
+        {
+          "country": "ჩილე",
+          "id": "America/Santiago",
+          "parts": [
+            "ამერიკები",
+            "სანტიაგო"
+          ]
+        },
+        {
+          "country": "დომინიკელთა რესპუბლიკა",
+          "id": "America/Santo_Domingo",
+          "parts": [
+            "ამერიკები",
+            "სანტო-დომინგო"
+          ]
+        },
+        {
+          "country": "სენ-ბართელმი",
+          "id": "America/St_Barthelemy",
+          "parts": [
+            "ამერიკები",
+            "სენ-ბართელემი"
+          ]
+        },
+        {
+          "country": "სენტ-ვინსენტი და გრენადინები",
+          "id": "America/St_Vincent",
+          "parts": [
+            "ამერიკები",
+            "სენ-ვინსენტი"
+          ]
+        },
+        {
+          "country": "აშშ-ის ვირჯინის კუნძულები",
+          "id": "America/St_Thomas",
+          "parts": [
+            "ამერიკები",
+            "სენ-ტომასი"
+          ]
+        },
+        {
+          "country": "სენტ-კიტსი და ნევისი",
+          "id": "America/St_Kitts",
+          "parts": [
+            "ამერიკები",
+            "სენტ-კიტსი"
+          ]
+        },
+        {
+          "country": "სენტ-ლუსია",
+          "id": "America/St_Lucia",
+          "parts": [
+            "ამერიკები",
+            "სენტ-ლუსია"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/St_Johns",
+          "parts": [
+            "ამერიკები",
+            "სენტ-ჯონსი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Swift_Current",
+          "parts": [
+            "ამერიკები",
+            "სვიფტ კარენტი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Sitka",
+          "parts": [
+            "ამერიკები",
+            "სიტკა"
+          ]
+        },
+        {
+          "country": "გრენლანდია",
+          "id": "America/Scoresbysund",
+          "parts": [
+            "ამერიკები",
+            "სკორსბისუნდი"
+          ]
+        },
+        {
+          "country": "ჰონდურასი",
+          "id": "America/Tegucigalpa",
+          "parts": [
+            "ამერიკები",
+            "ტეგუჩიგალპა"
+          ]
+        },
+        {
+          "country": "მექსიკა",
+          "id": "America/Tijuana",
+          "parts": [
+            "ამერიკები",
+            "ტიხუანა"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Toronto",
+          "parts": [
+            "ამერიკები",
+            "ტორონტო"
+          ]
+        },
+        {
+          "country": "ბრიტანეთის ვირჯინის კუნძულები",
+          "id": "America/Tortola",
+          "parts": [
+            "ამერიკები",
+            "ტორტოლა"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Whitehorse",
+          "parts": [
+            "ამერიკები",
+            "უაითჰორსი"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Winnipeg",
+          "parts": [
+            "ამერიკები",
+            "უინიპეგი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Phoenix",
+          "parts": [
+            "ამერიკები",
+            "ფენიქსი"
+          ]
+        },
+        {
+          "country": "ბრაზილია",
+          "id": "America/Fortaleza",
+          "parts": [
+            "ამერიკები",
+            "ფორტალეზა"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Chicago",
+          "parts": [
+            "ამერიკები",
+            "ჩიკაგო"
+          ]
+        },
+        {
+          "country": "მექსიკა",
+          "id": "America/Chihuahua",
+          "parts": [
+            "ამერიკები",
+            "ჩიჰუაჰუა"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/North_Dakota/Beulah",
+          "parts": [
+            "ამერიკები",
+            "ჩრდილოეთი დაკოტა",
+            "ბიულა"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/North_Dakota/New_Salem",
+          "parts": [
+            "ამერიკები",
+            "ჩრდილოეთი დაკოტა",
+            "ნიუ სალემი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/North_Dakota/Center",
+          "parts": [
+            "ამერიკები",
+            "ჩრდილოეთი დაკოტა",
+            "ცენტრი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "America/Juneau",
+          "parts": [
+            "ამერიკები",
+            "ჯუნო"
+          ]
+        },
+        {
+          "country": "კუბა",
+          "id": "America/Havana",
+          "parts": [
+            "ამერიკები",
+            "ჰავანა"
+          ]
+        },
+        {
+          "country": "კანადა",
+          "id": "America/Halifax",
+          "parts": [
+            "ამერიკები",
+            "ჰალიფაქსი"
+          ]
+        },
+        {
+          "country": "მექსიკა",
+          "id": "America/Hermosillo",
+          "parts": [
+            "ამერიკები",
+            "ჰერმოსილო"
+          ]
+        },
+        {
+          "country": "ანტარქტიკა",
+          "id": "Antarctica/Davis",
+          "parts": [
+            "ანტარქტიკა",
+            "დევისი"
+          ]
+        },
+        {
+          "country": "ანტარქტიკა",
+          "id": "Antarctica/DumontDUrville",
+          "parts": [
+            "ანტარქტიკა",
+            "დიუმონ დ’ურვილი"
+          ]
+        },
+        {
+          "country": "ანტარქტიკა",
+          "id": "Antarctica/Vostok",
+          "parts": [
+            "ანტარქტიკა",
+            "ვოსტოკი"
+          ]
+        },
+        {
+          "country": "ანტარქტიკა",
+          "id": "Antarctica/Casey",
+          "parts": [
+            "ანტარქტიკა",
+            "კეისი"
+          ]
+        },
+        {
+          "country": "ანტარქტიკა",
+          "id": "Antarctica/McMurdo",
+          "parts": [
+            "ანტარქტიკა",
+            "მაკმურდო"
+          ]
+        },
+        {
+          "country": "ავსტრალია",
+          "id": "Antarctica/Macquarie",
+          "parts": [
+            "ანტარქტიკა",
+            "მექვორი"
+          ]
+        },
+        {
+          "country": "ანტარქტიკა",
+          "id": "Antarctica/Mawson",
+          "parts": [
+            "ანტარქტიკა",
+            "მოუსონი"
+          ]
+        },
+        {
+          "country": "ანტარქტიკა",
+          "id": "Antarctica/Palmer",
+          "parts": [
+            "ანტარქტიკა",
+            "პალმერი"
+          ]
+        },
+        {
+          "country": "ანტარქტიკა",
+          "id": "Antarctica/Rothera",
+          "parts": [
+            "ანტარქტიკა",
+            "როთერა"
+          ]
+        },
+        {
+          "id": "Antarctica/South_Pole",
+          "parts": [
+            "ანტარქტიკა",
+            "სამხრეთი პოლუსი"
+          ]
+        },
+        {
+          "country": "ანტარქტიკა",
+          "id": "Antarctica/Syowa",
+          "parts": [
+            "ანტარქტიკა",
+            "სიოუა"
+          ]
+        },
+        {
+          "country": "პორტუგალია",
+          "id": "Atlantic/Azores",
+          "parts": [
+            "ატლანტის ოკეანე",
+            "აზორის კუნძულები"
+          ]
+        },
+        {
+          "country": "ბერმუდა",
+          "id": "Atlantic/Bermuda",
+          "parts": [
+            "ატლანტის ოკეანე",
+            "ბერმუდა"
+          ]
+        },
+        {
+          "country": "კაბო-ვერდე",
+          "id": "Atlantic/Cape_Verde",
+          "parts": [
+            "ატლანტის ოკეანე",
+            "კაბო-ვერდე"
+          ]
+        },
+        {
+          "country": "ესპანეთი",
+          "id": "Atlantic/Canary",
+          "parts": [
+            "ატლანტის ოკეანე",
+            "კანარი"
+          ]
+        },
+        {
+          "country": "პორტუგალია",
+          "id": "Atlantic/Madeira",
+          "parts": [
+            "ატლანტის ოკეანე",
+            "მადეირა"
+          ]
+        },
+        {
+          "country": "ისლანდია",
+          "id": "Atlantic/Reykjavik",
+          "parts": [
+            "ატლანტის ოკეანე",
+            "რეიკიავიკი"
+          ]
+        },
+        {
+          "country": "სამხრეთ ჯორჯია და სამხრეთ სენდვიჩის კუნძულები",
+          "id": "Atlantic/South_Georgia",
+          "parts": [
+            "ატლანტის ოკეანე",
+            "სამხრეთ ჯორჯია"
+          ]
+        },
+        {
+          "country": "ფოლკლენდის კუნძულები",
+          "id": "Atlantic/Stanley",
+          "parts": [
+            "ატლანტის ოკეანე",
+            "სტენლი"
+          ]
+        },
+        {
+          "country": "ფარერის კუნძულები",
+          "id": "Atlantic/Faroe",
+          "parts": [
+            "ატლანტის ოკეანე",
+            "ფარერის კუნძულები"
+          ]
+        },
+        {
+          "country": "წმინდა ელენეს კუნძული",
+          "id": "Atlantic/St_Helena",
+          "parts": [
+            "ატლანტის ოკეანე",
+            "წმ. ელენეს კუნძული"
+          ]
+        },
+        {
+          "country": "კოტ-დივუარი",
+          "id": "Africa/Abidjan",
+          "parts": [
+            "აფრიკა",
+            "აბიჯანი"
+          ]
+        },
+        {
+          "country": "ეთიოპია",
+          "id": "Africa/Addis_Ababa",
+          "parts": [
+            "აფრიკა",
+            "ადის-აბება"
+          ]
+        },
+        {
+          "country": "განა",
+          "id": "Africa/Accra",
+          "parts": [
+            "აფრიკა",
+            "აკრა"
+          ]
+        },
+        {
+          "country": "ალჟირი",
+          "id": "Africa/Algiers",
+          "parts": [
+            "აფრიკა",
+            "ალჟირი"
+          ]
+        },
+        {
+          "country": "ერიტრეა",
+          "id": "Africa/Asmara",
+          "parts": [
+            "აფრიკა",
+            "ასმარა"
+          ]
+        },
+        {
+          "country": "მალი",
+          "id": "Africa/Bamako",
+          "parts": [
+            "აფრიკა",
+            "ბამაკო"
+          ]
+        },
+        {
+          "country": "ცენტრალური აფრიკის რესპუბლიკა",
+          "id": "Africa/Bangui",
+          "parts": [
+            "აფრიკა",
+            "ბანგი"
+          ]
+        },
+        {
+          "country": "გამბია",
+          "id": "Africa/Banjul",
+          "parts": [
+            "აფრიკა",
+            "ბანჯული"
+          ]
+        },
+        {
+          "country": "გვინეა-ბისაუ",
+          "id": "Africa/Bissau",
+          "parts": [
+            "აფრიკა",
+            "ბისაუ"
+          ]
+        },
+        {
+          "country": "მალავი",
+          "id": "Africa/Blantyre",
+          "parts": [
+            "აფრიკა",
+            "ბლანტირი"
+          ]
+        },
+        {
+          "country": "კონგო - ბრაზავილი",
+          "id": "Africa/Brazzaville",
+          "parts": [
+            "აფრიკა",
+            "ბრაზავილი"
+          ]
+        },
+        {
+          "country": "ბურუნდი",
+          "id": "Africa/Bujumbura",
+          "parts": [
+            "აფრიკა",
+            "ბუჯუმბურა"
+          ]
+        },
+        {
+          "country": "ბოტსვანა",
+          "id": "Africa/Gaborone",
+          "parts": [
+            "აფრიკა",
+            "გაბორონე"
+          ]
+        },
+        {
+          "country": "სენეგალი",
+          "id": "Africa/Dakar",
+          "parts": [
+            "აფრიკა",
+            "დაკარი"
+          ]
+        },
+        {
+          "country": "ტანზანია",
+          "id": "Africa/Dar_es_Salaam",
+          "parts": [
+            "აფრიკა",
+            "დარ-ეს-სალამი"
+          ]
+        },
+        {
+          "country": "კამერუნი",
+          "id": "Africa/Douala",
+          "parts": [
+            "აფრიკა",
+            "დუალა"
+          ]
+        },
+        {
+          "country": "დასავლეთ საჰარა",
+          "id": "Africa/El_Aaiun",
+          "parts": [
+            "აფრიკა",
+            "ელ-ააიუნი"
+          ]
+        },
+        {
+          "country": "ნამიბია",
+          "id": "Africa/Windhoek",
+          "parts": [
+            "აფრიკა",
+            "ვინდხუკი"
+          ]
+        },
+        {
+          "country": "სამხრეთ აფრიკის რესპუბლიკა",
+          "id": "Africa/Johannesburg",
+          "parts": [
+            "აფრიკა",
+            "იოჰანესბურგი"
+          ]
+        },
+        {
+          "country": "ეგვიპტე",
+          "id": "Africa/Cairo",
+          "parts": [
+            "აფრიკა",
+            "კაირო"
+          ]
+        },
+        {
+          "country": "უგანდა",
+          "id": "Africa/Kampala",
+          "parts": [
+            "აფრიკა",
+            "კამპალა"
+          ]
+        },
+        {
+          "country": "მაროკო",
+          "id": "Africa/Casablanca",
+          "parts": [
+            "აფრიკა",
+            "კასაბლანკა"
+          ]
+        },
+        {
+          "country": "რუანდა",
+          "id": "Africa/Kigali",
+          "parts": [
+            "აფრიკა",
+            "კიგალი"
+          ]
+        },
+        {
+          "country": "კონგო - კინშასა",
+          "id": "Africa/Kinshasa",
+          "parts": [
+            "აფრიკა",
+            "კინშასა"
+          ]
+        },
+        {
+          "country": "გვინეა",
+          "id": "Africa/Conakry",
+          "parts": [
+            "აფრიკა",
+            "კონაკრი"
+          ]
+        },
+        {
+          "country": "ნიგერია",
+          "id": "Africa/Lagos",
+          "parts": [
+            "აფრიკა",
+            "ლაგოსი"
+          ]
+        },
+        {
+          "country": "გაბონი",
+          "id": "Africa/Libreville",
+          "parts": [
+            "აფრიკა",
+            "ლიბრევილი"
+          ]
+        },
+        {
+          "country": "ტოგო",
+          "id": "Africa/Lome",
+          "parts": [
+            "აფრიკა",
+            "ლომე"
+          ]
+        },
+        {
+          "country": "ანგოლა",
+          "id": "Africa/Luanda",
+          "parts": [
+            "აფრიკა",
+            "ლუანდა"
+          ]
+        },
+        {
+          "country": "კონგო - კინშასა",
+          "id": "Africa/Lubumbashi",
+          "parts": [
+            "აფრიკა",
+            "ლუბუმბაში"
+          ]
+        },
+        {
+          "country": "ზამბია",
+          "id": "Africa/Lusaka",
+          "parts": [
+            "აფრიკა",
+            "ლუსაკა"
+          ]
+        },
+        {
+          "country": "ეკვატორული გვინეა",
+          "id": "Africa/Malabo",
+          "parts": [
+            "აფრიკა",
+            "მალაბო"
+          ]
+        },
+        {
+          "country": "მოზამბიკი",
+          "id": "Africa/Maputo",
+          "parts": [
+            "აფრიკა",
+            "მაპუტო"
+          ]
+        },
+        {
+          "country": "ლესოთო",
+          "id": "Africa/Maseru",
+          "parts": [
+            "აფრიკა",
+            "მასერუ"
+          ]
+        },
+        {
+          "country": "სვაზილენდი",
+          "id": "Africa/Mbabane",
+          "parts": [
+            "აფრიკა",
+            "მბაბანე"
+          ]
+        },
+        {
+          "country": "სომალი",
+          "id": "Africa/Mogadishu",
+          "parts": [
+            "აფრიკა",
+            "მოგადიშუ"
+          ]
+        },
+        {
+          "country": "ლიბერია",
+          "id": "Africa/Monrovia",
+          "parts": [
+            "აფრიკა",
+            "მონროვია"
+          ]
+        },
+        {
+          "country": "კენია",
+          "id": "Africa/Nairobi",
+          "parts": [
+            "აფრიკა",
+            "ნაირობი"
+          ]
+        },
+        {
+          "country": "ნიგერი",
+          "id": "Africa/Niamey",
+          "parts": [
+            "აფრიკა",
+            "ნიამეი"
+          ]
+        },
+        {
+          "country": "მავრიტანია",
+          "id": "Africa/Nouakchott",
+          "parts": [
+            "აფრიკა",
+            "ნუაკშოტი"
+          ]
+        },
+        {
+          "country": "ჩადი",
+          "id": "Africa/Ndjamena",
+          "parts": [
+            "აფრიკა",
+            "ნჯამენა"
+          ]
+        },
+        {
+          "country": "ბენინი",
+          "id": "Africa/Porto-Novo",
+          "parts": [
+            "აფრიკა",
+            "პორტო-ნოვო"
+          ]
+        },
+        {
+          "country": "სან-ტომე და პრინსიპი",
+          "id": "Africa/Sao_Tome",
+          "parts": [
+            "აფრიკა",
+            "სენ-ტომე"
+          ]
+        },
+        {
+          "country": "ესპანეთი",
+          "id": "Africa/Ceuta",
+          "parts": [
+            "აფრიკა",
+            "სეუტა"
+          ]
+        },
+        {
+          "country": "ლიბია",
+          "id": "Africa/Tripoli",
+          "parts": [
+            "აფრიკა",
+            "ტრიპოლი"
+          ]
+        },
+        {
+          "country": "ტუნისი",
+          "id": "Africa/Tunis",
+          "parts": [
+            "აფრიკა",
+            "ტუნისი"
+          ]
+        },
+        {
+          "country": "ბურკინა-ფასო",
+          "id": "Africa/Ouagadougou",
+          "parts": [
+            "აფრიკა",
+            "უაგადუგუ"
+          ]
+        },
+        {
+          "country": "სიერა-ლეონე",
+          "id": "Africa/Freetown",
+          "parts": [
+            "აფრიკა",
+            "ფრიტაუნი"
+          ]
+        },
+        {
+          "country": "სუდანი",
+          "id": "Africa/Khartoum",
+          "parts": [
+            "აფრიკა",
+            "ხარტუმი"
+          ]
+        },
+        {
+          "country": "ჯიბუტი",
+          "id": "Africa/Djibouti",
+          "parts": [
+            "აფრიკა",
+            "ჯიბუტი"
+          ]
+        },
+        {
+          "country": "სამხრეთ სუდანი",
+          "id": "Africa/Juba",
+          "parts": [
+            "აფრიკა",
+            "ჯუბა"
+          ]
+        },
+        {
+          "country": "ზიმბაბვე",
+          "id": "Africa/Harare",
+          "parts": [
+            "აფრიკა",
+            "ჰარარე"
+          ]
+        },
+        {
+          "country": "საბერძნეთი",
+          "id": "Europe/Athens",
+          "parts": [
+            "ევროპა",
+            "ათენი"
+          ]
+        },
+        {
+          "country": "ნიდერლანდები",
+          "id": "Europe/Amsterdam",
+          "parts": [
+            "ევროპა",
+            "ამსტერდამი"
+          ]
+        },
+        {
+          "country": "ანდორა",
+          "id": "Europe/Andorra",
+          "parts": [
+            "ევროპა",
+            "ანდორა"
+          ]
+        },
+        {
+          "country": "სერბეთი",
+          "id": "Europe/Belgrade",
+          "parts": [
+            "ევროპა",
+            "ბელგრადი"
+          ]
+        },
+        {
+          "country": "გერმანია",
+          "id": "Europe/Berlin",
+          "parts": [
+            "ევროპა",
+            "ბერლინი"
+          ]
+        },
+        {
+          "country": "სლოვაკეთი",
+          "id": "Europe/Bratislava",
+          "parts": [
+            "ევროპა",
+            "ბრატისლავა"
+          ]
+        },
+        {
+          "country": "ბელგია",
+          "id": "Europe/Brussels",
+          "parts": [
+            "ევროპა",
+            "ბრიუსელი"
+          ]
+        },
+        {
+          "country": "უნგრეთი",
+          "id": "Europe/Budapest",
+          "parts": [
+            "ევროპა",
+            "ბუდაპეშტი"
+          ]
+        },
+        {
+          "country": "გერმანია",
+          "id": "Europe/Busingen",
+          "parts": [
+            "ევროპა",
+            "ბუსინგენი"
+          ]
+        },
+        {
+          "country": "რუმინეთი",
+          "id": "Europe/Bucharest",
+          "parts": [
+            "ევროპა",
+            "ბუქარესტი"
+          ]
+        },
+        {
+          "country": "გერნსი",
+          "id": "Europe/Guernsey",
+          "parts": [
+            "ევროპა",
+            "გერნსი"
+          ]
+        },
+        {
+          "country": "გიბრალტარი",
+          "id": "Europe/Gibraltar",
+          "parts": [
+            "ევროპა",
+            "გიბრალტარი"
+          ]
+        },
+        {
+          "country": "ირლანდია",
+          "id": "Europe/Dublin",
+          "parts": [
+            "ევროპა",
+            "დუბლინი"
+          ]
+        },
+        {
+          "country": "ლიხტენშტაინი",
+          "id": "Europe/Vaduz",
+          "parts": [
+            "ევროპა",
+            "ვადუცი"
+          ]
+        },
+        {
+          "country": "პოლონეთი",
+          "id": "Europe/Warsaw",
+          "parts": [
+            "ევროპა",
+            "ვარშავა"
+          ]
+        },
+        {
+          "country": "ქალაქი ვატიკანი",
+          "id": "Europe/Vatican",
+          "parts": [
+            "ევროპა",
+            "ვატიკანი"
+          ]
+        },
+        {
+          "country": "ავსტრია",
+          "id": "Europe/Vienna",
+          "parts": [
+            "ევროპა",
+            "ვენა"
+          ]
+        },
+        {
+          "country": "ლიეტუვა",
+          "id": "Europe/Vilnius",
+          "parts": [
+            "ევროპა",
+            "ვილნიუსი"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Europe/Volgograd",
+          "parts": [
+            "ევროპა",
+            "ვოლგოგრადი"
+          ]
+        },
+        {
+          "country": "ხორვატია",
+          "id": "Europe/Zagreb",
+          "parts": [
+            "ევროპა",
+            "ზაგრები"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Europe/Kaliningrad",
+          "parts": [
+            "ევროპა",
+            "კალინინგრადი"
+          ]
+        },
+        {
+          "country": "უკრაინა",
+          "id": "Europe/Kiev",
+          "parts": [
+            "ევროპა",
+            "კიევი"
+          ]
+        },
+        {
+          "country": "მოლდოვა",
+          "id": "Europe/Chisinau",
+          "parts": [
+            "ევროპა",
+            "კიშინიოვი"
+          ]
+        },
+        {
+          "country": "დანია",
+          "id": "Europe/Copenhagen",
+          "parts": [
+            "ევროპა",
+            "კოპენჰაგენი"
+          ]
+        },
+        {
+          "country": "პორტუგალია",
+          "id": "Europe/Lisbon",
+          "parts": [
+            "ევროპა",
+            "ლისაბონი"
+          ]
+        },
+        {
+          "country": "სლოვენია",
+          "id": "Europe/Ljubljana",
+          "parts": [
+            "ევროპა",
+            "ლიუბლიანა"
+          ]
+        },
+        {
+          "country": "გაერთიანებული სამეფო",
+          "id": "Europe/London",
+          "parts": [
+            "ევროპა",
+            "ლონდონი"
+          ]
+        },
+        {
+          "country": "ლუქსემბურგი",
+          "id": "Europe/Luxembourg",
+          "parts": [
+            "ევროპა",
+            "ლუქსემბურგი"
+          ]
+        },
+        {
+          "country": "ესპანეთი",
+          "id": "Europe/Madrid",
+          "parts": [
+            "ევროპა",
+            "მადრიდი"
+          ]
+        },
+        {
+          "country": "მალტა",
+          "id": "Europe/Malta",
+          "parts": [
+            "ევროპა",
+            "მალტა"
+          ]
+        },
+        {
+          "country": "ალანდის კუნძულები",
+          "id": "Europe/Mariehamn",
+          "parts": [
+            "ევროპა",
+            "მარიჰამნი"
+          ]
+        },
+        {
+          "country": "მენის კუნძული",
+          "id": "Europe/Isle_of_Man",
+          "parts": [
+            "ევროპა",
+            "მენის კუნძული"
+          ]
+        },
+        {
+          "country": "ბელარუსი",
+          "id": "Europe/Minsk",
+          "parts": [
+            "ევროპა",
+            "მინსკი"
+          ]
+        },
+        {
+          "country": "მონაკო",
+          "id": "Europe/Monaco",
+          "parts": [
+            "ევროპა",
+            "მონაკო"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Europe/Moscow",
+          "parts": [
+            "ევროპა",
+            "მოსკოვი"
+          ]
+        },
+        {
+          "country": "ნორვეგია",
+          "id": "Europe/Oslo",
+          "parts": [
+            "ევროპა",
+            "ოსლო"
+          ]
+        },
+        {
+          "country": "საფრანგეთი",
+          "id": "Europe/Paris",
+          "parts": [
+            "ევროპა",
+            "პარიზი"
+          ]
+        },
+        {
+          "country": "მონტენეგრო",
+          "id": "Europe/Podgorica",
+          "parts": [
+            "ევროპა",
+            "პოდგორიცა"
+          ]
+        },
+        {
+          "country": "ჩეხეთი",
+          "id": "Europe/Prague",
+          "parts": [
+            "ევროპა",
+            "პრაღა"
+          ]
+        },
+        {
+          "country": "ლატვია",
+          "id": "Europe/Riga",
+          "parts": [
+            "ევროპა",
+            "რიგა"
+          ]
+        },
+        {
+          "country": "იტალია",
+          "id": "Europe/Rome",
+          "parts": [
+            "ევროპა",
+            "რომი"
+          ]
+        },
+        {
+          "country": "რუსეთი",
+          "id": "Europe/Samara",
+          "parts": [
+            "ევროპა",
+            "სამარა"
+          ]
+        },
+        {
+          "country": "სან-მარინო",
+          "id": "Europe/San_Marino",
+          "parts": [
+            "ევროპა",
+            "სან-მარინო"
+          ]
+        },
+        {
+          "country": "ბოსნია და ჰერცეგოვინა",
+          "id": "Europe/Sarajevo",
+          "parts": [
+            "ევროპა",
+            "სარაევო"
+          ]
+        },
+        {
+          "country": "უკრაინა",
+          "id": "Europe/Simferopol",
+          "parts": [
+            "ევროპა",
+            "სიმფეროპოლი"
+          ]
+        },
+        {
+          "country": "ჩრდილოეთ მაკედონია",
+          "id": "Europe/Skopje",
+          "parts": [
+            "ევროპა",
+            "სკოპიე"
+          ]
+        },
+        {
+          "country": "ბულგარეთი",
+          "id": "Europe/Sofia",
+          "parts": [
+            "ევროპა",
+            "სოფია"
+          ]
+        },
+        {
+          "country": "თურქეთი",
+          "id": "Europe/Istanbul",
+          "parts": [
+            "ევროპა",
+            "სტამბოლი"
+          ]
+        },
+        {
+          "country": "შვედეთი",
+          "id": "Europe/Stockholm",
+          "parts": [
+            "ევროპა",
+            "სტოკჰოლმი"
+          ]
+        },
+        {
+          "country": "ესტონეთი",
+          "id": "Europe/Tallinn",
+          "parts": [
+            "ევროპა",
+            "ტალინი"
+          ]
+        },
+        {
+          "country": "ალბანეთი",
+          "id": "Europe/Tirane",
+          "parts": [
+            "ევროპა",
+            "ტირანა"
+          ]
+        },
+        {
+          "country": "შვეიცარია",
+          "id": "Europe/Zurich",
+          "parts": [
+            "ევროპა",
+            "ციურიხი"
+          ]
+        },
+        {
+          "country": "ჯერსი",
+          "id": "Europe/Jersey",
+          "parts": [
+            "ევროპა",
+            "ჯერსი"
+          ]
+        },
+        {
+          "country": "ფინეთი",
+          "id": "Europe/Helsinki",
+          "parts": [
+            "ევროპა",
+            "ჰელსინკი"
+          ]
+        },
+        {
+          "country": "მადაგასკარი",
+          "id": "Indian/Antananarivo",
+          "parts": [
+            "ინდოეთის ოკეანე",
+            "ანტანანარივუ"
+          ]
+        },
+        {
+          "country": "კომორის კუნძულები",
+          "id": "Indian/Comoro",
+          "parts": [
+            "ინდოეთის ოკეანე",
+            "კომორო"
+          ]
+        },
+        {
+          "country": "მავრიკი",
+          "id": "Indian/Mauritius",
+          "parts": [
+            "ინდოეთის ოკეანე",
+            "მავრიკი"
+          ]
+        },
+        {
+          "country": "მაიოტა",
+          "id": "Indian/Mayotte",
+          "parts": [
+            "ინდოეთის ოკეანე",
+            "მაიოტი"
+          ]
+        },
+        {
+          "country": "მალდივები",
+          "id": "Indian/Maldives",
+          "parts": [
+            "ინდოეთის ოკეანე",
+            "მალდივები"
+          ]
+        },
+        {
+          "country": "სეიშელის კუნძულები",
+          "id": "Indian/Mahe",
+          "parts": [
+            "ინდოეთის ოკეანე",
+            "მაჰე"
+          ]
+        },
+        {
+          "country": "რეუნიონი",
+          "id": "Indian/Reunion",
+          "parts": [
+            "ინდოეთის ოკეანე",
+            "რეიუნიონი"
+          ]
+        },
+        {
+          "country": "ქოქოსის (კილინგის) კუნძულები",
+          "id": "Indian/Cocos",
+          "parts": [
+            "ინდოეთის ოკეანე",
+            "ქოქოსი"
+          ]
+        },
+        {
+          "country": "შობის კუნძული",
+          "id": "Indian/Christmas",
+          "parts": [
+            "ინდოეთის ოკეანე",
+            "შობის კუნძული"
+          ]
+        },
+        {
+          "country": "ჩაგოსის არქიპელაგი",
+          "id": "Indian/Chagos",
+          "parts": [
+            "ინდოეთის ოკეანე",
+            "ჩაგოსი"
+          ]
+        },
+        {
+          "id": "UTC",
+          "parts": [
+            "მსოფლიო კოორდინირებული დრო"
+          ]
+        },
+        {
+          "country": "შპიცბერგენი და იან-მაიენი",
+          "id": "Arctic/Longyearbyen",
+          "parts": [
+            "ჩრდილოეთის ყინულოვანი ოკეანე",
+            "ლონგირბიენი"
+          ]
+        },
+        {
+          "country": "სამოა",
+          "id": "Pacific/Apia",
+          "parts": [
+            "წყნარი ოკეანე",
+            "აპია"
+          ]
+        },
+        {
+          "country": "ეკვადორი",
+          "id": "Pacific/Galapagos",
+          "parts": [
+            "წყნარი ოკეანე",
+            "გალაპაგოსი"
+          ]
+        },
+        {
+          "country": "საფრანგეთის პოლინეზია",
+          "id": "Pacific/Gambier",
+          "parts": [
+            "წყნარი ოკეანე",
+            "გამბიერი"
+          ]
+        },
+        {
+          "country": "სოლომონის კუნძულები",
+          "id": "Pacific/Guadalcanal",
+          "parts": [
+            "წყნარი ოკეანე",
+            "გვადალკანალი"
+          ]
+        },
+        {
+          "country": "გუამი",
+          "id": "Pacific/Guam",
+          "parts": [
+            "წყნარი ოკეანე",
+            "გუამი"
+          ]
+        },
+        {
+          "country": "ვანუატუ",
+          "id": "Pacific/Efate",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ეფატე"
+          ]
+        },
+        {
+          "country": "უოლისი და ფუტუნა",
+          "id": "Pacific/Wallis",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ვალისი"
+          ]
+        },
+        {
+          "country": "ჩილე",
+          "id": "Pacific/Easter",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ისთერი"
+          ]
+        },
+        {
+          "country": "მარშალის კუნძულები",
+          "id": "Pacific/Kwajalein",
+          "parts": [
+            "წყნარი ოკეანე",
+            "კვაჯალეინი"
+          ]
+        },
+        {
+          "country": "კირიბატი",
+          "id": "Pacific/Kiritimati",
+          "parts": [
+            "წყნარი ოკეანე",
+            "კირიტიმატი"
+          ]
+        },
+        {
+          "country": "მიკრონეზია",
+          "id": "Pacific/Kosrae",
+          "parts": [
+            "წყნარი ოკეანე",
+            "კოსრაე"
+          ]
+        },
+        {
+          "country": "საფრანგეთის პოლინეზია",
+          "id": "Pacific/Marquesas",
+          "parts": [
+            "წყნარი ოკეანე",
+            "მარკეზასი"
+          ]
+        },
+        {
+          "country": "მარშალის კუნძულები",
+          "id": "Pacific/Majuro",
+          "parts": [
+            "წყნარი ოკეანე",
+            "მახურო"
+          ]
+        },
+        {
+          "country": "აშშ-ის შორეული კუნძულები",
+          "id": "Pacific/Midway",
+          "parts": [
+            "წყნარი ოკეანე",
+            "მიდუეი"
+          ]
+        },
+        {
+          "country": "ნაურუ",
+          "id": "Pacific/Nauru",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ნაურუ"
+          ]
+        },
+        {
+          "country": "ნიუე",
+          "id": "Pacific/Niue",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ნიუე"
+          ]
+        },
+        {
+          "country": "ნორფოლკის კუნძული",
+          "id": "Pacific/Norfolk",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ნორფოლკი"
+          ]
+        },
+        {
+          "country": "ახალი კალედონია",
+          "id": "Pacific/Noumea",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ნუმეა"
+          ]
+        },
+        {
+          "country": "ახალი ზელანდია",
+          "id": "Pacific/Auckland",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ოკლენდი"
+          ]
+        },
+        {
+          "country": "ამერიკის სამოა",
+          "id": "Pacific/Pago_Pago",
+          "parts": [
+            "წყნარი ოკეანე",
+            "პაგო-პაგო"
+          ]
+        },
+        {
+          "country": "პალაუ",
+          "id": "Pacific/Palau",
+          "parts": [
+            "წყნარი ოკეანე",
+            "პალაუ"
+          ]
+        },
+        {
+          "country": "პიტკერნის კუნძულები",
+          "id": "Pacific/Pitcairn",
+          "parts": [
+            "წყნარი ოკეანე",
+            "პიტკერნი"
+          ]
+        },
+        {
+          "country": "მიკრონეზია",
+          "id": "Pacific/Pohnpei",
+          "parts": [
+            "წყნარი ოკეანე",
+            "პონპეი"
+          ]
+        },
+        {
+          "country": "პაპუა-ახალი გვინეა",
+          "id": "Pacific/Port_Moresby",
+          "parts": [
+            "წყნარი ოკეანე",
+            "პორტ მორსბი"
+          ]
+        },
+        {
+          "country": "კუკის კუნძულები",
+          "id": "Pacific/Rarotonga",
+          "parts": [
+            "წყნარი ოკეანე",
+            "რაროტონგა"
+          ]
+        },
+        {
+          "country": "ჩრდილოეთ მარიანას კუნძულები",
+          "id": "Pacific/Saipan",
+          "parts": [
+            "წყნარი ოკეანე",
+            "საიპანი"
+          ]
+        },
+        {
+          "country": "საფრანგეთის პოლინეზია",
+          "id": "Pacific/Tahiti",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ტაიტი"
+          ]
+        },
+        {
+          "country": "კირიბატი",
+          "id": "Pacific/Tarawa",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ტარაუა"
+          ]
+        },
+        {
+          "country": "ტონგა",
+          "id": "Pacific/Tongatapu",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ტონგატაპუ"
+          ]
+        },
+        {
+          "country": "აშშ-ის შორეული კუნძულები",
+          "id": "Pacific/Wake",
+          "parts": [
+            "წყნარი ოკეანე",
+            "უეიკი"
+          ]
+        },
+        {
+          "country": "ტოკელაუ",
+          "id": "Pacific/Fakaofo",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ფაკაოფო"
+          ]
+        },
+        {
+          "country": "ფიჯი",
+          "id": "Pacific/Fiji",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ფიჯი"
+          ]
+        },
+        {
+          "country": "ტუვალუ",
+          "id": "Pacific/Funafuti",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ფუნაფუტი"
+          ]
+        },
+        {
+          "country": "ახალი ზელანდია",
+          "id": "Pacific/Chatham",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ჩათამი"
+          ]
+        },
+        {
+          "country": "მიკრონეზია",
+          "id": "Pacific/Chuuk",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ჩუუკი"
+          ]
+        },
+        {
+          "country": "ამერიკის შეერთებული შტატები",
+          "id": "Pacific/Honolulu",
+          "parts": [
+            "წყნარი ოკეანე",
+            "ჰონოლულუ"
+          ]
+        }
+      ]
+    },
+    "licenses": [
+      {
+        "id": "license.beta",
+        "name": "SUSE(R) End User License Agreement for Beta Software"
+      },
+      {
+        "id": "license.opensuse",
+        "name": "LICENSE AGREEMENT openSUSE® Leap 16.1"
+      },
+      {
+        "id": "license.final",
+        "name": "End User License Agreement for SUSE Software"
+      }
+    ],
+    "network": {
+      "accessPoints": [],
+      "connections": [
+        {
+          "autoconnect": true,
+          "id": "Wired connection 1",
+          "ignoreAutoDns": false,
+          "interface": "enp0s3",
+          "method4": "auto",
+          "method6": "auto",
+          "persistent": true,
+          "state": "activated",
+          "status": "up"
+        }
+      ],
+      "devices": [
+        {
+          "carrier": true,
+          "connection": "lo",
+          "driver": "unknown",
+          "ipConfig": {
+            "addresses": [
+              "127.0.0.1/8",
+              "::1"
+            ],
+            "ignoreAutoDns": false,
+            "linkLocal4": "default"
+          },
+          "macAddress": "00:00:00:00:00:00",
+          "mtu": 65536,
+          "name": "lo",
+          "state": "connected",
+          "type": "loopback"
+        },
+        {
+          "busPath": "pci-0000:00:03.0",
+          "carrier": true,
+          "connection": "Wired connection 1",
+          "driver": "virtio_net",
+          "ipConfig": {
+            "addresses": [
+              "192.168.122.100/24",
+              "2001:db8:122:0::100/64",
+              "2001:db8:122:0::101/64",
+              "fe80::100/64"
+            ],
+            "gateway4": "192.168.122.1",
+            "ignoreAutoDns": false,
+            "linkLocal4": "default",
+            "nameservers": [
+              "192.168.122.1"
+            ],
+            "routes4": [
+              {
+                "destination": "192.168.122.0/24",
+                "metric": 100
+              },
+              {
+                "destination": "0.0.0.0/0",
+                "metric": 100,
+                "nextHop": "192.168.122.1"
+              }
+            ],
+            "routes6": [
+              {
+                "destination": "fe80::/64",
+                "metric": 1024
+              },
+              {
+                "destination": "2001:db8:122:0::/64",
+                "metric": 100
+              }
+            ]
+          },
+          "macAddress": "52:54:00:12:34:56",
+          "mtu": 1500,
+          "name": "enp0s3",
+          "state": "connected",
+          "type": "ethernet"
+        }
+      ],
+      "state": {
+        "connectivity": "full",
+        "copyNetwork": true,
+        "networkingEnabled": true,
+        "wirelessEnabled": true
+      }
+    },
+    "products": [
+      {
+        "description": "A quick, small distribution designed to host container workloads with automated administration & patching. openSUSE MicroOS provides transactional (atomic) updates upon a read-only btrfs root file system. As rolling release distribution the software is always up-to-date.",
+        "icon": "MicroOS.svg",
+        "id": "MicroOS",
+        "licenses": [],
+        "modes": [],
+        "name": "openSUSE MicroOS",
+        "registration": false
+      },
+      {
+        "description": "A pure rolling release version of openSUSE containing the latest \"stable\" versions of all software instead of relying on rigid periodic release cycles. The project does this for users that want the newest stable software.",
+        "desktopSelection": "suggested",
+        "icon": "Tumbleweed.svg",
+        "id": "Tumbleweed",
+        "licenses": [],
+        "modes": [],
+        "name": "openSUSE Tumbleweed",
+        "registration": false
+      },
+      {
+        "description": "An experimental and slightly slower rolling release of openSUSE designed to update less often than Tumbleweed but more often than Leap without forcing users to choose between \"stable\" and newer packages.",
+        "desktopSelection": "suggested",
+        "icon": "Slowroll.svg",
+        "id": "Slowroll",
+        "licenses": [],
+        "modes": [],
+        "name": "Slowroll",
+        "registration": false
+      }
+    ],
+    "software": {
+      "patterns": [
+        {
+          "category": "Server Functions",
+          "description": "Software to set up electronic mail and message services to handle email, mailing, and news lists, including a virus scanner to scan messages at the server level.",
+          "desktop": false,
+          "name": "mail_server",
+          "order": "2980",
+          "preselected": false,
+          "summary": "Mail and News Server"
+        },
+        {
+          "category": "Desktop Functions",
+          "description": "Office software for your desktop environment including LibreOffice.",
+          "desktop": false,
+          "name": "office",
+          "order": "1640",
+          "preselected": false,
+          "summary": "Office Software"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "Packages providing the Plasma desktop environment and applications from KDE.",
+          "desktop": true,
+          "name": "kde",
+          "order": "1110",
+          "preselected": false,
+          "summary": "KDE Applications and Plasma Desktop"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "Hyprland is a dynamic tiling Wayland compositor.\n\nThis pattern installs a minimal Hyprland session with common essentials:\na bar, notifications, launcher, screenshot tools, wallpaper daemon, and a file\nmanager.",
+          "desktop": true,
+          "name": "hyprland",
+          "order": "1815",
+          "preselected": false,
+          "summary": "Hyprland (Wayland compositor)"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "The GNOME desktop environment is an intuitive and attractive desktop for users.\nThis pattern installs components for GNOME to run with Wayland and X11 technologies.",
+          "desktop": true,
+          "name": "gnome",
+          "order": "1010",
+          "preselected": false,
+          "summary": "GNOME Desktop Environment (Wayland)"
+        },
+        {
+          "category": "Desktop Functions",
+          "description": "Multimedia players, sound editing tools, video and image manipulation applications.",
+          "desktop": false,
+          "name": "multimedia",
+          "order": "1580",
+          "preselected": false,
+          "summary": "Multimedia"
+        },
+        {
+          "category": "Advanced Systems Management",
+          "description": "Packages required to run the Cockpit system management service.",
+          "desktop": false,
+          "name": "cockpit",
+          "order": "9060",
+          "preselected": false,
+          "summary": "Pattern for Cockpit, a web based remote system management interface"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "Experimental Xfce desktop environment adapted for Wayland, using a lighter and modern graphical stack\nwhile keeping the familiar experience. This variant avoids traditional X11 components.",
+          "desktop": true,
+          "name": "xfce_wayland",
+          "order": "1311",
+          "preselected": false,
+          "summary": "XFCE Desktop Environment (Experimental Wayland Variant)"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "Security-Enhanced Linux (SELinux) provides a mechanism for supporting access control security policies, including mandatory access controls (MAC).\nIts architecture strives to separate enforcement of security decisions from the security policy, and streamlines the amount of software involved with security policy enforcement.",
+          "desktop": false,
+          "name": "selinux",
+          "order": "1110",
+          "preselected": true,
+          "summary": "SELinux Support"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "This pattern installs the openSUSE look and feel for sway.",
+          "desktop": true,
+          "name": "openSUSEway",
+          "order": "1460",
+          "preselected": false,
+          "summary": "The openSUSEway desktop environment pattern"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "This will provide all minimal system to get a running KVM Hypervisor\nand be able to configure, manage, and monitor virtual machines on a\nsingle physical machine.",
+          "desktop": false,
+          "name": "kvm_tools",
+          "order": "1090",
+          "preselected": false,
+          "summary": "KVM Virtualization Host and tools"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a server for configuring, managing, and monitoring virtual machines on a single physical machine.",
+          "desktop": false,
+          "name": "kvm_server",
+          "order": "3099",
+          "preselected": false,
+          "summary": "KVM Host Server"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a proxy, firewall, and gateway server, including a virtual private network (VPN) gateway.",
+          "desktop": false,
+          "name": "gateway_server",
+          "order": "3020",
+          "preselected": false,
+          "summary": "Internet Gateway"
+        },
+        {
+          "category": "Documentation",
+          "description": "Man tool and Man pages for various tools and POSIX API.",
+          "desktop": false,
+          "name": "documentation",
+          "order": "1005",
+          "preselected": false,
+          "summary": "Help and Support Documentation"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a directory server with 389-DS. The Lightweight Directory Access Protocol (LDAP) is used to access online directory services.",
+          "desktop": false,
+          "name": "directory_server",
+          "order": "3060",
+          "preselected": false,
+          "summary": "Directory Server (LDAP)"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a server for the Dynamic Host Configuration Protocol (DHCP) and the Domain Name System (DNS) services. DHCP provides configuration parameters to client computers to integrate them into a network, whereas DNS delivers information associated with domain names, in particular, the IP address.",
+          "desktop": false,
+          "name": "dhcp_dns_server",
+          "order": "3040",
+          "preselected": false,
+          "summary": "DHCP and DNS Server"
+        },
+        {
+          "category": "Containers",
+          "description": "This pattern installs Podman as the container runtime for non-clustered systems.",
+          "desktop": false,
+          "name": "container_runtime_podman",
+          "order": "9030",
+          "preselected": false,
+          "summary": "Podman Container Runtime for non-clustered systems"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "This pattern installs a rather basic desktop (icewm)",
+          "desktop": true,
+          "name": "basic_desktop",
+          "order": "1802",
+          "preselected": false,
+          "summary": "A basic desktop (based on IceWM)"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "This pattern provides a graphical application and a command line tool for keeping your system up to date.",
+          "desktop": false,
+          "name": "sw_management",
+          "order": "1360",
+          "preselected": false,
+          "summary": "Software Management"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a Web server that is able to serve static, dynamic, and interactive content (like a Web shop). This includes Apache HTTP Server, the database management system MySQL, and scripting languages such as PHP, Python, Ruby on Rails, or Perl.",
+          "desktop": false,
+          "name": "lamp_server",
+          "order": "3000",
+          "preselected": false,
+          "summary": "Web and LAMP Server"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "This pattern installs the FIPS 140-3 specific packages that are required\nif you want to run the machine with \"fips=1\".\n\nPlease note that this pattern only enables FIPS 140-3 compliant operation, it does\nnot directly make the system FIPS 140-3 certified nor validated.\n\nPlease refer to SUSE official statements on the state of FIPS 140-3 certification.",
+          "desktop": false,
+          "name": "fips",
+          "order": "3010",
+          "preselected": false,
+          "summary": "FIPS 140-3 specific packages"
+        },
+        {
+          "category": "Server Functions",
+          "description": "File services to host files so that they may be accessed or retrieved by other computers on the same network. This includes the FTP, SMB, and NFS protocols.",
+          "desktop": false,
+          "name": "file_server",
+          "order": "2900",
+          "preselected": false,
+          "summary": "File Server"
+        }
+      ]
+    },
+    "storage": {
+      "availableDrives": [
+        1
+      ],
+      "availableMdRaids": [],
+      "availableVolumeGroups": [],
+      "candidateDrives": [
+        1
+      ],
+      "candidateMdRaids": [],
+      "devices": [
+        {
+          "block": {
+            "encrypted": false,
+            "shrinking": {
+              "reasons": [
+                "Resizing is not supported by this device."
+              ],
+              "supported": false
+            },
+            "size": 34359738368,
+            "start": 0,
+            "systems": [
+              "openSUSE Tumbleweed"
+            ],
+            "udevIds": [
+              "ata-DISK1"
+            ],
+            "udevPaths": [
+              "pci-0000:00:0d.0-ata-1",
+              "pci-0000:00:0d.0-ata-1.0"
+            ]
+          },
+          "class": "drive",
+          "description": "DISK1",
+          "drive": {
+            "bus": "IDE",
+            "drivers": [
+              "ahci",
+              "sd"
+            ],
+            "info": {
+              "boss": false,
+              "sdCard": false
+            },
+            "model": "DISK1",
+            "type": "disk",
+            "vendor": "DISK1"
+          },
+          "name": "/dev/sda",
+          "partitionTable": {
+            "type": "gpt",
+            "unusedSlots": []
+          },
+          "partitions": [
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "reasons": [
+                    "This filesystem does not support shrinking.",
+                    "The filesystem is full.",
+                    "Combined limitations of partition and filesystem prevent resizing."
+                  ],
+                  "supported": false
+                },
+                "size": 1073741824,
+                "start": 2048,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part1"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part1",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/1",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/3295f6a8-a989-470b-9873-adee7c414688",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/0A89-9766",
+                  "pci-0000:00:0d.0-ata-1.0-part1"
+                ]
+              },
+              "class": "partition",
+              "description": "EFI-ის სისტემური დანაყოფი Partition",
+              "filesystem": {
+                "sid": 9,
+                "type": "vfat"
+              },
+              "name": "/dev/sda1",
+              "partition": {
+                "efi": true,
+                "id": "esp"
+              },
+              "sid": 8
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 3017871360,
+                  "supported": true
+                },
+                "size": 31136415744,
+                "start": 2099200,
+                "systems": [
+                  "openSUSE Tumbleweed"
+                ],
+                "udevIds": [
+                  "ata-DISK1-part2"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part2",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/2",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/325867ae-7219-4d49-b6ee-764af80a987f",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/496b19ad-95ed-4803-b5f3-fff1af5fd12c",
+                  "pci-0000:00:0d.0-ata-1.0-part2"
+                ]
+              },
+              "class": "partition",
+              "description": "Btrfs Partition",
+              "filesystem": {
+                "sid": 11,
+                "type": "btrfs"
+              },
+              "name": "/dev/sda2",
+              "partition": {
+                "efi": false,
+                "id": "linux"
+              },
+              "sid": 10
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 40960,
+                  "supported": true
+                },
+                "size": 2148515328,
+                "start": 62912512,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part3"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part3",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/3",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/47a22a9f-9aa5-4d30-a258-919cddbbe5e5",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/f8796dea-ffe6-4080-92f6-b3ccd0f1e6ab",
+                  "pci-0000:00:0d.0-ata-1.0-part3"
+                ]
+              },
+              "class": "partition",
+              "description": "Swap Partition",
+              "filesystem": {
+                "sid": 13,
+                "type": "swap"
+              },
+              "name": "/dev/sda3",
+              "partition": {
+                "efi": false,
+                "id": "swap"
+              },
+              "sid": 12
+            }
+          ],
+          "sid": 1
+        }
+      ],
+      "issues": [],
+      "productMountPoints": [
+        "/",
+        "swap",
+        "/home"
+      ],
+      "volumeTemplates": [
+        {
+          "autoSize": true,
+          "fsType": "btrfsSnapshots",
+          "maxSize": 16106127360,
+          "minSize": 5368709120,
+          "mountOptions": [],
+          "mountPath": "/",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "btrfs",
+              "btrfsSnapshots",
+              "ext2",
+              "ext3",
+              "ext4",
+              "xfs"
+            ],
+            "required": true,
+            "sizeRelevantVolumes": [
+              "/home"
+            ],
+            "snapshotsAffectSizes": true,
+            "supportAutoSize": true
+          }
+        },
+        {
+          "autoSize": false,
+          "fsType": "swap",
+          "maxSize": 2147483648,
+          "minSize": 1073741824,
+          "mountOptions": [],
+          "mountPath": "swap",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "swap"
+            ],
+            "required": false,
+            "sizeRelevantVolumes": [],
+            "snapshotsAffectSizes": false,
+            "supportAutoSize": false
+          }
+        },
+        {
+          "autoSize": false,
+          "fsType": "xfs",
+          "minSize": 5368709120,
+          "mountOptions": [],
+          "mountPath": "/home",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "btrfs",
+              "ext2",
+              "ext3",
+              "ext4",
+              "xfs"
+            ],
+            "required": false,
+            "sizeRelevantVolumes": [],
+            "snapshotsAffectSizes": false,
+            "supportAutoSize": false
+          }
+        },
+        {
+          "autoSize": false,
+          "fsType": "xfs",
+          "minSize": 536870912,
+          "mountOptions": [],
+          "mountPath": "",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "btrfs",
+              "ext2",
+              "ext3",
+              "ext4",
+              "xfs",
+              "vfat"
+            ],
+            "required": false,
+            "sizeRelevantVolumes": [],
+            "snapshotsAffectSizes": false,
+            "supportAutoSize": false
+          }
+        }
+      ]
+    }
+  }
+}

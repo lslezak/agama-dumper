@@ -1,0 +1,6689 @@
+{
+  "/api/issues": [
+    {
+      "class": "noAuth",
+      "description": "Es necesario definir un usuario, configurar la contraseña raíz o una clave pública SSH",
+      "scope": "users"
+    }
+  ],
+  "/api/proposal": {
+    "access": {
+      "ssh": "default",
+      "webConsole": "default"
+    },
+    "bootloader": {
+      "type": "systemd-boot"
+    },
+    "hostname": {
+      "hostname": "agama"
+    },
+    "l10n": {
+      "keymap": "us",
+      "locale": "en_US.UTF-8",
+      "timezone": "Europe/Berlin"
+    },
+    "network": {
+      "connections": [
+        {
+          "autoconnect": true,
+          "id": "Wired connection 1",
+          "ignoreAutoDns": false,
+          "interface": "enp0s3",
+          "method4": "auto",
+          "method6": "auto",
+          "persistent": true,
+          "status": "up"
+        }
+      ],
+      "state": {
+        "connectivity": "full",
+        "copyNetwork": true,
+        "networkingEnabled": true,
+        "wirelessEnabled": true
+      }
+    },
+    "software": {
+      "patterns": {
+        "basic_desktop": "none",
+        "cockpit": "none",
+        "container_runtime_podman": "none",
+        "dhcp_dns_server": "none",
+        "directory_server": "none",
+        "documentation": "auto",
+        "file_server": "none",
+        "fips": "none",
+        "gateway_server": "none",
+        "gnome": "none",
+        "hyprland": "none",
+        "kde": "none",
+        "kvm_server": "none",
+        "kvm_tools": "none",
+        "lamp_server": "none",
+        "mail_server": "none",
+        "multimedia": "none",
+        "office": "none",
+        "openSUSEway": "none",
+        "selinux": "user",
+        "sw_management": "auto",
+        "xfce_wayland": "none"
+      },
+      "usedSpace": 2669659
+    },
+    "storage": {
+      "actions": [
+        {
+          "delete": true,
+          "device": 10,
+          "resize": false,
+          "subvol": false,
+          "text": "Suprimir la partición /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 12,
+          "resize": false,
+          "subvol": false,
+          "text": "Suprimir la partición /dev/sda3 (2.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 8,
+          "resize": false,
+          "subvol": false,
+          "text": "Suprimir la partición /dev/sda1 (1.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 1,
+          "resize": false,
+          "subvol": false,
+          "text": "Suprimir GPT en /dev/sda"
+        },
+        {
+          "delete": false,
+          "device": 1,
+          "resize": false,
+          "subvol": false,
+          "text": "Crear GPT en /dev/sda"
+        },
+        {
+          "delete": false,
+          "device": 2,
+          "resize": false,
+          "subvol": false,
+          "text": "Crear partición /dev/sda1 (1.00 GiB) para /boot con vfat"
+        },
+        {
+          "delete": false,
+          "device": 4,
+          "resize": false,
+          "subvol": false,
+          "text": "Crear partición /dev/sda2 (29.00 GiB) para / con btrfs"
+        },
+        {
+          "delete": false,
+          "device": 6,
+          "resize": false,
+          "subvol": false,
+          "text": "Crear partición /dev/sda3 (2.00 GiB) para intercambio"
+        },
+        {
+          "delete": true,
+          "device": 14,
+          "resize": false,
+          "subvol": true,
+          "text": "Suprimir subvolumen @/.snapshots/1/snapshot en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 15,
+          "resize": false,
+          "subvol": true,
+          "text": "Suprimir subvolumen @/.snapshots en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 16,
+          "resize": false,
+          "subvol": true,
+          "text": "Suprimir subvolumen @/home en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 17,
+          "resize": false,
+          "subvol": true,
+          "text": "Suprimir subvolumen @/opt en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 18,
+          "resize": false,
+          "subvol": true,
+          "text": "Suprimir subvolumen @/root en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 19,
+          "resize": false,
+          "subvol": true,
+          "text": "Suprimir subvolumen @/srv en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 20,
+          "resize": false,
+          "subvol": true,
+          "text": "Suprimir subvolumen @/usr/local en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 21,
+          "resize": false,
+          "subvol": true,
+          "text": "Suprimir subvolumen @/var en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": true,
+          "device": 22,
+          "resize": false,
+          "subvol": true,
+          "text": "Suprimir subvolumen @ en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": false,
+          "device": 23,
+          "resize": false,
+          "subvol": true,
+          "text": "Crear subvolumen @ en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": false,
+          "device": 24,
+          "resize": false,
+          "subvol": true,
+          "text": "Crear subvolumen @/var en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": false,
+          "device": 25,
+          "resize": false,
+          "subvol": true,
+          "text": "Crear subvolumen @/usr/local en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": false,
+          "device": 26,
+          "resize": false,
+          "subvol": true,
+          "text": "Crear subvolumen @/srv en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": false,
+          "device": 27,
+          "resize": false,
+          "subvol": true,
+          "text": "Crear subvolumen @/root en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": false,
+          "device": 28,
+          "resize": false,
+          "subvol": true,
+          "text": "Crear subvolumen @/opt en /dev/sda2 (29.00 GiB)"
+        },
+        {
+          "delete": false,
+          "device": 29,
+          "resize": false,
+          "subvol": true,
+          "text": "Crear subvolumen @/home en /dev/sda2 (29.00 GiB)"
+        }
+      ],
+      "devices": [
+        {
+          "block": {
+            "encrypted": false,
+            "shrinking": {
+              "reasons": [
+                "Resizing is not supported by this device."
+              ],
+              "supported": false
+            },
+            "size": 34359738368,
+            "start": 0,
+            "systems": [],
+            "udevIds": [
+              "ata-DISK1"
+            ],
+            "udevPaths": [
+              "pci-0000:00:0d.0-ata-1",
+              "pci-0000:00:0d.0-ata-1.0"
+            ]
+          },
+          "class": "drive",
+          "description": "DISK1",
+          "drive": {
+            "bus": "IDE",
+            "drivers": [
+              "ahci",
+              "sd"
+            ],
+            "info": {
+              "boss": false,
+              "sdCard": false
+            },
+            "model": "DISK1",
+            "type": "disk",
+            "vendor": "DISK1"
+          },
+          "name": "/dev/sda",
+          "partitionTable": {
+            "type": "gpt",
+            "unusedSlots": []
+          },
+          "partitions": [
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 65536,
+                  "supported": true
+                },
+                "size": 1073741824,
+                "start": 2048,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part1"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part1",
+                  "pci-0000:00:0d.0-ata-1.0-part1"
+                ]
+              },
+              "class": "partition",
+              "description": "Partición de sistema EFI Partition",
+              "filesystem": {
+                "mountPath": "/boot",
+                "sid": 3,
+                "type": "vfat"
+              },
+              "name": "/dev/sda1",
+              "partition": {
+                "efi": true,
+                "id": "esp"
+              },
+              "sid": 2
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 268435456,
+                  "supported": true
+                },
+                "size": 31136415744,
+                "start": 2099200,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part2"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part2",
+                  "pci-0000:00:0d.0-ata-1.0-part2"
+                ]
+              },
+              "class": "partition",
+              "description": "Btrfs Partition",
+              "filesystem": {
+                "mountPath": "/",
+                "sid": 5,
+                "type": "btrfs"
+              },
+              "name": "/dev/sda2",
+              "partition": {
+                "efi": false,
+                "id": "linux_root_x86_64"
+              },
+              "sid": 4
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 40960,
+                  "supported": true
+                },
+                "size": 2148515328,
+                "start": 62912512,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part3"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part3",
+                  "pci-0000:00:0d.0-ata-1.0-part3"
+                ]
+              },
+              "class": "partition",
+              "description": "Swap Partition",
+              "filesystem": {
+                "mountPath": "swap",
+                "sid": 7,
+                "type": "swap"
+              },
+              "name": "/dev/sda3",
+              "partition": {
+                "efi": false,
+                "id": "swap"
+              },
+              "sid": 6
+            }
+          ],
+          "sid": 1
+        }
+      ]
+    }
+  },
+  "/api/questions": [],
+  "/api/status": {
+    "progresses": [],
+    "stage": "configuring",
+    "tasks": []
+  },
+  "/api/system": {
+    "bootloader": {
+      "availableBootloaders": [
+        {
+          "encryptionAuth": [
+            "password"
+          ],
+          "type": "grub2"
+        },
+        {
+          "encryptionAuth": [
+            "password"
+          ],
+          "type": "systemd-boot"
+        },
+        {
+          "encryptionAuth": [
+            "password"
+          ],
+          "type": "none"
+        }
+      ]
+    },
+    "hardware": {
+      "cpu": "Demo CPU @ 3.00GHz",
+      "memory": 4294967296,
+      "model": "Demo Computer"
+    },
+    "hostname": {
+      "hostname": "agama"
+    },
+    "iscsi": {
+      "initiator": {
+        "ibft": false,
+        "name": "iqn.2016-04.com.open-iscsi:bcc77e536d4"
+      },
+      "targets": []
+    },
+    "l10n": {
+      "keymap": "us",
+      "keymaps": [
+        {
+          "description": "Akan",
+          "id": "gh(akan)"
+        },
+        {
+          "description": "Albanés",
+          "id": "al"
+        },
+        {
+          "description": "Albanés (Plisi)",
+          "id": "al(plisi)"
+        },
+        {
+          "description": "Asturiano (España, H y L con punto bajo)",
+          "id": "es(ast)"
+        },
+        {
+          "description": "Avatime",
+          "id": "gh(avn)"
+        },
+        {
+          "description": "Azerbaijaní",
+          "id": "az"
+        },
+        {
+          "description": "Bambara",
+          "id": "ml"
+        },
+        {
+          "description": "Bielorruso (latino)",
+          "id": "by(latin)"
+        },
+        {
+          "description": "Belga",
+          "id": "be"
+        },
+        {
+          "description": "Belga (ISO,alternativo)",
+          "id": "be(iso-alternate)"
+        },
+        {
+          "description": "Belga (alternativo, sólo latin-9)",
+          "id": "be(oss_latin9)"
+        },
+        {
+          "description": "Belga (modelo AZERTY 724 de Wang)",
+          "id": "be(wang)"
+        },
+        {
+          "description": "Belga (alternativo)",
+          "id": "be(oss)"
+        },
+        {
+          "description": "Belga (sin teclas muertas)",
+          "id": "be(nodeadkeys)"
+        },
+        {
+          "description": "Bereber (Argelia, Latin)",
+          "id": "dz"
+        },
+        {
+          "description": "Bosnio",
+          "id": "ba"
+        },
+        {
+          "description": "Bosnio (EEUU)",
+          "id": "ba(us)"
+        },
+        {
+          "description": "Bosnio (con dígrafos bosnios)",
+          "id": "ba(unicodeus)"
+        },
+        {
+          "description": "Bosnio (con dígrafos bosnios)",
+          "id": "ba(unicode)"
+        },
+        {
+          "description": "Bosnio (con guillemets)",
+          "id": "ba(alternatequotes)"
+        },
+        {
+          "description": "Breton (Francia)",
+          "id": "fr(bre)"
+        },
+        {
+          "description": "Birmano",
+          "id": "mm"
+        },
+        {
+          "description": "Camerunés (AZERTY, internacional)",
+          "id": "cm(azerty)"
+        },
+        {
+          "description": "Camerunés (Dvorak,internacional)",
+          "id": "cm(dvorak)"
+        },
+        {
+          "description": "Camerunés multilingüe (QWERTY, internacional)",
+          "id": "cm(qwerty)"
+        },
+        {
+          "description": "Canadiense (CSA)",
+          "id": "ca(multix)"
+        },
+        {
+          "description": "Catalán (España, con L con punto medio)",
+          "id": "es(cat)"
+        },
+        {
+          "description": "Chino",
+          "id": "cn"
+        },
+        {
+          "description": "Cuvash (latino)",
+          "id": "ru(cv_latin)"
+        },
+        {
+          "description": "Cló Gaelach",
+          "id": "ie(CloGaelach)"
+        },
+        {
+          "description": "Tártaro de Crimea (Alt-Q turca)",
+          "id": "ua(crh_alt)"
+        },
+        {
+          "description": "Tártaro de Crimea (F turca)",
+          "id": "ua(crh_f)"
+        },
+        {
+          "description": "Tártaro de Crimea (Q turca)",
+          "id": "ua(crh)"
+        },
+        {
+          "description": "Croata",
+          "id": "hr"
+        },
+        {
+          "description": "Croata (EE. UU.)",
+          "id": "hr(us)"
+        },
+        {
+          "description": "Croata (con dígrafos croatas)",
+          "id": "hr(unicodeus)"
+        },
+        {
+          "description": "Croata (con dígrafos croatas)",
+          "id": "hr(unicode)"
+        },
+        {
+          "description": "Croata (con guillemets)",
+          "id": "hr(alternatequotes)"
+        },
+        {
+          "description": "Checo",
+          "id": "cz"
+        },
+        {
+          "description": "Checo (QWERTY)",
+          "id": "cz(qwerty)"
+        },
+        {
+          "description": "Checo (QWERTY, Macintosh)",
+          "id": "cz(qwerty-mac)"
+        },
+        {
+          "description": "Checo (QWERTY, Windows)",
+          "id": "cz(winkeys-qwerty)"
+        },
+        {
+          "description": "Checo (QWERTY, contrabarra extra)",
+          "id": "cz(qwerty_bksl)"
+        },
+        {
+          "description": "Checo (QWERTZ, Windows)",
+          "id": "cz(winkeys)"
+        },
+        {
+          "description": "Checo (Dvorak EE. UU. con soporte UCW checo)",
+          "id": "cz(dvorak-ucw)"
+        },
+        {
+          "description": "Checo (contrabarra extra)",
+          "id": "cz(bksl)"
+        },
+        {
+          "description": "Danés",
+          "id": "dk"
+        },
+        {
+          "description": "Danés (Dvorak)",
+          "id": "dk(dvorak)"
+        },
+        {
+          "description": "Danés (Macintosh)",
+          "id": "dk(mac)"
+        },
+        {
+          "description": "Danés (Macintosh, sin teclas muertas)",
+          "id": "dk(mac_nodeadkeys)"
+        },
+        {
+          "description": "Danés (teclas Windows)",
+          "id": "dk(winkeys)"
+        },
+        {
+          "description": "Danés (sin teclas muertas)",
+          "id": "dk(nodeadkeys)"
+        },
+        {
+          "description": "Holandés",
+          "id": "nl"
+        },
+        {
+          "description": "Holandés (Macintosh)",
+          "id": "nl(mac)"
+        },
+        {
+          "description": "Holandés (EEUU)",
+          "id": "nl(us)"
+        },
+        {
+          "description": "Holandés (estándar)",
+          "id": "nl(std)"
+        },
+        {
+          "description": "Inglés (Camerún)",
+          "id": "cm"
+        },
+        {
+          "description": "Inglés (Canadá)",
+          "id": "ca(eng)"
+        },
+        {
+          "description": "Inglés (Colemak)",
+          "id": "us(colemak)"
+        },
+        {
+          "description": "Inglés (Colemak-DH ISO)",
+          "id": "us(colemak_dh_iso)"
+        },
+        {
+          "description": "Inglés (Colemak-DH  Ortolineal)",
+          "id": "us(colemak_dh_ortho)"
+        },
+        {
+          "description": "Inglés (Colemak-DH Ancho ISO)",
+          "id": "us(colemak_dh_wide_iso)"
+        },
+        {
+          "description": "Inglés (Colemak-DH ancho)",
+          "id": "us(colemak_dh_wide)"
+        },
+        {
+          "description": "Inglés (Colemak-DH)",
+          "id": "us(colemak_dh)"
+        },
+        {
+          "description": "Inglés (Dvorak)",
+          "id": "us(dvorak)"
+        },
+        {
+          "description": "English (Dvorak, Macintosh, ANSI)",
+          "id": "us(dvorak-mac)"
+        },
+        {
+          "description": "English (Dvorak, Macintosh, ISO)",
+          "id": "us(dvorak-mac-iso)"
+        },
+        {
+          "description": "Inglés (Dvorak,internacional alternativo)",
+          "id": "us(dvorak-alt-intl)"
+        },
+        {
+          "description": "Inglés (Dvorak, internacional con teclas muertas)",
+          "id": "us(dvorak-intl)"
+        },
+        {
+          "description": "Inglés (Dvorak, una sola mano, izquierda)",
+          "id": "us(dvorak-l)"
+        },
+        {
+          "description": "Inglés (Dvorak, una sola mano, derecha)",
+          "id": "us(dvorak-r)"
+        },
+        {
+          "description": "Inglés (Ghana)",
+          "id": "gh"
+        },
+        {
+          "description": "Inglés (Ghana, GILLBT)",
+          "id": "gh(gillbt)"
+        },
+        {
+          "description": "Inglés (Ghana, multilingüe)",
+          "id": "gh(generic)"
+        },
+        {
+          "description": "Inglés (India, con signo de rupia)",
+          "id": "in(eng)"
+        },
+        {
+          "description": "English (Macintosh, ABC, ANSI)",
+          "id": "us(mac)"
+        },
+        {
+          "description": "English (Macintosh, ABC, ISO)",
+          "id": "us(mac-iso)"
+        },
+        {
+          "description": "Inglés (Mali, Macintosh de EE. UU.)",
+          "id": "ml(us-mac)"
+        },
+        {
+          "description": "Inglés (Malí, EE. UU. internacional)",
+          "id": "ml(us-intl)"
+        },
+        {
+          "description": "Inglés (Nueva Zelanda)",
+          "id": "nz"
+        },
+        {
+          "description": "Inglés (Nigeria)",
+          "id": "ng"
+        },
+        {
+          "description": "Inglés (Norman)",
+          "id": "us(norman)"
+        },
+        {
+          "description": "Inglés (RU)",
+          "id": "gb"
+        },
+        {
+          "description": "Inglés (RU, Colemak)",
+          "id": "gb(colemak)"
+        },
+        {
+          "description": "Inglés (Colemak-DH)",
+          "id": "gb(colemak_dh)"
+        },
+        {
+          "description": "Inglés (RU, Dvorak)",
+          "id": "gb(dvorak)"
+        },
+        {
+          "description": "Inglés (RU, Dvorak con puntuación para RU)",
+          "id": "gb(dvorakukp)"
+        },
+        {
+          "description": "Inglés (RU, Macintosh)",
+          "id": "gb(mac)"
+        },
+        {
+          "description": "Inglés (RU, Macintosh, multilenguaje)",
+          "id": "gb(mac_intl)"
+        },
+        {
+          "description": "Inglés (RU, extendido con teclas Windows)",
+          "id": "gb(extd)"
+        },
+        {
+          "description": "Inglés (RU, internacional con teclas muertas)",
+          "id": "gb(intl)"
+        },
+        {
+          "description": "Inglés (EE. UU.)",
+          "id": "us"
+        },
+        {
+          "description": "Inglés (EE. UU. Simbólico)",
+          "id": "us(symbolic)"
+        },
+        {
+          "description": "Inglés (EE. UU, internacional alternativo)",
+          "id": "us(alt-intl)"
+        },
+        {
+          "description": "Inglés (EE. UU. con euro en el 5)",
+          "id": "us(euro)"
+        },
+        {
+          "description": "Inglés (EE. UU. internacional con teclas muertas)",
+          "id": "us(intl)"
+        },
+        {
+          "description": "Inglés (Workman)",
+          "id": "us(workman)"
+        },
+        {
+          "description": "Inglés (Workman, internacional con teclas muertas)",
+          "id": "us(workman-intl)"
+        },
+        {
+          "description": "Inglés (Dvorak clásico)",
+          "id": "us(dvorak-classic)"
+        },
+        {
+          "description": "Inglés (internacional con teclas muertas por AltGr)",
+          "id": "us(altgr-intl)"
+        },
+        {
+          "description": "Inglés (Dvorak de programador)",
+          "id": "us(dvp)"
+        },
+        {
+          "description": "Inglés (las teclas dividir/multiplicar cambian la distribución)",
+          "id": "us(olpc2)"
+        },
+        {
+          "description": "Esperanto",
+          "id": "epo"
+        },
+        {
+          "description": "Esperanto (Brasil, Nativo)",
+          "id": "br(nativo-epo)"
+        },
+        {
+          "description": "Esperanto (Portugal, Nativo)",
+          "id": "pt(nativo-epo)"
+        },
+        {
+          "description": "Esperanto (arcaico)",
+          "id": "epo(legacy)"
+        },
+        {
+          "description": "Estonio",
+          "id": "ee"
+        },
+        {
+          "description": "Estonio (Dvorak)",
+          "id": "ee(dvorak)"
+        },
+        {
+          "description": "Estonio (EEUU)",
+          "id": "ee(us)"
+        },
+        {
+          "description": "Estonio (sin teclas muertas)",
+          "id": "ee(nodeadkeys)"
+        },
+        {
+          "description": "Ewe",
+          "id": "gh(ewe)"
+        },
+        {
+          "description": "Faroés",
+          "id": "fo"
+        },
+        {
+          "description": "Faroés (sin teclas muertas)",
+          "id": "fo(nodeadkeys)"
+        },
+        {
+          "description": "Filipino",
+          "id": "ph"
+        },
+        {
+          "description": "Filipino (Capewell-Dvorak, latino)",
+          "id": "ph(capewell-dvorak)"
+        },
+        {
+          "description": "Filipino (Capewell-QWERF 2006, latino)",
+          "id": "ph(capewell-qwerf2k6)"
+        },
+        {
+          "description": "Filipino (Colemak latino)",
+          "id": "ph(colemak)"
+        },
+        {
+          "description": "Filipino (Dvorak latino)",
+          "id": "ph(dvorak)"
+        },
+        {
+          "description": "Finlandés (Macintosh)",
+          "id": "fi(mac)"
+        },
+        {
+          "description": "Finlandés (teclas Windows)",
+          "id": "fi(winkeys)"
+        },
+        {
+          "description": "Finlandés (clásico)",
+          "id": "fi(classic)"
+        },
+        {
+          "description": "Finlandés (clásico, sin teclas muertas)",
+          "id": "fi(nodeadkeys)"
+        },
+        {
+          "description": "Finnish (official)",
+          "id": "fi(kotoistus)"
+        },
+        {
+          "description": "Francés",
+          "id": "fr"
+        },
+        {
+          "description": "Francés (AZERTY)",
+          "id": "fr(azerty)"
+        },
+        {
+          "description": "Francés (AZERTY, AFNOR)",
+          "id": "fr(afnor)"
+        },
+        {
+          "description": "Francés (BEPO)",
+          "id": "fr(bepo)"
+        },
+        {
+          "description": "Francés (BEPO, AFNOR)",
+          "id": "fr(bepo_afnor)"
+        },
+        {
+          "description": "Francés (BEPO, sólo latin-9)",
+          "id": "fr(bepo_latin9)"
+        },
+        {
+          "description": "Francés (Camerún)",
+          "id": "cm(french)"
+        },
+        {
+          "description": "Francés (Canadá)",
+          "id": "ca"
+        },
+        {
+          "description": "Francés (Canadá, Dvorak)",
+          "id": "ca(fr-dvorak)"
+        },
+        {
+          "description": "Francés (Canadá, arcaico)",
+          "id": "ca(fr-legacy)"
+        },
+        {
+          "description": "Francés (Dvorak)",
+          "id": "fr(dvorak)"
+        },
+        {
+          "description": "Francés (Ergo-L)",
+          "id": "fr(ergol)"
+        },
+        {
+          "description": "Francés (Ergo-L, variante ISO)",
+          "id": "fr(ergol_iso)"
+        },
+        {
+          "description": "Francés (Macintosh)",
+          "id": "fr(mac)"
+        },
+        {
+          "description": "Francés (Mali, alternativo)",
+          "id": "ml(fr-oss)"
+        },
+        {
+          "description": "Francés (Marruecos)",
+          "id": "ma(french)"
+        },
+        {
+          "description": "Francés (Suizo)",
+          "id": "ch(fr)"
+        },
+        {
+          "description": "Francés (Suizo, Macintosh)",
+          "id": "ch(fr_mac)"
+        },
+        {
+          "description": "Francés (Suizo, sin teclas muertas)",
+          "id": "ch(fr_nodeadkeys)"
+        },
+        {
+          "description": "Francés (EEUU)",
+          "id": "fr(us)"
+        },
+        {
+          "description": "Francés (alternativo)",
+          "id": "fr(oss)"
+        },
+        {
+          "description": "Francés (alternativo, sólo latin-9)",
+          "id": "fr(oss_latin9)"
+        },
+        {
+          "description": "Francés (alternativo, sin teclas muertas)",
+          "id": "fr(oss_nodeadkeys)"
+        },
+        {
+          "description": "Francés (arcaico, alternativo)",
+          "id": "fr(latin9)"
+        },
+        {
+          "description": "Francés (arcaico, alternativo, sin teclas muertas)",
+          "id": "fr(latin9_nodeadkeys)"
+        },
+        {
+          "description": "Francés (sin teclas muertas)",
+          "id": "fr(nodeadkeys)"
+        },
+        {
+          "description": "Friulano (Italia)",
+          "id": "it(fur)"
+        },
+        {
+          "description": "Fula",
+          "id": "gh(fula)"
+        },
+        {
+          "description": "Ga",
+          "id": "gh(ga)"
+        },
+        {
+          "description": "Gagaúzia (Moldavia)",
+          "id": "md(gag)"
+        },
+        {
+          "description": "Georgiano",
+          "id": "ge"
+        },
+        {
+          "description": "Georgiano (Italia)",
+          "id": "it(geo)"
+        },
+        {
+          "description": "Georgiano (MESS)",
+          "id": "ge(mess)"
+        },
+        {
+          "description": "Georgiano (ergonómico)",
+          "id": "ge(ergonomic)"
+        },
+        {
+          "description": "Alemán",
+          "id": "de"
+        },
+        {
+          "description": "Alemán (Austria)",
+          "id": "at"
+        },
+        {
+          "description": "Alemán (Austria, Macintosh)",
+          "id": "at(mac)"
+        },
+        {
+          "description": "Alemán (Austria, sin teclas muertas)",
+          "id": "at(nodeadkeys)"
+        },
+        {
+          "description": "Alemán (Dvorak)",
+          "id": "de(dvorak)"
+        },
+        {
+          "description": "Alemán (E1)",
+          "id": "de(e1)"
+        },
+        {
+          "description": "Alemán (E2)",
+          "id": "de(e2)"
+        },
+        {
+          "description": "Alemán (Macintosh)",
+          "id": "de(mac)"
+        },
+        {
+          "description": "Alemán (Macintosh, sin teclas muertas)",
+          "id": "de(mac_nodeadkeys)"
+        },
+        {
+          "description": "Alemán (Neo 2)",
+          "id": "de(neo)"
+        },
+        {
+          "description": "Alemán (QWERTY)",
+          "id": "de(qwerty)"
+        },
+        {
+          "description": "Alemán (Suizo)",
+          "id": "ch"
+        },
+        {
+          "description": "Alemán (Suizo, Macintosh)",
+          "id": "ch(de_mac)"
+        },
+        {
+          "description": "Alemán (Suizo, arcaico)",
+          "id": "ch(legacy)"
+        },
+        {
+          "description": "Alemán (Suizo, sin teclas muertas)",
+          "id": "ch(de_nodeadkeys)"
+        },
+        {
+          "description": "Alemán (T3)",
+          "id": "de(T3)"
+        },
+        {
+          "description": "Alemán (EEUU)",
+          "id": "de(us)"
+        },
+        {
+          "description": "Alemán (acento muerto)",
+          "id": "de(deadacute)"
+        },
+        {
+          "description": "Alemán (acento grave muerto)",
+          "id": "de(deadgraveacute)"
+        },
+        {
+          "description": "Alemán (acento muerto)",
+          "id": "de(deadtilde)"
+        },
+        {
+          "description": "Alemán (sin teclas muertas)",
+          "id": "de(nodeadkeys)"
+        },
+        {
+          "description": "Griego",
+          "id": "gr"
+        },
+        {
+          "description": "Hanyu Pinyin (con teclas muertas por AltGr)",
+          "id": "cn(altgr-pinyin)"
+        },
+        {
+          "description": "Hausa (Ghana)",
+          "id": "gh(hausa)"
+        },
+        {
+          "description": "Hausa (Nigeria)",
+          "id": "ng(hausa)"
+        },
+        {
+          "description": "Hawaiano",
+          "id": "us(haw)"
+        },
+        {
+          "description": "Hebreo",
+          "id": "il"
+        },
+        {
+          "description": "Hebreo (SI-1452-2)",
+          "id": "il(si2)"
+        },
+        {
+          "description": "Húngaro",
+          "id": "hu"
+        },
+        {
+          "description": "Húngaro (QWERTY)",
+          "id": "hu(qwerty)"
+        },
+        {
+          "description": "Húngaro (101/QWERTY/coma/teclas muertas)",
+          "id": "hu(101_qwerty_comma_dead)"
+        },
+        {
+          "description": "Húngaro (101/QWERTY/coma/sin teclas muertas)",
+          "id": "hu(101_qwerty_comma_nodead)"
+        },
+        {
+          "description": "Húngaro (101/QWERTY/punto/teclas muertas)",
+          "id": "hu(101_qwerty_dot_dead)"
+        },
+        {
+          "description": "Húngaro (101/QWERTY/punto/sin teclas muertas)",
+          "id": "hu(101_qwerty_dot_nodead)"
+        },
+        {
+          "description": "Húngaro (102/QWERTY/coma/teclas muertas)",
+          "id": "hu(102_qwerty_comma_dead)"
+        },
+        {
+          "description": "Húngaro (102/QWERTY/coma/sin teclas muertas)",
+          "id": "hu(102_qwerty_comma_nodead)"
+        },
+        {
+          "description": "Húngaro (102/QWERTY/punto/teclas muertas)",
+          "id": "hu(102_qwerty_dot_dead)"
+        },
+        {
+          "description": "Húngaro (102/QWERTY/punto/sin teclas muertas)",
+          "id": "hu(102_qwerty_dot_nodead)"
+        },
+        {
+          "description": "Húngaro (101/QWERTZ/coma/teclas muertas)",
+          "id": "hu(101_qwertz_comma_dead)"
+        },
+        {
+          "description": "Húngaro (101/QWERTZ/coma/sin teclas muertas)",
+          "id": "hu(101_qwertz_comma_nodead)"
+        },
+        {
+          "description": "Húngaro (101/QWERTZ/punto/teclas muertas)",
+          "id": "hu(101_qwertz_dot_dead)"
+        },
+        {
+          "description": "Húngaro (101/QWERTZ/punto/sin teclas muertas)",
+          "id": "hu(101_qwertz_dot_nodead)"
+        },
+        {
+          "description": "Húngaro (102/QWERTZ/coma/teclas muertas)",
+          "id": "hu(102_qwertz_comma_dead)"
+        },
+        {
+          "description": "Húngaro (102/QWERTZ/coma/sin teclas muertas)",
+          "id": "hu(102_qwertz_comma_nodead)"
+        },
+        {
+          "description": "Húngaro (102/QWERTZ/punto/teclas muertas)",
+          "id": "hu(102_qwertz_dot_dead)"
+        },
+        {
+          "description": "Húngaro (102/QWERTZ/punto/sin teclas muertas)",
+          "id": "hu(102_qwertz_dot_nodead)"
+        },
+        {
+          "description": "Húngaro (sin teclas muertas)",
+          "id": "hu(nodeadkeys)"
+        },
+        {
+          "description": "Húngaro (estándar)",
+          "id": "hu(standard)"
+        },
+        {
+          "description": "Islandés",
+          "id": "is"
+        },
+        {
+          "description": "Islandés (Dvorak)",
+          "id": "is(dvorak)"
+        },
+        {
+          "description": "Islandés (Macintosh)",
+          "id": "is(mac)"
+        },
+        {
+          "description": "Islandés (Macintosh, arcaico)",
+          "id": "is(mac_legacy)"
+        },
+        {
+          "description": "Igbo",
+          "id": "ng(igbo)"
+        },
+        {
+          "description": "Índico IPA",
+          "id": "in(iipa)"
+        },
+        {
+          "description": "Indonés (Latino)",
+          "id": "id"
+        },
+        {
+          "description": "Irlandés",
+          "id": "ie"
+        },
+        {
+          "description": "Irlandés (UnicodeExperto)",
+          "id": "ie(UnicodeExpert)"
+        },
+        {
+          "description": "Italiano",
+          "id": "it"
+        },
+        {
+          "description": "Italiano (IBM 142)",
+          "id": "it(ibm)"
+        },
+        {
+          "description": "Italiano (Macintosh)",
+          "id": "it(mac)"
+        },
+        {
+          "description": "Italiano (EEUU)",
+          "id": "it(us)"
+        },
+        {
+          "description": "Italiano (teclas Windows)",
+          "id": "it(winkeys)"
+        },
+        {
+          "description": "Italiano (sin teclas muertas)",
+          "id": "it(nodeadkeys)"
+        },
+        {
+          "description": "Japones",
+          "id": "jp"
+        },
+        {
+          "description": "Japonés (Dvorak)",
+          "id": "jp(dvorak)"
+        },
+        {
+          "description": "Japonés (OADG 109A)",
+          "id": "jp(OADG109A)"
+        },
+        {
+          "description": "Cabilio (distribución AZERTY, con teclas muertas)",
+          "id": "dz(azerty-deadkeys)"
+        },
+        {
+          "description": "Cabilio (QWERTY RU, teclas muertas)",
+          "id": "dz(qwerty-gb-deadkeys)"
+        },
+        {
+          "description": "Cabilio (QWERTY EEUU, con teclas muertas)",
+          "id": "dz(qwerty-us-deadkeys)"
+        },
+        {
+          "description": "Casubio",
+          "id": "pl(csb)"
+        },
+        {
+          "description": "Kazajo (latino)",
+          "id": "kz(latin)"
+        },
+        {
+          "description": "Kikuyu",
+          "id": "ke(kik)"
+        },
+        {
+          "description": "Coreano",
+          "id": "kr"
+        },
+        {
+          "description": "Coreano (101/104 teclas compatible)",
+          "id": "kr(kr104)"
+        },
+        {
+          "description": "Kurdo (Irán, arábigolatino)",
+          "id": "ir(ku_ara)"
+        },
+        {
+          "description": "Kurdo (Irán, F)",
+          "id": "ir(ku_f)"
+        },
+        {
+          "description": "Kurdo (Irán, latino Alt-Q)",
+          "id": "ir(ku_alt)"
+        },
+        {
+          "description": "Kurdo (Irán latino Q)",
+          "id": "ir(ku)"
+        },
+        {
+          "description": "Kurdo (Irak, arábigolatino)",
+          "id": "iq(ku_ara)"
+        },
+        {
+          "description": "Kurdo (Irak, F)",
+          "id": "iq(ku_f)"
+        },
+        {
+          "description": "Kurdo (Irak, latino Alt-Q)",
+          "id": "iq(ku_alt)"
+        },
+        {
+          "description": "Kurdo (Irak, latino Q)",
+          "id": "iq(ku)"
+        },
+        {
+          "description": "Kurdo (Siria, F)",
+          "id": "sy(ku_f)"
+        },
+        {
+          "description": "Kurdo (Siria, latino Alt-Q)",
+          "id": "sy(ku_alt)"
+        },
+        {
+          "description": "Kurdo (Siria, latino Q)",
+          "id": "sy(ku)"
+        },
+        {
+          "description": "Kurdo (Turquía, F)",
+          "id": "tr(ku_f)"
+        },
+        {
+          "description": "Kurdo (Turquía, latino Alt-Q)",
+          "id": "tr(ku_alt)"
+        },
+        {
+          "description": "Kurdo (Turquía, latino Q)",
+          "id": "tr(ku)"
+        },
+        {
+          "description": "Letón",
+          "id": "lv"
+        },
+        {
+          "description": "Letón (F)",
+          "id": "lv(fkey)"
+        },
+        {
+          "description": "Letón (latino moderno)",
+          "id": "lv(modern)"
+        },
+        {
+          "description": "Letón (adaptado)",
+          "id": "lv(adapted)"
+        },
+        {
+          "description": "Letón (apóstrofo)",
+          "id": "lv(apostrophe)"
+        },
+        {
+          "description": "Letón (ergonómico, ŪGJRMV)",
+          "id": "lv(ergonomic)"
+        },
+        {
+          "description": "Letón (tilde)",
+          "id": "lv(tilde)"
+        },
+        {
+          "description": "Lituano",
+          "id": "lt"
+        },
+        {
+          "description": "Lituano (IBM)",
+          "id": "lt(ibm)"
+        },
+        {
+          "description": "Lituano (LEKP)",
+          "id": "lt(lekp)"
+        },
+        {
+          "description": "Lituano (LEKPa)",
+          "id": "lt(lekpa)"
+        },
+        {
+          "description": "Lituano (Ratise)",
+          "id": "lt(ratise)"
+        },
+        {
+          "description": "Lituano (EEUU)",
+          "id": "lt(us)"
+        },
+        {
+          "description": "Lituano (estándar)",
+          "id": "lt(std)"
+        },
+        {
+          "description": "Bajo sorabo",
+          "id": "de(dsb)"
+        },
+        {
+          "description": "Bajo sorabo (QWERTZ)",
+          "id": "de(dsb_qwertz)"
+        },
+        {
+          "description": "Maltés",
+          "id": "mt"
+        },
+        {
+          "description": "Maltés (distribución británica invalidada por AltGr)",
+          "id": "mt(alt-gb)"
+        },
+        {
+          "description": "Maltés (EEUU)",
+          "id": "mt(us)"
+        },
+        {
+          "description": "Maltés (distribución EEUU invalidada por AltGr)",
+          "id": "mt(alt-us)"
+        },
+        {
+          "description": "Maorí",
+          "id": "nz(mao)"
+        },
+        {
+          "description": "Mara",
+          "id": "in(mara)"
+        },
+        {
+          "description": "Mara",
+          "id": "mm(mara)"
+        },
+        {
+          "description": "Mmuock",
+          "id": "cm(mmuock)"
+        },
+        {
+          "description": "Moldavo",
+          "id": "md"
+        },
+        {
+          "description": "Mon",
+          "id": "mm(mnw)"
+        },
+        {
+          "description": "Montenegrino",
+          "id": "me"
+        },
+        {
+          "description": "Montenegrino (latino QWERTY)",
+          "id": "me(latinyz)"
+        },
+        {
+          "description": "Montenegrino (latino Unicode)",
+          "id": "me(latinunicode)"
+        },
+        {
+          "description": "Montenegrino (latino Unicode, QWERTY)",
+          "id": "me(latinunicodeyz)"
+        },
+        {
+          "description": "Montenegrino (latino, con guillemets)",
+          "id": "me(latinalternatequotes)"
+        },
+        {
+          "description": "Lapón del norte (Finlandia)",
+          "id": "fi(smi)"
+        },
+        {
+          "description": "Lapón del norte (Noruega)",
+          "id": "no(smi)"
+        },
+        {
+          "description": "Lapón del norte (Noruego, sin teclas muertas)",
+          "id": "no(smi_nodeadkeys)"
+        },
+        {
+          "description": "Lapón del norte (Suecia)",
+          "id": "se(smi)"
+        },
+        {
+          "description": "Noruego",
+          "id": "no"
+        },
+        {
+          "description": "Noruego (Colemak)",
+          "id": "no(colemak)"
+        },
+        {
+          "description": "Noruego (Colemak-DH Ancho)",
+          "id": "no(colemak_dh_wide)"
+        },
+        {
+          "description": "Noruego (Colemak-DH)",
+          "id": "no(colemak_dh)"
+        },
+        {
+          "description": "Noruego (Dvorak)",
+          "id": "no(dvorak)"
+        },
+        {
+          "description": "Noruego (Macintosh)",
+          "id": "no(mac)"
+        },
+        {
+          "description": "Noruego (Macintosh, sin teclas muertas)",
+          "id": "no(mac_nodeadkeys)"
+        },
+        {
+          "description": "Noruego (teclas Windows)",
+          "id": "no(winkeys)"
+        },
+        {
+          "description": "Noruego (sin teclas muertas)",
+          "id": "no(nodeadkeys)"
+        },
+        {
+          "description": "Occitano",
+          "id": "fr(oci)"
+        },
+        {
+          "description": "Ogam (IS434)",
+          "id": "ie(ogam_is434)"
+        },
+        {
+          "description": "Polaco",
+          "id": "pl"
+        },
+        {
+          "description": "Polaco (teclado británico)",
+          "id": "gb(pl)"
+        },
+        {
+          "description": "Polaco (Dvorak)",
+          "id": "pl(dvorak)"
+        },
+        {
+          "description": "Polaco (Dvorak, comillas polacas en la tecla 1)",
+          "id": "pl(dvorak_altquotes)"
+        },
+        {
+          "description": "Polaco (Dvorak, comillas polacas en la tecla de comillas)",
+          "id": "pl(dvorak_quotes)"
+        },
+        {
+          "description": "Polaco (QWERTZ)",
+          "id": "pl(qwertz)"
+        },
+        {
+          "description": "Polaco (arcaico)",
+          "id": "pl(legacy)"
+        },
+        {
+          "description": "Polaco (Dvorak de programador)",
+          "id": "pl(dvp)"
+        },
+        {
+          "description": "Portugués",
+          "id": "pt"
+        },
+        {
+          "description": "Portugués (Brasil)",
+          "id": "br"
+        },
+        {
+          "description": "Portugués (Brasil, Dvorak)",
+          "id": "br(dvorak)"
+        },
+        {
+          "description": "Portugués (Brasil, IBM/Lenovo ThinkPad)",
+          "id": "br(thinkpad)"
+        },
+        {
+          "description": "Portuguese (Brazil, IBM/Lenovo ThinkPad, no dead keys)",
+          "id": "br(thinkpad_nodeadkeys)"
+        },
+        {
+          "description": "Portugués (Brasil, Nativo para teclados de EE. UU.)",
+          "id": "br(nativo-us)"
+        },
+        {
+          "description": "Portugués (Brasil, Nativo)",
+          "id": "br(nativo)"
+        },
+        {
+          "description": "Portugués (Brasil, sin teclas muertas)",
+          "id": "br(nodeadkeys)"
+        },
+        {
+          "description": "Portugués (Macintosh)",
+          "id": "pt(mac)"
+        },
+        {
+          "description": "Portugués (Macintosh, sin teclas muertas)",
+          "id": "pt(mac_nodeadkeys)"
+        },
+        {
+          "description": "Portugués (Nativo para teclados de EE. UU.)",
+          "id": "pt(nativo-us)"
+        },
+        {
+          "description": "Portugués (Nativo)",
+          "id": "pt(nativo)"
+        },
+        {
+          "description": "Portugués (sin teclas muertas)",
+          "id": "pt(nodeadkeys)"
+        },
+        {
+          "description": "Rumano",
+          "id": "ro"
+        },
+        {
+          "description": "Rumano (Alemania)",
+          "id": "de(ro)"
+        },
+        {
+          "description": "Rumano (Alemania, sin teclas muertas)",
+          "id": "de(ro_nodeadkeys)"
+        },
+        {
+          "description": "Rumano (teclas Windows)",
+          "id": "ro(winkeys)"
+        },
+        {
+          "description": "Rumano (estándar)",
+          "id": "ro(std)"
+        },
+        {
+          "description": "Ruso (Checo, fonético)",
+          "id": "cz(rus)"
+        },
+        {
+          "description": "Ruso (Georgia)",
+          "id": "ge(ru)"
+        },
+        {
+          "description": "Ruso (ingeniaria, EN)",
+          "id": "ru(ruchey_en)"
+        },
+        {
+          "description": "Saisiyat (Taiwán)",
+          "id": "tw(saisiyat)"
+        },
+        {
+          "description": "Samogitio",
+          "id": "lt(sgs)"
+        },
+        {
+          "description": "Gaélico Escosés",
+          "id": "gb(gla)"
+        },
+        {
+          "description": "Serbio (latino)",
+          "id": "rs(latin)"
+        },
+        {
+          "description": "Serbio (latino, QWERTY)",
+          "id": "rs(latinyz)"
+        },
+        {
+          "description": "Serbio (latino Unicode)",
+          "id": "rs(latinunicode)"
+        },
+        {
+          "description": "Serbio (latino Unicode, QWERTY)",
+          "id": "rs(latinunicodeyz)"
+        },
+        {
+          "description": "Serbio (latino, con guillemets)",
+          "id": "rs(latinalternatequotes)"
+        },
+        {
+          "description": "Serbocroata (EE. UU.)",
+          "id": "us(hbs)"
+        },
+        {
+          "description": "Shan",
+          "id": "mm(shn)"
+        },
+        {
+          "description": "Siciliano",
+          "id": "it(scn)"
+        },
+        {
+          "description": "Silesiano",
+          "id": "pl(szl)"
+        },
+        {
+          "description": "Sinhala (EEUU)",
+          "id": "lk(us)"
+        },
+        {
+          "description": "Eslovaco",
+          "id": "sk"
+        },
+        {
+          "description": "Eslovaco (QWERTY)",
+          "id": "sk(qwerty)"
+        },
+        {
+          "description": "Eslovaco (QWERTY, contrabarra extra)",
+          "id": "sk(qwerty_bksl)"
+        },
+        {
+          "description": "Eslovaco (contrabarra extra)",
+          "id": "sk(bksl)"
+        },
+        {
+          "description": "Esloveno",
+          "id": "si"
+        },
+        {
+          "description": "Esloveno (EEUU)",
+          "id": "si(us)"
+        },
+        {
+          "description": "Esloveno (con guillemets)",
+          "id": "si(alternatequotes)"
+        },
+        {
+          "description": "Español",
+          "id": "es"
+        },
+        {
+          "description": "Español (Dvorak)",
+          "id": "es(dvorak)"
+        },
+        {
+          "description": "Español (latinoamericano)",
+          "id": "latam"
+        },
+        {
+          "description": "Español (latinoamericano, Colemak)",
+          "id": "latam(colemak)"
+        },
+        {
+          "description": "Español (latinoamericano, Dvorak)",
+          "id": "latam(dvorak)"
+        },
+        {
+          "description": "Español (latinoamericano, incluye tilde muerta)",
+          "id": "latam(deadtilde)"
+        },
+        {
+          "description": "Español (latinoamericano, sin teclas muertas)",
+          "id": "latam(nodeadkeys)"
+        },
+        {
+          "description": "Español (teclas Windows)",
+          "id": "es(winkeys)"
+        },
+        {
+          "description": "Español (tilde muerta)",
+          "id": "es(deadtilde)"
+        },
+        {
+          "description": "Español (sin teclas muertas)",
+          "id": "es(nodeadkeys)"
+        },
+        {
+          "description": "Swahili (Kenia)",
+          "id": "ke"
+        },
+        {
+          "description": "Sueco",
+          "id": "se"
+        },
+        {
+          "description": "Swedish (Colemak)",
+          "id": "se(colemak)"
+        },
+        {
+          "description": "Sueco (Dvorak)",
+          "id": "se(dvorak)"
+        },
+        {
+          "description": "Sueco (Dvorak, multilenguaje)",
+          "id": "se(us_dvorak)"
+        },
+        {
+          "description": "Sueco (Macintosh)",
+          "id": "se(mac)"
+        },
+        {
+          "description": "Sueco (Svdvorak)",
+          "id": "se(svdvorak)"
+        },
+        {
+          "description": "Sueco (EEUU)",
+          "id": "se(us)"
+        },
+        {
+          "description": "Sueco (sin teclas muertas)",
+          "id": "se(nodeadkeys)"
+        },
+        {
+          "description": "Taiwanés",
+          "id": "tw"
+        },
+        {
+          "description": "Taiwanés (autóctono)",
+          "id": "tw(indigenous)"
+        },
+        {
+          "description": "Tarifit",
+          "id": "ma(rif)"
+        },
+        {
+          "description": "Turco",
+          "id": "tr"
+        },
+        {
+          "description": "Turco (Alt-Q)",
+          "id": "tr(alt)"
+        },
+        {
+          "description": "Turco (E)",
+          "id": "tr(e)"
+        },
+        {
+          "description": "Turco (F)",
+          "id": "tr(f)"
+        },
+        {
+          "description": "Turco (Alemania)",
+          "id": "de(tr)"
+        },
+        {
+          "description": "Turco (internacional con teclas muertas)",
+          "id": "tr(intl)"
+        },
+        {
+          "description": "Turkmenistano",
+          "id": "tm"
+        },
+        {
+          "description": "Turkmenistano (Alt-Q)",
+          "id": "tm(alt)"
+        },
+        {
+          "description": "Uzbeco (latino)",
+          "id": "uz(latin)"
+        },
+        {
+          "description": "Vietnamita",
+          "id": "vn"
+        },
+        {
+          "description": "Vietnamita (francés)",
+          "id": "vn(fr)"
+        },
+        {
+          "description": "Vietnamita (EEUU)",
+          "id": "vn(us)"
+        },
+        {
+          "description": "Yoruba",
+          "id": "ng(yoruba)"
+        }
+      ],
+      "locale": "es_ES.UTF-8",
+      "locales": [
+        {
+          "consolefont": "eurlatgr",
+          "id": "bhb_IN.UTF-8",
+          "language": "Bhili",
+          "territory": "India"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hrx_BR.UTF-8",
+          "language": "Hunsrik",
+          "territory": "Brasil"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ltg_LV.UTF-8",
+          "language": "Latgalian",
+          "territory": "Letonia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tcy_IN.UTF-8",
+          "language": "Tulu",
+          "territory": "India"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "aa_DJ.UTF-8",
+          "language": "afar",
+          "territory": "Yibuti"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "af_ZA.UTF-8",
+          "language": "afrikáans",
+          "territory": "Sudáfrica"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sq_AL.UTF-8",
+          "language": "albanés",
+          "territory": "Albania"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_DE.UTF-8",
+          "language": "alemán",
+          "territory": "Alemania"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_AT.UTF-8",
+          "language": "alemán",
+          "territory": "Austria"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_BE.UTF-8",
+          "language": "alemán",
+          "territory": "Bélgica"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_IT.UTF-8",
+          "language": "alemán",
+          "territory": "Italia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_LI.UTF-8",
+          "language": "alemán",
+          "territory": "Liechtenstein"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_LU.UTF-8",
+          "language": "alemán",
+          "territory": "Luxemburgo"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "de_CH.UTF-8",
+          "language": "alemán",
+          "territory": "Suiza"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hsb_DE.UTF-8",
+          "language": "alto sorbio",
+          "territory": "Alemania"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "an_ES.UTF-8",
+          "language": "aragonés",
+          "territory": "España"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ast_ES.UTF-8",
+          "language": "asturiano",
+          "territory": "España"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "be_BY.UTF-8",
+          "language": "bielorruso",
+          "territory": "Bielorrusia"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "bs_BA.UTF-8",
+          "language": "bosnio",
+          "territory": "Bosnia y Herzegovina"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "br_FR.UTF-8",
+          "language": "bretón",
+          "territory": "Francia"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "bg_BG.UTF-8",
+          "language": "búlgaro",
+          "territory": "Bulgaria"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_AD.UTF-8",
+          "language": "catalán",
+          "territory": "Andorra"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_ES.UTF-8",
+          "language": "catalán",
+          "territory": "España"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_FR.UTF-8",
+          "language": "catalán",
+          "territory": "Francia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ca_IT.UTF-8",
+          "language": "catalán",
+          "territory": "Italia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "cs_CZ.UTF-8",
+          "language": "checo",
+          "territory": "Chequia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_CN.UTF-8",
+          "language": "chino",
+          "territory": "China"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_HK.UTF-8",
+          "language": "chino",
+          "territory": "RAE de Hong Kong (China)"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_SG.UTF-8",
+          "language": "chino",
+          "territory": "Singapur"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zh_TW.UTF-8",
+          "language": "chino",
+          "territory": "Taiwán"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ko_KR.UTF-8",
+          "language": "coreano",
+          "territory": "Corea del Sur"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hr_HR.UTF-8",
+          "language": "croata",
+          "territory": "Croacia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "kw_GB.UTF-8",
+          "language": "córnico",
+          "territory": "Reino Unido"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "da_DK.UTF-8",
+          "language": "danés",
+          "territory": "Dinamarca"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sk_SK.UTF-8",
+          "language": "eslovaco",
+          "territory": "Eslovaquia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sl_SI.UTF-8",
+          "language": "esloveno",
+          "territory": "Eslovenia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_AR.UTF-8",
+          "language": "español",
+          "territory": "Argentina"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_BO.UTF-8",
+          "language": "español",
+          "territory": "Bolivia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_CL.UTF-8",
+          "language": "español",
+          "territory": "Chile"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_CO.UTF-8",
+          "language": "español",
+          "territory": "Colombia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_CR.UTF-8",
+          "language": "español",
+          "territory": "Costa Rica"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_EC.UTF-8",
+          "language": "español",
+          "territory": "Ecuador"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_SV.UTF-8",
+          "language": "español",
+          "territory": "El Salvador"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_ES.UTF-8",
+          "language": "español",
+          "territory": "España"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_US.UTF-8",
+          "language": "español",
+          "territory": "Estados Unidos"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_GT.UTF-8",
+          "language": "español",
+          "territory": "Guatemala"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_HN.UTF-8",
+          "language": "español",
+          "territory": "Honduras"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_MX.UTF-8",
+          "language": "español",
+          "territory": "México"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_NI.UTF-8",
+          "language": "español",
+          "territory": "Nicaragua"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PA.UTF-8",
+          "language": "español",
+          "territory": "Panamá"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PY.UTF-8",
+          "language": "español",
+          "territory": "Paraguay"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PE.UTF-8",
+          "language": "español",
+          "territory": "Perú"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_PR.UTF-8",
+          "language": "español",
+          "territory": "Puerto Rico"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_DO.UTF-8",
+          "language": "español",
+          "territory": "República Dominicana"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_UY.UTF-8",
+          "language": "español",
+          "territory": "Uruguay"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "es_VE.UTF-8",
+          "language": "español",
+          "territory": "Venezuela"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "et_EE.UTF-8",
+          "language": "estonio",
+          "territory": "Estonia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "eu_ES.UTF-8",
+          "language": "euskera",
+          "territory": "España"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fo_FO.UTF-8",
+          "language": "feroés",
+          "territory": "Islas Feroe"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fi_FI.UTF-8",
+          "language": "finés",
+          "territory": "Finlandia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_BE.UTF-8",
+          "language": "francés",
+          "territory": "Bélgica"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_CA.UTF-8",
+          "language": "francés",
+          "territory": "Canadá"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_FR.UTF-8",
+          "language": "francés",
+          "territory": "Francia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_LU.UTF-8",
+          "language": "francés",
+          "territory": "Luxemburgo"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "fr_CH.UTF-8",
+          "language": "francés",
+          "territory": "Suiza"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "gl_ES.UTF-8",
+          "language": "gallego",
+          "territory": "España"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "cy_GB.UTF-8",
+          "language": "galés",
+          "territory": "Reino Unido"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "lg_UG.UTF-8",
+          "language": "ganda",
+          "territory": "Uganda"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "gd_GB.UTF-8",
+          "language": "gaélico escocés",
+          "territory": "Reino Unido"
+        },
+        {
+          "consolefont": "LatCyrHebKa-16_GIA",
+          "id": "ka_GE.UTF-8",
+          "language": "georgiano",
+          "territory": "Georgia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "el_CY.UTF-8",
+          "language": "griego",
+          "territory": "Chipre"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "el_GR.UTF-8",
+          "language": "griego",
+          "territory": "Grecia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "kl_GL.UTF-8",
+          "language": "groenlandés",
+          "territory": "Groenlandia"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "he_IL.UTF-8",
+          "language": "hebreo",
+          "territory": "Israel"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "hu_HU.UTF-8",
+          "language": "húngaro",
+          "territory": "Hungría"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "id_ID.UTF-8",
+          "language": "indonesio",
+          "territory": "Indonesia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_AU.UTF-8",
+          "language": "inglés",
+          "territory": "Australia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_BW.UTF-8",
+          "language": "inglés",
+          "territory": "Botsuana"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_CA.UTF-8",
+          "language": "inglés",
+          "territory": "Canadá"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_DK.UTF-8",
+          "language": "inglés",
+          "territory": "Dinamarca"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_US.UTF-8",
+          "language": "inglés",
+          "territory": "Estados Unidos"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_PH.UTF-8",
+          "language": "inglés",
+          "territory": "Filipinas"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_IE.UTF-8",
+          "language": "inglés",
+          "territory": "Irlanda"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_NZ.UTF-8",
+          "language": "inglés",
+          "territory": "Nueva Zelanda"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_HK.UTF-8",
+          "language": "inglés",
+          "territory": "RAE de Hong Kong (China)"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_GB.UTF-8",
+          "language": "inglés",
+          "territory": "Reino Unido"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_SC.UTF-8",
+          "language": "inglés",
+          "territory": "Seychelles"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_SG.UTF-8",
+          "language": "inglés",
+          "territory": "Singapur"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_ZA.UTF-8",
+          "language": "inglés",
+          "territory": "Sudáfrica"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_SE.UTF-8",
+          "language": "inglés",
+          "territory": "Suecia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "en_ZW.UTF-8",
+          "language": "inglés",
+          "territory": "Zimbabue"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ga_IE.UTF-8",
+          "language": "irlandés",
+          "territory": "Irlanda"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "is_IS.UTF-8",
+          "language": "islandés",
+          "territory": "Islandia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "it_IT.UTF-8",
+          "language": "italiano",
+          "territory": "Italia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "it_CH.UTF-8",
+          "language": "italiano",
+          "territory": "Suiza"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ja_JP.UTF-8",
+          "language": "japonés",
+          "territory": "Japón"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "kk_KZ.UTF-8",
+          "language": "kazajo",
+          "territory": "Kazajistán"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ku_TR.UTF-8",
+          "language": "kurmanji",
+          "territory": "Turquía"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "lv_LV.UTF-8",
+          "language": "letón",
+          "territory": "Letonia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "lt_LT.UTF-8",
+          "language": "lituano",
+          "territory": "Lituania"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "mk_MK.UTF-8",
+          "language": "macedonio",
+          "territory": "Macedonia del Norte"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ms_MY.UTF-8",
+          "language": "malayo",
+          "territory": "Malasia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "mg_MG.UTF-8",
+          "language": "malgache",
+          "territory": "Madagascar"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "mt_MT.UTF-8",
+          "language": "maltés",
+          "territory": "Malta"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "gv_GB.UTF-8",
+          "language": "manés",
+          "territory": "Reino Unido"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "mi_NZ.UTF-8",
+          "language": "maorí",
+          "territory": "Nueva Zelanda"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nl_BE.UTF-8",
+          "language": "neerlandés",
+          "territory": "Bélgica"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nl_NL.UTF-8",
+          "language": "neerlandés",
+          "territory": "Países Bajos"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "no_NO.UTF-8",
+          "language": "noruego",
+          "territory": "Noruega"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nb_NO.UTF-8",
+          "language": "noruego bokmal",
+          "territory": "Noruega"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "nn_NO.UTF-8",
+          "language": "noruego nynorsk",
+          "territory": "Noruega"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "oc_FR.UTF-8",
+          "language": "occitano",
+          "territory": "Francia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "om_KE.UTF-8",
+          "language": "oromo",
+          "territory": "Kenia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "pl_PL.UTF-8",
+          "language": "polaco",
+          "territory": "Polonia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "pt_BR.UTF-8",
+          "language": "portugués",
+          "territory": "Brasil"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "pt_PT.UTF-8",
+          "language": "portugués",
+          "territory": "Portugal"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "ro_RO.UTF-8",
+          "language": "rumano",
+          "territory": "Rumanía"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ru_RU.UTF-8",
+          "language": "ruso",
+          "territory": "Rusia"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ru_UA.UTF-8",
+          "language": "ruso",
+          "territory": "Ucrania"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "so_KE.UTF-8",
+          "language": "somalí",
+          "territory": "Kenia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "so_SO.UTF-8",
+          "language": "somalí",
+          "territory": "Somalia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "so_DJ.UTF-8",
+          "language": "somalí",
+          "territory": "Yibuti"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "st_ZA.UTF-8",
+          "language": "sotho meridional",
+          "territory": "Sudáfrica"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sv_FI.UTF-8",
+          "language": "sueco",
+          "territory": "Finlandia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "sv_SE.UTF-8",
+          "language": "sueco",
+          "territory": "Suecia"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tl_PH.UTF-8",
+          "language": "tagalo",
+          "territory": "Filipinas"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "th_TH.UTF-8",
+          "language": "tailandés",
+          "territory": "Tailandia"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "tg_TJ.UTF-8",
+          "language": "tayiko",
+          "territory": "Tayikistán"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tr_CY.UTF-8",
+          "language": "turco",
+          "territory": "Chipre"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "tr_TR.UTF-8",
+          "language": "turco",
+          "territory": "Turquía"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "uk_UA.UTF-8",
+          "language": "ucraniano",
+          "territory": "Ucrania"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "uz_UZ.UTF-8",
+          "language": "uzbeko",
+          "territory": "Uzbekistán"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "wa_BE.UTF-8",
+          "language": "valón",
+          "territory": "Bélgica"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "xh_ZA.UTF-8",
+          "language": "xhosa",
+          "territory": "Sudáfrica"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "yi_US.UTF-8",
+          "language": "yidis",
+          "territory": "Estados Unidos"
+        },
+        {
+          "consolefont": "eurlatgr",
+          "id": "zu_ZA.UTF-8",
+          "language": "zulú",
+          "territory": "Sudáfrica"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_SA.UTF-8",
+          "language": "árabe",
+          "territory": "Arabia Saudí"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_DZ.UTF-8",
+          "language": "árabe",
+          "territory": "Argelia"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_BH.UTF-8",
+          "language": "árabe",
+          "territory": "Baréin"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_QA.UTF-8",
+          "language": "árabe",
+          "territory": "Catar"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_EG.UTF-8",
+          "language": "árabe",
+          "territory": "Egipto"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_AE.UTF-8",
+          "language": "árabe",
+          "territory": "Emiratos Árabes Unidos"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_IQ.UTF-8",
+          "language": "árabe",
+          "territory": "Irak"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_JO.UTF-8",
+          "language": "árabe",
+          "territory": "Jordania"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_KW.UTF-8",
+          "language": "árabe",
+          "territory": "Kuwait"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_LY.UTF-8",
+          "language": "árabe",
+          "territory": "Libia"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_LB.UTF-8",
+          "language": "árabe",
+          "territory": "Líbano"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_MA.UTF-8",
+          "language": "árabe",
+          "territory": "Marruecos"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_OM.UTF-8",
+          "language": "árabe",
+          "territory": "Omán"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_SY.UTF-8",
+          "language": "árabe",
+          "territory": "Siria"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_SD.UTF-8",
+          "language": "árabe",
+          "territory": "Sudán"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_TN.UTF-8",
+          "language": "árabe",
+          "territory": "Túnez"
+        },
+        {
+          "consolefont": "latarcyrheb-sun16",
+          "id": "ar_YE.UTF-8",
+          "language": "árabe",
+          "territory": "Yemen"
+        }
+      ],
+      "timezone": "Europe/Berlin",
+      "timezones": [
+        {
+          "country": "Estados Unidos",
+          "id": "America/Adak",
+          "parts": [
+            "América",
+            "Adak"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Anchorage",
+          "parts": [
+            "América",
+            "Anchorage"
+          ]
+        },
+        {
+          "country": "Anguila",
+          "id": "America/Anguilla",
+          "parts": [
+            "América",
+            "Anguila"
+          ]
+        },
+        {
+          "country": "Antigua y Barbuda",
+          "id": "America/Antigua",
+          "parts": [
+            "América",
+            "Antigua"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Araguaina",
+          "parts": [
+            "América",
+            "Araguaína"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/Buenos_Aires",
+          "parts": [
+            "América",
+            "Argentina",
+            "Buenos Aires"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/Catamarca",
+          "parts": [
+            "América",
+            "Argentina",
+            "Catamarca"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/Cordoba",
+          "parts": [
+            "América",
+            "Argentina",
+            "Córdoba"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/Jujuy",
+          "parts": [
+            "América",
+            "Argentina",
+            "Jujuy"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/La_Rioja",
+          "parts": [
+            "América",
+            "Argentina",
+            "La Rioja"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/Mendoza",
+          "parts": [
+            "América",
+            "Argentina",
+            "Mendoza"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/Rio_Gallegos",
+          "parts": [
+            "América",
+            "Argentina",
+            "Río Gallegos"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/Salta",
+          "parts": [
+            "América",
+            "Argentina",
+            "Salta"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/San_Juan",
+          "parts": [
+            "América",
+            "Argentina",
+            "San Juan"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/San_Luis",
+          "parts": [
+            "América",
+            "Argentina",
+            "San Luis"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/Tucuman",
+          "parts": [
+            "América",
+            "Argentina",
+            "Tucumán"
+          ]
+        },
+        {
+          "country": "Argentina",
+          "id": "America/Argentina/Ushuaia",
+          "parts": [
+            "América",
+            "Argentina",
+            "Ushuaia"
+          ]
+        },
+        {
+          "country": "Aruba",
+          "id": "America/Aruba",
+          "parts": [
+            "América",
+            "Aruba"
+          ]
+        },
+        {
+          "country": "Paraguay",
+          "id": "America/Asuncion",
+          "parts": [
+            "América",
+            "Asunción"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Atikokan",
+          "parts": [
+            "América",
+            "Atikokan"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Bahia",
+          "parts": [
+            "América",
+            "Bahía"
+          ]
+        },
+        {
+          "country": "México",
+          "id": "America/Bahia_Banderas",
+          "parts": [
+            "América",
+            "Bahía de Banderas"
+          ]
+        },
+        {
+          "country": "Barbados",
+          "id": "America/Barbados",
+          "parts": [
+            "América",
+            "Barbados"
+          ]
+        },
+        {
+          "country": "Belice",
+          "id": "America/Belize",
+          "parts": [
+            "América",
+            "Belice"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Belem",
+          "parts": [
+            "América",
+            "Belén"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Blanc-Sablon",
+          "parts": [
+            "América",
+            "Blanc-Sablon"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Boa_Vista",
+          "parts": [
+            "América",
+            "Boa Vista"
+          ]
+        },
+        {
+          "country": "Colombia",
+          "id": "America/Bogota",
+          "parts": [
+            "América",
+            "Bogotá"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Boise",
+          "parts": [
+            "América",
+            "Boise"
+          ]
+        },
+        {
+          "country": "Islas Caimán",
+          "id": "America/Cayman",
+          "parts": [
+            "América",
+            "Caimán"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Cambridge_Bay",
+          "parts": [
+            "América",
+            "Cambridge Bay"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Campo_Grande",
+          "parts": [
+            "América",
+            "Campo Grande"
+          ]
+        },
+        {
+          "country": "México",
+          "id": "America/Cancun",
+          "parts": [
+            "América",
+            "Cancún"
+          ]
+        },
+        {
+          "country": "Venezuela",
+          "id": "America/Caracas",
+          "parts": [
+            "América",
+            "Caracas"
+          ]
+        },
+        {
+          "country": "Guayana Francesa",
+          "id": "America/Cayenne",
+          "parts": [
+            "América",
+            "Cayena"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Chicago",
+          "parts": [
+            "América",
+            "Chicago"
+          ]
+        },
+        {
+          "country": "México",
+          "id": "America/Chihuahua",
+          "parts": [
+            "América",
+            "Chihuahua"
+          ]
+        },
+        {
+          "country": "México",
+          "id": "America/Mexico_City",
+          "parts": [
+            "América",
+            "Ciudad de México"
+          ]
+        },
+        {
+          "country": "Costa Rica",
+          "id": "America/Costa_Rica",
+          "parts": [
+            "América",
+            "Costa Rica"
+          ]
+        },
+        {
+          "country": "Chile",
+          "id": "America/Coyhaique",
+          "parts": [
+            "América",
+            "Coyhaique"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Creston",
+          "parts": [
+            "América",
+            "Creston"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Cuiaba",
+          "parts": [
+            "América",
+            "Cuiabá"
+          ]
+        },
+        {
+          "country": "Curazao",
+          "id": "America/Curacao",
+          "parts": [
+            "América",
+            "Curazao"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/North_Dakota/Beulah",
+          "parts": [
+            "América",
+            "Dakota del Norte",
+            "Beulah"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/North_Dakota/Center",
+          "parts": [
+            "América",
+            "Dakota del Norte",
+            "Centro"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/North_Dakota/New_Salem",
+          "parts": [
+            "América",
+            "Dakota del Norte",
+            "New Salem"
+          ]
+        },
+        {
+          "country": "Groenlandia",
+          "id": "America/Danmarkshavn",
+          "parts": [
+            "América",
+            "Danmarkshavn"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Dawson",
+          "parts": [
+            "América",
+            "Dawson"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Dawson_Creek",
+          "parts": [
+            "América",
+            "Dawson Creek"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Denver",
+          "parts": [
+            "América",
+            "Denver"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Detroit",
+          "parts": [
+            "América",
+            "Detroit"
+          ]
+        },
+        {
+          "country": "Dominica",
+          "id": "America/Dominica",
+          "parts": [
+            "América",
+            "Dominica"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Edmonton",
+          "parts": [
+            "América",
+            "Edmonton"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Eirunepe",
+          "parts": [
+            "América",
+            "Eirunepé"
+          ]
+        },
+        {
+          "country": "El Salvador",
+          "id": "America/El_Salvador",
+          "parts": [
+            "América",
+            "El Salvador"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Fortaleza",
+          "parts": [
+            "América",
+            "Fortaleza"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Glace_Bay",
+          "parts": [
+            "América",
+            "Glace Bay"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Goose_Bay",
+          "parts": [
+            "América",
+            "Goose Bay"
+          ]
+        },
+        {
+          "country": "Islas Turcas y Caicos",
+          "id": "America/Grand_Turk",
+          "parts": [
+            "América",
+            "Gran Turca"
+          ]
+        },
+        {
+          "country": "Granada",
+          "id": "America/Grenada",
+          "parts": [
+            "América",
+            "Granada"
+          ]
+        },
+        {
+          "country": "Guadalupe",
+          "id": "America/Guadeloupe",
+          "parts": [
+            "América",
+            "Guadalupe"
+          ]
+        },
+        {
+          "country": "Guatemala",
+          "id": "America/Guatemala",
+          "parts": [
+            "América",
+            "Guatemala"
+          ]
+        },
+        {
+          "country": "Ecuador",
+          "id": "America/Guayaquil",
+          "parts": [
+            "América",
+            "Guayaquil"
+          ]
+        },
+        {
+          "country": "Guyana",
+          "id": "America/Guyana",
+          "parts": [
+            "América",
+            "Guyana"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Halifax",
+          "parts": [
+            "América",
+            "Halifax"
+          ]
+        },
+        {
+          "country": "México",
+          "id": "America/Hermosillo",
+          "parts": [
+            "América",
+            "Hermosillo"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Indiana/Indianapolis",
+          "parts": [
+            "América",
+            "Indiana",
+            "Indianápolis"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Indiana/Knox",
+          "parts": [
+            "América",
+            "Indiana",
+            "Knox"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Indiana/Marengo",
+          "parts": [
+            "América",
+            "Indiana",
+            "Marengo"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Indiana/Petersburg",
+          "parts": [
+            "América",
+            "Indiana",
+            "Petersburg"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Indiana/Tell_City",
+          "parts": [
+            "América",
+            "Indiana",
+            "Tell City"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Indiana/Vevay",
+          "parts": [
+            "América",
+            "Indiana",
+            "Vevay"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Indiana/Vincennes",
+          "parts": [
+            "América",
+            "Indiana",
+            "Vincennes"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Indiana/Winamac",
+          "parts": [
+            "América",
+            "Indiana",
+            "Winamac"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Inuvik",
+          "parts": [
+            "América",
+            "Inuvik"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Iqaluit",
+          "parts": [
+            "América",
+            "Iqaluit"
+          ]
+        },
+        {
+          "country": "Groenlandia",
+          "id": "America/Scoresbysund",
+          "parts": [
+            "América",
+            "Ittoqqortoormiit"
+          ]
+        },
+        {
+          "country": "Jamaica",
+          "id": "America/Jamaica",
+          "parts": [
+            "América",
+            "Jamaica"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Juneau",
+          "parts": [
+            "América",
+            "Juneau"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Kentucky/Louisville",
+          "parts": [
+            "América",
+            "Kentucky",
+            "Louisville"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Kentucky/Monticello",
+          "parts": [
+            "América",
+            "Kentucky",
+            "Monticello"
+          ]
+        },
+        {
+          "country": "Caribe neerlandés",
+          "id": "America/Kralendijk",
+          "parts": [
+            "América",
+            "Kralendijk"
+          ]
+        },
+        {
+          "country": "Cuba",
+          "id": "America/Havana",
+          "parts": [
+            "América",
+            "La Habana"
+          ]
+        },
+        {
+          "country": "Bolivia",
+          "id": "America/La_Paz",
+          "parts": [
+            "América",
+            "La Paz"
+          ]
+        },
+        {
+          "country": "Perú",
+          "id": "America/Lima",
+          "parts": [
+            "América",
+            "Lima"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Los_Angeles",
+          "parts": [
+            "América",
+            "Los Ángeles"
+          ]
+        },
+        {
+          "country": "Sint Maarten",
+          "id": "America/Lower_Princes",
+          "parts": [
+            "América",
+            "Lower Prince’s Quarter"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Maceio",
+          "parts": [
+            "América",
+            "Maceió"
+          ]
+        },
+        {
+          "country": "Nicaragua",
+          "id": "America/Managua",
+          "parts": [
+            "América",
+            "Managua"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Manaus",
+          "parts": [
+            "América",
+            "Manaos"
+          ]
+        },
+        {
+          "country": "San Martín",
+          "id": "America/Marigot",
+          "parts": [
+            "América",
+            "Marigot"
+          ]
+        },
+        {
+          "country": "Martinica",
+          "id": "America/Martinique",
+          "parts": [
+            "América",
+            "Martinica"
+          ]
+        },
+        {
+          "country": "México",
+          "id": "America/Matamoros",
+          "parts": [
+            "América",
+            "Matamoros"
+          ]
+        },
+        {
+          "country": "México",
+          "id": "America/Mazatlan",
+          "parts": [
+            "América",
+            "Mazatlán"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Menominee",
+          "parts": [
+            "América",
+            "Menominee"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Metlakatla",
+          "parts": [
+            "América",
+            "Metlakatla"
+          ]
+        },
+        {
+          "country": "San Pedro y Miquelón",
+          "id": "America/Miquelon",
+          "parts": [
+            "América",
+            "Miquelón"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Moncton",
+          "parts": [
+            "América",
+            "Moncton"
+          ]
+        },
+        {
+          "country": "México",
+          "id": "America/Monterrey",
+          "parts": [
+            "América",
+            "Monterrey"
+          ]
+        },
+        {
+          "country": "Uruguay",
+          "id": "America/Montevideo",
+          "parts": [
+            "América",
+            "Montevideo"
+          ]
+        },
+        {
+          "country": "Montserrat",
+          "id": "America/Montserrat",
+          "parts": [
+            "América",
+            "Montserrat"
+          ]
+        },
+        {
+          "country": "México",
+          "id": "America/Merida",
+          "parts": [
+            "América",
+            "Mérida"
+          ]
+        },
+        {
+          "country": "Bahamas",
+          "id": "America/Nassau",
+          "parts": [
+            "América",
+            "Nassau"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Nome",
+          "parts": [
+            "América",
+            "Nome"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Noronha",
+          "parts": [
+            "América",
+            "Noronha"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/New_York",
+          "parts": [
+            "América",
+            "Nueva York"
+          ]
+        },
+        {
+          "country": "México",
+          "id": "America/Ojinaga",
+          "parts": [
+            "América",
+            "Ojinaga"
+          ]
+        },
+        {
+          "country": "Panamá",
+          "id": "America/Panama",
+          "parts": [
+            "América",
+            "Panamá"
+          ]
+        },
+        {
+          "country": "Surinam",
+          "id": "America/Paramaribo",
+          "parts": [
+            "América",
+            "Paramaribo"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Phoenix",
+          "parts": [
+            "América",
+            "Phoenix"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Porto_Velho",
+          "parts": [
+            "América",
+            "Porto Velho"
+          ]
+        },
+        {
+          "country": "Trinidad y Tobago",
+          "id": "America/Port_of_Spain",
+          "parts": [
+            "América",
+            "Puerto España"
+          ]
+        },
+        {
+          "country": "Haití",
+          "id": "America/Port-au-Prince",
+          "parts": [
+            "América",
+            "Puerto Príncipe"
+          ]
+        },
+        {
+          "country": "Puerto Rico",
+          "id": "America/Puerto_Rico",
+          "parts": [
+            "América",
+            "Puerto Rico"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Rankin_Inlet",
+          "parts": [
+            "América",
+            "Rankin Inlet"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Recife",
+          "parts": [
+            "América",
+            "Recife"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Regina",
+          "parts": [
+            "América",
+            "Regina"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Resolute",
+          "parts": [
+            "América",
+            "Resolute"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Rio_Branco",
+          "parts": [
+            "América",
+            "Río Branco"
+          ]
+        },
+        {
+          "country": "San Bartolomé",
+          "id": "America/St_Barthelemy",
+          "parts": [
+            "América",
+            "San Bartolomé"
+          ]
+        },
+        {
+          "country": "San Cristóbal y Nieves",
+          "id": "America/St_Kitts",
+          "parts": [
+            "América",
+            "San Cristóbal"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/St_Johns",
+          "parts": [
+            "América",
+            "San Juan de Terranova"
+          ]
+        },
+        {
+          "country": "San Vicente y las Granadinas",
+          "id": "America/St_Vincent",
+          "parts": [
+            "América",
+            "San Vicente"
+          ]
+        },
+        {
+          "country": "Santa Lucía",
+          "id": "America/St_Lucia",
+          "parts": [
+            "América",
+            "Santa Lucía"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Santarem",
+          "parts": [
+            "América",
+            "Santarém"
+          ]
+        },
+        {
+          "country": "Chile",
+          "id": "America/Santiago",
+          "parts": [
+            "América",
+            "Santiago de Chile"
+          ]
+        },
+        {
+          "country": "República Dominicana",
+          "id": "America/Santo_Domingo",
+          "parts": [
+            "América",
+            "Santo Domingo"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Sitka",
+          "parts": [
+            "América",
+            "Sitka"
+          ]
+        },
+        {
+          "country": "Islas Vírgenes de EE. UU.",
+          "id": "America/St_Thomas",
+          "parts": [
+            "América",
+            "St. Thomas"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Swift_Current",
+          "parts": [
+            "América",
+            "Swift Current"
+          ]
+        },
+        {
+          "country": "Brasil",
+          "id": "America/Sao_Paulo",
+          "parts": [
+            "América",
+            "São Paulo"
+          ]
+        },
+        {
+          "country": "Honduras",
+          "id": "America/Tegucigalpa",
+          "parts": [
+            "América",
+            "Tegucigalpa"
+          ]
+        },
+        {
+          "country": "Groenlandia",
+          "id": "America/Thule",
+          "parts": [
+            "América",
+            "Thule"
+          ]
+        },
+        {
+          "country": "México",
+          "id": "America/Tijuana",
+          "parts": [
+            "América",
+            "Tijuana"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Toronto",
+          "parts": [
+            "América",
+            "Toronto"
+          ]
+        },
+        {
+          "country": "Islas Vírgenes Británicas",
+          "id": "America/Tortola",
+          "parts": [
+            "América",
+            "Tórtola"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Vancouver",
+          "parts": [
+            "América",
+            "Vancouver"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Whitehorse",
+          "parts": [
+            "América",
+            "Whitehorse"
+          ]
+        },
+        {
+          "country": "Canadá",
+          "id": "America/Winnipeg",
+          "parts": [
+            "América",
+            "Winnipeg"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "America/Yakutat",
+          "parts": [
+            "América",
+            "Yakutat"
+          ]
+        },
+        {
+          "country": "Antártida",
+          "id": "Antarctica/Casey",
+          "parts": [
+            "Antártida",
+            "Casey"
+          ]
+        },
+        {
+          "country": "Antártida",
+          "id": "Antarctica/Davis",
+          "parts": [
+            "Antártida",
+            "Davis"
+          ]
+        },
+        {
+          "country": "Antártida",
+          "id": "Antarctica/DumontDUrville",
+          "parts": [
+            "Antártida",
+            "Dumont d’Urville"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Antarctica/Macquarie",
+          "parts": [
+            "Antártida",
+            "Macquarie"
+          ]
+        },
+        {
+          "country": "Antártida",
+          "id": "Antarctica/Mawson",
+          "parts": [
+            "Antártida",
+            "Mawson"
+          ]
+        },
+        {
+          "country": "Antártida",
+          "id": "Antarctica/McMurdo",
+          "parts": [
+            "Antártida",
+            "McMurdo"
+          ]
+        },
+        {
+          "country": "Antártida",
+          "id": "Antarctica/Palmer",
+          "parts": [
+            "Antártida",
+            "Palmer"
+          ]
+        },
+        {
+          "id": "Antarctica/South_Pole",
+          "parts": [
+            "Antártida",
+            "Polo Sur"
+          ]
+        },
+        {
+          "country": "Antártida",
+          "id": "Antarctica/Rothera",
+          "parts": [
+            "Antártida",
+            "Rothera"
+          ]
+        },
+        {
+          "country": "Antártida",
+          "id": "Antarctica/Syowa",
+          "parts": [
+            "Antártida",
+            "Syowa"
+          ]
+        },
+        {
+          "country": "Antártida",
+          "id": "Antarctica/Vostok",
+          "parts": [
+            "Antártida",
+            "Vostok"
+          ]
+        },
+        {
+          "country": "Yemen",
+          "id": "Asia/Aden",
+          "parts": [
+            "Asia",
+            "Adén"
+          ]
+        },
+        {
+          "country": "Kazajistán",
+          "id": "Asia/Aqtau",
+          "parts": [
+            "Asia",
+            "Aktau"
+          ]
+        },
+        {
+          "country": "Kazajistán",
+          "id": "Asia/Aqtobe",
+          "parts": [
+            "Asia",
+            "Aktobe"
+          ]
+        },
+        {
+          "country": "Kazajistán",
+          "id": "Asia/Almaty",
+          "parts": [
+            "Asia",
+            "Almaty"
+          ]
+        },
+        {
+          "country": "Jordania",
+          "id": "Asia/Amman",
+          "parts": [
+            "Asia",
+            "Ammán"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Anadyr",
+          "parts": [
+            "Asia",
+            "Anádyr"
+          ]
+        },
+        {
+          "country": "Turkmenistán",
+          "id": "Asia/Ashgabat",
+          "parts": [
+            "Asia",
+            "Asjabad"
+          ]
+        },
+        {
+          "country": "Irak",
+          "id": "Asia/Baghdad",
+          "parts": [
+            "Asia",
+            "Bagdad"
+          ]
+        },
+        {
+          "country": "Azerbaiyán",
+          "id": "Asia/Baku",
+          "parts": [
+            "Asia",
+            "Bakú"
+          ]
+        },
+        {
+          "country": "Tailandia",
+          "id": "Asia/Bangkok",
+          "parts": [
+            "Asia",
+            "Bangkok"
+          ]
+        },
+        {
+          "country": "Baréin",
+          "id": "Asia/Bahrain",
+          "parts": [
+            "Asia",
+            "Baréin"
+          ]
+        },
+        {
+          "country": "Líbano",
+          "id": "Asia/Beirut",
+          "parts": [
+            "Asia",
+            "Beirut"
+          ]
+        },
+        {
+          "country": "Kirguistán",
+          "id": "Asia/Bishkek",
+          "parts": [
+            "Asia",
+            "Bishkek"
+          ]
+        },
+        {
+          "country": "Brunéi",
+          "id": "Asia/Brunei",
+          "parts": [
+            "Asia",
+            "Brunéi"
+          ]
+        },
+        {
+          "country": "India",
+          "id": "Asia/Kolkata",
+          "parts": [
+            "Asia",
+            "Calcuta"
+          ]
+        },
+        {
+          "country": "Catar",
+          "id": "Asia/Qatar",
+          "parts": [
+            "Asia",
+            "Catar"
+          ]
+        },
+        {
+          "country": "Vietnam",
+          "id": "Asia/Ho_Chi_Minh",
+          "parts": [
+            "Asia",
+            "Ciudad Ho Chi Minh"
+          ]
+        },
+        {
+          "country": "Sri Lanka",
+          "id": "Asia/Colombo",
+          "parts": [
+            "Asia",
+            "Colombo"
+          ]
+        },
+        {
+          "country": "Bangladés",
+          "id": "Asia/Dhaka",
+          "parts": [
+            "Asia",
+            "Daca"
+          ]
+        },
+        {
+          "country": "Siria",
+          "id": "Asia/Damascus",
+          "parts": [
+            "Asia",
+            "Damasco"
+          ]
+        },
+        {
+          "country": "Timor-Leste",
+          "id": "Asia/Dili",
+          "parts": [
+            "Asia",
+            "Dili"
+          ]
+        },
+        {
+          "country": "Emiratos Árabes Unidos",
+          "id": "Asia/Dubai",
+          "parts": [
+            "Asia",
+            "Dubái"
+          ]
+        },
+        {
+          "country": "Tayikistán",
+          "id": "Asia/Dushanbe",
+          "parts": [
+            "Asia",
+            "Dusambé"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Yekaterinburg",
+          "parts": [
+            "Asia",
+            "Ekaterimburgo"
+          ]
+        },
+        {
+          "country": "Armenia",
+          "id": "Asia/Yerevan",
+          "parts": [
+            "Asia",
+            "Ereván"
+          ]
+        },
+        {
+          "country": "Territorios Palestinos",
+          "id": "Asia/Gaza",
+          "parts": [
+            "Asia",
+            "Gaza"
+          ]
+        },
+        {
+          "country": "Territorios Palestinos",
+          "id": "Asia/Hebron",
+          "parts": [
+            "Asia",
+            "Hebrón"
+          ]
+        },
+        {
+          "country": "RAE de Hong Kong (China)",
+          "id": "Asia/Hong_Kong",
+          "parts": [
+            "Asia",
+            "Hong Kong"
+          ]
+        },
+        {
+          "country": "Mongolia",
+          "id": "Asia/Hovd",
+          "parts": [
+            "Asia",
+            "Hovd"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Irkutsk",
+          "parts": [
+            "Asia",
+            "Irkutsk"
+          ]
+        },
+        {
+          "country": "Indonesia",
+          "id": "Asia/Jayapura",
+          "parts": [
+            "Asia",
+            "Jayapura"
+          ]
+        },
+        {
+          "country": "Israel",
+          "id": "Asia/Jerusalem",
+          "parts": [
+            "Asia",
+            "Jerusalén"
+          ]
+        },
+        {
+          "country": "Afganistán",
+          "id": "Asia/Kabul",
+          "parts": [
+            "Asia",
+            "Kabul"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Kamchatka",
+          "parts": [
+            "Asia",
+            "Kamchatka"
+          ]
+        },
+        {
+          "country": "Pakistán",
+          "id": "Asia/Karachi",
+          "parts": [
+            "Asia",
+            "Karachi"
+          ]
+        },
+        {
+          "country": "Nepal",
+          "id": "Asia/Kathmandu",
+          "parts": [
+            "Asia",
+            "Katmandú"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Khandyga",
+          "parts": [
+            "Asia",
+            "Khandiga"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Krasnoyarsk",
+          "parts": [
+            "Asia",
+            "Krasnoyarsk"
+          ]
+        },
+        {
+          "country": "Malasia",
+          "id": "Asia/Kuala_Lumpur",
+          "parts": [
+            "Asia",
+            "Kuala Lumpur"
+          ]
+        },
+        {
+          "country": "Malasia",
+          "id": "Asia/Kuching",
+          "parts": [
+            "Asia",
+            "Kuching"
+          ]
+        },
+        {
+          "country": "Kuwait",
+          "id": "Asia/Kuwait",
+          "parts": [
+            "Asia",
+            "Kuwait"
+          ]
+        },
+        {
+          "country": "Kazajistán",
+          "id": "Asia/Qyzylorda",
+          "parts": [
+            "Asia",
+            "Kyzylorda"
+          ]
+        },
+        {
+          "country": "RAE de Macao (China)",
+          "id": "Asia/Macau",
+          "parts": [
+            "Asia",
+            "Macao"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Magadan",
+          "parts": [
+            "Asia",
+            "Magadán"
+          ]
+        },
+        {
+          "country": "Indonesia",
+          "id": "Asia/Makassar",
+          "parts": [
+            "Asia",
+            "Makasar"
+          ]
+        },
+        {
+          "country": "Filipinas",
+          "id": "Asia/Manila",
+          "parts": [
+            "Asia",
+            "Manila"
+          ]
+        },
+        {
+          "country": "Omán",
+          "id": "Asia/Muscat",
+          "parts": [
+            "Asia",
+            "Mascate"
+          ]
+        },
+        {
+          "country": "Chipre",
+          "id": "Asia/Nicosia",
+          "parts": [
+            "Asia",
+            "Nicosia"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Novokuznetsk",
+          "parts": [
+            "Asia",
+            "Novokuznetsk"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Novosibirsk",
+          "parts": [
+            "Asia",
+            "Novosibirsk"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Omsk",
+          "parts": [
+            "Asia",
+            "Omsk"
+          ]
+        },
+        {
+          "country": "Kazajistán",
+          "id": "Asia/Oral",
+          "parts": [
+            "Asia",
+            "Oral"
+          ]
+        },
+        {
+          "country": "Camboya",
+          "id": "Asia/Phnom_Penh",
+          "parts": [
+            "Asia",
+            "Phnom Penh"
+          ]
+        },
+        {
+          "country": "Indonesia",
+          "id": "Asia/Pontianak",
+          "parts": [
+            "Asia",
+            "Pontianak"
+          ]
+        },
+        {
+          "country": "Corea del Norte",
+          "id": "Asia/Pyongyang",
+          "parts": [
+            "Asia",
+            "Pyongyang"
+          ]
+        },
+        {
+          "country": "Arabia Saudí",
+          "id": "Asia/Riyadh",
+          "parts": [
+            "Asia",
+            "Riad"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Sakhalin",
+          "parts": [
+            "Asia",
+            "Sajalín"
+          ]
+        },
+        {
+          "country": "Uzbekistán",
+          "id": "Asia/Samarkand",
+          "parts": [
+            "Asia",
+            "Samarcanda"
+          ]
+        },
+        {
+          "country": "Corea del Sur",
+          "id": "Asia/Seoul",
+          "parts": [
+            "Asia",
+            "Seúl"
+          ]
+        },
+        {
+          "country": "China",
+          "id": "Asia/Shanghai",
+          "parts": [
+            "Asia",
+            "Shanghái"
+          ]
+        },
+        {
+          "country": "Singapur",
+          "id": "Asia/Singapore",
+          "parts": [
+            "Asia",
+            "Singapur"
+          ]
+        },
+        {
+          "country": "Taiwán",
+          "id": "Asia/Taipei",
+          "parts": [
+            "Asia",
+            "Taipéi"
+          ]
+        },
+        {
+          "country": "Uzbekistán",
+          "id": "Asia/Tashkent",
+          "parts": [
+            "Asia",
+            "Taskent"
+          ]
+        },
+        {
+          "country": "Irán",
+          "id": "Asia/Tehran",
+          "parts": [
+            "Asia",
+            "Teherán"
+          ]
+        },
+        {
+          "country": "Georgia",
+          "id": "Asia/Tbilisi",
+          "parts": [
+            "Asia",
+            "Tiflis"
+          ]
+        },
+        {
+          "country": "Bután",
+          "id": "Asia/Thimphu",
+          "parts": [
+            "Asia",
+            "Timbu"
+          ]
+        },
+        {
+          "country": "Japón",
+          "id": "Asia/Tokyo",
+          "parts": [
+            "Asia",
+            "Tokio"
+          ]
+        },
+        {
+          "country": "Mongolia",
+          "id": "Asia/Ulaanbaatar",
+          "parts": [
+            "Asia",
+            "Ulán Bator"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Ust-Nera",
+          "parts": [
+            "Asia",
+            "Ust-Nera"
+          ]
+        },
+        {
+          "country": "Laos",
+          "id": "Asia/Vientiane",
+          "parts": [
+            "Asia",
+            "Vientián"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Vladivostok",
+          "parts": [
+            "Asia",
+            "Vladivostok"
+          ]
+        },
+        {
+          "country": "Indonesia",
+          "id": "Asia/Jakarta",
+          "parts": [
+            "Asia",
+            "Yakarta"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Asia/Yakutsk",
+          "parts": [
+            "Asia",
+            "Yakutsk"
+          ]
+        },
+        {
+          "country": "Myanmar (Birmania)",
+          "id": "Asia/Rangoon",
+          "parts": [
+            "Asia",
+            "Yangón (Rangún)"
+          ]
+        },
+        {
+          "country": "China",
+          "id": "Asia/Urumqi",
+          "parts": [
+            "Asia",
+            "Ürümqi"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Australia/Adelaide",
+          "parts": [
+            "Australia",
+            "Adelaida"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Australia/Brisbane",
+          "parts": [
+            "Australia",
+            "Brisbane"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Australia/Broken_Hill",
+          "parts": [
+            "Australia",
+            "Broken Hill"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Australia/Darwin",
+          "parts": [
+            "Australia",
+            "Darwin"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Australia/Eucla",
+          "parts": [
+            "Australia",
+            "Eucla"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Australia/Hobart",
+          "parts": [
+            "Australia",
+            "Hobart"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Australia/Lindeman",
+          "parts": [
+            "Australia",
+            "Lindeman"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Australia/Lord_Howe",
+          "parts": [
+            "Australia",
+            "Lord Howe"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Australia/Melbourne",
+          "parts": [
+            "Australia",
+            "Melbourne"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Australia/Perth",
+          "parts": [
+            "Australia",
+            "Perth"
+          ]
+        },
+        {
+          "country": "Australia",
+          "id": "Australia/Sydney",
+          "parts": [
+            "Australia",
+            "Sídney"
+          ]
+        },
+        {
+          "country": "Andorra",
+          "id": "Europe/Andorra",
+          "parts": [
+            "Europa",
+            "Andorra"
+          ]
+        },
+        {
+          "country": "Grecia",
+          "id": "Europe/Athens",
+          "parts": [
+            "Europa",
+            "Atenas"
+          ]
+        },
+        {
+          "country": "Serbia",
+          "id": "Europe/Belgrade",
+          "parts": [
+            "Europa",
+            "Belgrado"
+          ]
+        },
+        {
+          "country": "Alemania",
+          "id": "Europe/Berlin",
+          "parts": [
+            "Europa",
+            "Berlín"
+          ]
+        },
+        {
+          "country": "Eslovaquia",
+          "id": "Europe/Bratislava",
+          "parts": [
+            "Europa",
+            "Bratislava"
+          ]
+        },
+        {
+          "country": "Bélgica",
+          "id": "Europe/Brussels",
+          "parts": [
+            "Europa",
+            "Bruselas"
+          ]
+        },
+        {
+          "country": "Rumanía",
+          "id": "Europe/Bucharest",
+          "parts": [
+            "Europa",
+            "Bucarest"
+          ]
+        },
+        {
+          "country": "Hungría",
+          "id": "Europe/Budapest",
+          "parts": [
+            "Europa",
+            "Budapest"
+          ]
+        },
+        {
+          "country": "Alemania",
+          "id": "Europe/Busingen",
+          "parts": [
+            "Europa",
+            "Busingen"
+          ]
+        },
+        {
+          "country": "Moldavia",
+          "id": "Europe/Chisinau",
+          "parts": [
+            "Europa",
+            "Chisináu"
+          ]
+        },
+        {
+          "country": "Dinamarca",
+          "id": "Europe/Copenhagen",
+          "parts": [
+            "Europa",
+            "Copenhague"
+          ]
+        },
+        {
+          "country": "Irlanda",
+          "id": "Europe/Dublin",
+          "parts": [
+            "Europa",
+            "Dublín"
+          ]
+        },
+        {
+          "country": "Ciudad del Vaticano",
+          "id": "Europe/Vatican",
+          "parts": [
+            "Europa",
+            "El Vaticano"
+          ]
+        },
+        {
+          "country": "Turquía",
+          "id": "Europe/Istanbul",
+          "parts": [
+            "Europa",
+            "Estambul"
+          ]
+        },
+        {
+          "country": "Suecia",
+          "id": "Europe/Stockholm",
+          "parts": [
+            "Europa",
+            "Estocolmo"
+          ]
+        },
+        {
+          "country": "Gibraltar",
+          "id": "Europe/Gibraltar",
+          "parts": [
+            "Europa",
+            "Gibraltar"
+          ]
+        },
+        {
+          "country": "Guernesey",
+          "id": "Europe/Guernsey",
+          "parts": [
+            "Europa",
+            "Guernesey"
+          ]
+        },
+        {
+          "country": "Finlandia",
+          "id": "Europe/Helsinki",
+          "parts": [
+            "Europa",
+            "Helsinki"
+          ]
+        },
+        {
+          "country": "Isla de Man",
+          "id": "Europe/Isle_of_Man",
+          "parts": [
+            "Europa",
+            "Isla de Man"
+          ]
+        },
+        {
+          "country": "Jersey",
+          "id": "Europe/Jersey",
+          "parts": [
+            "Europa",
+            "Jersey"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Europe/Kaliningrad",
+          "parts": [
+            "Europa",
+            "Kaliningrado"
+          ]
+        },
+        {
+          "country": "Ucrania",
+          "id": "Europe/Kiev",
+          "parts": [
+            "Europa",
+            "Kiev"
+          ]
+        },
+        {
+          "country": "Portugal",
+          "id": "Europe/Lisbon",
+          "parts": [
+            "Europa",
+            "Lisboa"
+          ]
+        },
+        {
+          "country": "Eslovenia",
+          "id": "Europe/Ljubljana",
+          "parts": [
+            "Europa",
+            "Liubliana"
+          ]
+        },
+        {
+          "country": "Reino Unido",
+          "id": "Europe/London",
+          "parts": [
+            "Europa",
+            "Londres"
+          ]
+        },
+        {
+          "country": "Luxemburgo",
+          "id": "Europe/Luxembourg",
+          "parts": [
+            "Europa",
+            "Luxemburgo"
+          ]
+        },
+        {
+          "country": "España",
+          "id": "Europe/Madrid",
+          "parts": [
+            "Europa",
+            "Madrid"
+          ]
+        },
+        {
+          "country": "Malta",
+          "id": "Europe/Malta",
+          "parts": [
+            "Europa",
+            "Malta"
+          ]
+        },
+        {
+          "country": "Islas Aland",
+          "id": "Europe/Mariehamn",
+          "parts": [
+            "Europa",
+            "Mariehamn"
+          ]
+        },
+        {
+          "country": "Bielorrusia",
+          "id": "Europe/Minsk",
+          "parts": [
+            "Europa",
+            "Minsk"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Europe/Moscow",
+          "parts": [
+            "Europa",
+            "Moscú"
+          ]
+        },
+        {
+          "country": "Mónaco",
+          "id": "Europe/Monaco",
+          "parts": [
+            "Europa",
+            "Mónaco"
+          ]
+        },
+        {
+          "country": "Noruega",
+          "id": "Europe/Oslo",
+          "parts": [
+            "Europa",
+            "Oslo"
+          ]
+        },
+        {
+          "country": "Francia",
+          "id": "Europe/Paris",
+          "parts": [
+            "Europa",
+            "París"
+          ]
+        },
+        {
+          "country": "Montenegro",
+          "id": "Europe/Podgorica",
+          "parts": [
+            "Europa",
+            "Podgorica"
+          ]
+        },
+        {
+          "country": "Chequia",
+          "id": "Europe/Prague",
+          "parts": [
+            "Europa",
+            "Praga"
+          ]
+        },
+        {
+          "country": "Letonia",
+          "id": "Europe/Riga",
+          "parts": [
+            "Europa",
+            "Riga"
+          ]
+        },
+        {
+          "country": "Italia",
+          "id": "Europe/Rome",
+          "parts": [
+            "Europa",
+            "Roma"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Europe/Samara",
+          "parts": [
+            "Europa",
+            "Samara"
+          ]
+        },
+        {
+          "country": "San Marino",
+          "id": "Europe/San_Marino",
+          "parts": [
+            "Europa",
+            "San Marino"
+          ]
+        },
+        {
+          "country": "Bosnia y Herzegovina",
+          "id": "Europe/Sarajevo",
+          "parts": [
+            "Europa",
+            "Sarajevo"
+          ]
+        },
+        {
+          "country": "Ucrania",
+          "id": "Europe/Simferopol",
+          "parts": [
+            "Europa",
+            "Simferópol"
+          ]
+        },
+        {
+          "country": "Macedonia del Norte",
+          "id": "Europe/Skopje",
+          "parts": [
+            "Europa",
+            "Skopie"
+          ]
+        },
+        {
+          "country": "Bulgaria",
+          "id": "Europe/Sofia",
+          "parts": [
+            "Europa",
+            "Sofía"
+          ]
+        },
+        {
+          "country": "Estonia",
+          "id": "Europe/Tallinn",
+          "parts": [
+            "Europa",
+            "Tallin"
+          ]
+        },
+        {
+          "country": "Albania",
+          "id": "Europe/Tirane",
+          "parts": [
+            "Europa",
+            "Tirana"
+          ]
+        },
+        {
+          "country": "Liechtenstein",
+          "id": "Europe/Vaduz",
+          "parts": [
+            "Europa",
+            "Vaduz"
+          ]
+        },
+        {
+          "country": "Polonia",
+          "id": "Europe/Warsaw",
+          "parts": [
+            "Europa",
+            "Varsovia"
+          ]
+        },
+        {
+          "country": "Austria",
+          "id": "Europe/Vienna",
+          "parts": [
+            "Europa",
+            "Viena"
+          ]
+        },
+        {
+          "country": "Lituania",
+          "id": "Europe/Vilnius",
+          "parts": [
+            "Europa",
+            "Vilna"
+          ]
+        },
+        {
+          "country": "Rusia",
+          "id": "Europe/Volgograd",
+          "parts": [
+            "Europa",
+            "Volgogrado"
+          ]
+        },
+        {
+          "country": "Croacia",
+          "id": "Europe/Zagreb",
+          "parts": [
+            "Europa",
+            "Zagreb"
+          ]
+        },
+        {
+          "country": "Suiza",
+          "id": "Europe/Zurich",
+          "parts": [
+            "Europa",
+            "Zúrich"
+          ]
+        },
+        {
+          "country": "Países Bajos",
+          "id": "Europe/Amsterdam",
+          "parts": [
+            "Europa",
+            "Ámsterdam"
+          ]
+        },
+        {
+          "country": "Portugal",
+          "id": "Atlantic/Azores",
+          "parts": [
+            "Océano Atlántico",
+            "Azores"
+          ]
+        },
+        {
+          "country": "Bermudas",
+          "id": "Atlantic/Bermuda",
+          "parts": [
+            "Océano Atlántico",
+            "Bermudas"
+          ]
+        },
+        {
+          "country": "Cabo Verde",
+          "id": "Atlantic/Cape_Verde",
+          "parts": [
+            "Océano Atlántico",
+            "Cabo Verde"
+          ]
+        },
+        {
+          "country": "España",
+          "id": "Atlantic/Canary",
+          "parts": [
+            "Océano Atlántico",
+            "Canarias"
+          ]
+        },
+        {
+          "country": "Islas Georgia del Sur y Sandwich del Sur",
+          "id": "Atlantic/South_Georgia",
+          "parts": [
+            "Océano Atlántico",
+            "Georgia del Sur"
+          ]
+        },
+        {
+          "country": "Islas Feroe",
+          "id": "Atlantic/Faroe",
+          "parts": [
+            "Océano Atlántico",
+            "Islas Feroe"
+          ]
+        },
+        {
+          "country": "Portugal",
+          "id": "Atlantic/Madeira",
+          "parts": [
+            "Océano Atlántico",
+            "Madeira"
+          ]
+        },
+        {
+          "country": "Islandia",
+          "id": "Atlantic/Reykjavik",
+          "parts": [
+            "Océano Atlántico",
+            "Reikiavik"
+          ]
+        },
+        {
+          "country": "Santa Elena",
+          "id": "Atlantic/St_Helena",
+          "parts": [
+            "Océano Atlántico",
+            "Santa Elena"
+          ]
+        },
+        {
+          "country": "Islas Malvinas",
+          "id": "Atlantic/Stanley",
+          "parts": [
+            "Océano Atlántico",
+            "Stanley"
+          ]
+        },
+        {
+          "country": "Samoa",
+          "id": "Pacific/Apia",
+          "parts": [
+            "Océano Pacífico",
+            "Apia"
+          ]
+        },
+        {
+          "country": "Nueva Zelanda",
+          "id": "Pacific/Auckland",
+          "parts": [
+            "Océano Pacífico",
+            "Auckland"
+          ]
+        },
+        {
+          "country": "Nueva Zelanda",
+          "id": "Pacific/Chatham",
+          "parts": [
+            "Océano Pacífico",
+            "Chatham"
+          ]
+        },
+        {
+          "country": "Micronesia",
+          "id": "Pacific/Chuuk",
+          "parts": [
+            "Océano Pacífico",
+            "Chuuk"
+          ]
+        },
+        {
+          "country": "Vanuatu",
+          "id": "Pacific/Efate",
+          "parts": [
+            "Océano Pacífico",
+            "Efate"
+          ]
+        },
+        {
+          "country": "Tokelau",
+          "id": "Pacific/Fakaofo",
+          "parts": [
+            "Océano Pacífico",
+            "Fakaofo"
+          ]
+        },
+        {
+          "country": "Fiyi",
+          "id": "Pacific/Fiji",
+          "parts": [
+            "Océano Pacífico",
+            "Fiyi"
+          ]
+        },
+        {
+          "country": "Tuvalu",
+          "id": "Pacific/Funafuti",
+          "parts": [
+            "Océano Pacífico",
+            "Funafuti"
+          ]
+        },
+        {
+          "country": "Ecuador",
+          "id": "Pacific/Galapagos",
+          "parts": [
+            "Océano Pacífico",
+            "Galápagos"
+          ]
+        },
+        {
+          "country": "Polinesia Francesa",
+          "id": "Pacific/Gambier",
+          "parts": [
+            "Océano Pacífico",
+            "Gambier"
+          ]
+        },
+        {
+          "country": "Islas Salomón",
+          "id": "Pacific/Guadalcanal",
+          "parts": [
+            "Océano Pacífico",
+            "Guadalcanal"
+          ]
+        },
+        {
+          "country": "Guam",
+          "id": "Pacific/Guam",
+          "parts": [
+            "Océano Pacífico",
+            "Guam"
+          ]
+        },
+        {
+          "country": "Estados Unidos",
+          "id": "Pacific/Honolulu",
+          "parts": [
+            "Océano Pacífico",
+            "Honolulú"
+          ]
+        },
+        {
+          "country": "Chile",
+          "id": "Pacific/Easter",
+          "parts": [
+            "Océano Pacífico",
+            "Isla de Pascua"
+          ]
+        },
+        {
+          "country": "Kiribati",
+          "id": "Pacific/Kiritimati",
+          "parts": [
+            "Océano Pacífico",
+            "Kiritimati"
+          ]
+        },
+        {
+          "country": "Micronesia",
+          "id": "Pacific/Kosrae",
+          "parts": [
+            "Océano Pacífico",
+            "Kosrae"
+          ]
+        },
+        {
+          "country": "Islas Marshall",
+          "id": "Pacific/Kwajalein",
+          "parts": [
+            "Océano Pacífico",
+            "Kwajalein"
+          ]
+        },
+        {
+          "country": "Islas Marshall",
+          "id": "Pacific/Majuro",
+          "parts": [
+            "Océano Pacífico",
+            "Majuro"
+          ]
+        },
+        {
+          "country": "Polinesia Francesa",
+          "id": "Pacific/Marquesas",
+          "parts": [
+            "Océano Pacífico",
+            "Marquesas"
+          ]
+        },
+        {
+          "country": "Islas menores alejadas de EE. UU.",
+          "id": "Pacific/Midway",
+          "parts": [
+            "Océano Pacífico",
+            "Midway"
+          ]
+        },
+        {
+          "country": "Nauru",
+          "id": "Pacific/Nauru",
+          "parts": [
+            "Océano Pacífico",
+            "Nauru"
+          ]
+        },
+        {
+          "country": "Niue",
+          "id": "Pacific/Niue",
+          "parts": [
+            "Océano Pacífico",
+            "Niue"
+          ]
+        },
+        {
+          "country": "Isla Norfolk",
+          "id": "Pacific/Norfolk",
+          "parts": [
+            "Océano Pacífico",
+            "Norfolk"
+          ]
+        },
+        {
+          "country": "Nueva Caledonia",
+          "id": "Pacific/Noumea",
+          "parts": [
+            "Océano Pacífico",
+            "Numea"
+          ]
+        },
+        {
+          "country": "Samoa Americana",
+          "id": "Pacific/Pago_Pago",
+          "parts": [
+            "Océano Pacífico",
+            "Pago Pago"
+          ]
+        },
+        {
+          "country": "Palaos",
+          "id": "Pacific/Palau",
+          "parts": [
+            "Océano Pacífico",
+            "Palaos"
+          ]
+        },
+        {
+          "country": "Islas Pitcairn",
+          "id": "Pacific/Pitcairn",
+          "parts": [
+            "Océano Pacífico",
+            "Pitcairn"
+          ]
+        },
+        {
+          "country": "Micronesia",
+          "id": "Pacific/Pohnpei",
+          "parts": [
+            "Océano Pacífico",
+            "Pohnpei"
+          ]
+        },
+        {
+          "country": "Papúa Nueva Guinea",
+          "id": "Pacific/Port_Moresby",
+          "parts": [
+            "Océano Pacífico",
+            "Port Moresby"
+          ]
+        },
+        {
+          "country": "Islas Cook",
+          "id": "Pacific/Rarotonga",
+          "parts": [
+            "Océano Pacífico",
+            "Rarotonga"
+          ]
+        },
+        {
+          "country": "Islas Marianas del Norte",
+          "id": "Pacific/Saipan",
+          "parts": [
+            "Océano Pacífico",
+            "Saipán"
+          ]
+        },
+        {
+          "country": "Polinesia Francesa",
+          "id": "Pacific/Tahiti",
+          "parts": [
+            "Océano Pacífico",
+            "Tahití"
+          ]
+        },
+        {
+          "country": "Kiribati",
+          "id": "Pacific/Tarawa",
+          "parts": [
+            "Océano Pacífico",
+            "Tarawa"
+          ]
+        },
+        {
+          "country": "Tonga",
+          "id": "Pacific/Tongatapu",
+          "parts": [
+            "Océano Pacífico",
+            "Tongatapu"
+          ]
+        },
+        {
+          "country": "Islas menores alejadas de EE. UU.",
+          "id": "Pacific/Wake",
+          "parts": [
+            "Océano Pacífico",
+            "Wake"
+          ]
+        },
+        {
+          "country": "Wallis y Futuna",
+          "id": "Pacific/Wallis",
+          "parts": [
+            "Océano Pacífico",
+            "Wallis"
+          ]
+        },
+        {
+          "country": "Svalbard y Jan Mayen",
+          "id": "Arctic/Longyearbyen",
+          "parts": [
+            "Océano Ártico",
+            "Longyearbyen"
+          ]
+        },
+        {
+          "country": "Madagascar",
+          "id": "Indian/Antananarivo",
+          "parts": [
+            "Océano Índico",
+            "Antananarivo"
+          ]
+        },
+        {
+          "country": "Archipiélago de Chagos",
+          "id": "Indian/Chagos",
+          "parts": [
+            "Océano Índico",
+            "Chagos"
+          ]
+        },
+        {
+          "country": "Islas Cocos",
+          "id": "Indian/Cocos",
+          "parts": [
+            "Océano Índico",
+            "Cocos"
+          ]
+        },
+        {
+          "country": "Comoras",
+          "id": "Indian/Comoro",
+          "parts": [
+            "Océano Índico",
+            "Comoras"
+          ]
+        },
+        {
+          "country": "Seychelles",
+          "id": "Indian/Mahe",
+          "parts": [
+            "Océano Índico",
+            "Mahé"
+          ]
+        },
+        {
+          "country": "Maldivas",
+          "id": "Indian/Maldives",
+          "parts": [
+            "Océano Índico",
+            "Maldivas"
+          ]
+        },
+        {
+          "country": "Mauricio",
+          "id": "Indian/Mauritius",
+          "parts": [
+            "Océano Índico",
+            "Mauricio"
+          ]
+        },
+        {
+          "country": "Mayotte",
+          "id": "Indian/Mayotte",
+          "parts": [
+            "Océano Índico",
+            "Mayotte"
+          ]
+        },
+        {
+          "country": "Isla de Navidad",
+          "id": "Indian/Christmas",
+          "parts": [
+            "Océano Índico",
+            "Navidad"
+          ]
+        },
+        {
+          "country": "Reunión",
+          "id": "Indian/Reunion",
+          "parts": [
+            "Océano Índico",
+            "Reunión"
+          ]
+        },
+        {
+          "id": "UTC",
+          "parts": [
+            "Tiempo universal coordinado"
+          ]
+        },
+        {
+          "country": "Côte d’Ivoire",
+          "id": "Africa/Abidjan",
+          "parts": [
+            "África",
+            "Abiyán"
+          ]
+        },
+        {
+          "country": "Ghana",
+          "id": "Africa/Accra",
+          "parts": [
+            "África",
+            "Acra"
+          ]
+        },
+        {
+          "country": "Etiopía",
+          "id": "Africa/Addis_Ababa",
+          "parts": [
+            "África",
+            "Adís Abeba"
+          ]
+        },
+        {
+          "country": "Argelia",
+          "id": "Africa/Algiers",
+          "parts": [
+            "África",
+            "Argel"
+          ]
+        },
+        {
+          "country": "Eritrea",
+          "id": "Africa/Asmara",
+          "parts": [
+            "África",
+            "Asmara"
+          ]
+        },
+        {
+          "country": "Mali",
+          "id": "Africa/Bamako",
+          "parts": [
+            "África",
+            "Bamako"
+          ]
+        },
+        {
+          "country": "República Centroafricana",
+          "id": "Africa/Bangui",
+          "parts": [
+            "África",
+            "Bangui"
+          ]
+        },
+        {
+          "country": "Gambia",
+          "id": "Africa/Banjul",
+          "parts": [
+            "África",
+            "Banjul"
+          ]
+        },
+        {
+          "country": "Guinea-Bisáu",
+          "id": "Africa/Bissau",
+          "parts": [
+            "África",
+            "Bisáu"
+          ]
+        },
+        {
+          "country": "Malaui",
+          "id": "Africa/Blantyre",
+          "parts": [
+            "África",
+            "Blantyre"
+          ]
+        },
+        {
+          "country": "Congo",
+          "id": "Africa/Brazzaville",
+          "parts": [
+            "África",
+            "Brazzaville"
+          ]
+        },
+        {
+          "country": "Burundi",
+          "id": "Africa/Bujumbura",
+          "parts": [
+            "África",
+            "Bujumbura"
+          ]
+        },
+        {
+          "country": "Marruecos",
+          "id": "Africa/Casablanca",
+          "parts": [
+            "África",
+            "Casablanca"
+          ]
+        },
+        {
+          "country": "España",
+          "id": "Africa/Ceuta",
+          "parts": [
+            "África",
+            "Ceuta"
+          ]
+        },
+        {
+          "country": "Guinea",
+          "id": "Africa/Conakry",
+          "parts": [
+            "África",
+            "Conakri"
+          ]
+        },
+        {
+          "country": "Senegal",
+          "id": "Africa/Dakar",
+          "parts": [
+            "África",
+            "Dakar"
+          ]
+        },
+        {
+          "country": "Tanzania",
+          "id": "Africa/Dar_es_Salaam",
+          "parts": [
+            "África",
+            "Dar es-Salam"
+          ]
+        },
+        {
+          "country": "Camerún",
+          "id": "Africa/Douala",
+          "parts": [
+            "África",
+            "Duala"
+          ]
+        },
+        {
+          "country": "Sáhara Occidental",
+          "id": "Africa/El_Aaiun",
+          "parts": [
+            "África",
+            "El Aaiún"
+          ]
+        },
+        {
+          "country": "Egipto",
+          "id": "Africa/Cairo",
+          "parts": [
+            "África",
+            "El Cairo"
+          ]
+        },
+        {
+          "country": "Sierra Leona",
+          "id": "Africa/Freetown",
+          "parts": [
+            "África",
+            "Freetown"
+          ]
+        },
+        {
+          "country": "Botsuana",
+          "id": "Africa/Gaborone",
+          "parts": [
+            "África",
+            "Gaborone"
+          ]
+        },
+        {
+          "country": "Zimbabue",
+          "id": "Africa/Harare",
+          "parts": [
+            "África",
+            "Harare"
+          ]
+        },
+        {
+          "country": "Sudán",
+          "id": "Africa/Khartoum",
+          "parts": [
+            "África",
+            "Jartum"
+          ]
+        },
+        {
+          "country": "Sudáfrica",
+          "id": "Africa/Johannesburg",
+          "parts": [
+            "África",
+            "Johannesburgo"
+          ]
+        },
+        {
+          "country": "Sudán del Sur",
+          "id": "Africa/Juba",
+          "parts": [
+            "África",
+            "Juba"
+          ]
+        },
+        {
+          "country": "Uganda",
+          "id": "Africa/Kampala",
+          "parts": [
+            "África",
+            "Kampala"
+          ]
+        },
+        {
+          "country": "Ruanda",
+          "id": "Africa/Kigali",
+          "parts": [
+            "África",
+            "Kigali"
+          ]
+        },
+        {
+          "country": "República Democrática del Congo",
+          "id": "Africa/Kinshasa",
+          "parts": [
+            "África",
+            "Kinshasa"
+          ]
+        },
+        {
+          "country": "Nigeria",
+          "id": "Africa/Lagos",
+          "parts": [
+            "África",
+            "Lagos"
+          ]
+        },
+        {
+          "country": "Gabón",
+          "id": "Africa/Libreville",
+          "parts": [
+            "África",
+            "Libreville"
+          ]
+        },
+        {
+          "country": "Togo",
+          "id": "Africa/Lome",
+          "parts": [
+            "África",
+            "Lomé"
+          ]
+        },
+        {
+          "country": "Angola",
+          "id": "Africa/Luanda",
+          "parts": [
+            "África",
+            "Luanda"
+          ]
+        },
+        {
+          "country": "República Democrática del Congo",
+          "id": "Africa/Lubumbashi",
+          "parts": [
+            "África",
+            "Lubumbashi"
+          ]
+        },
+        {
+          "country": "Zambia",
+          "id": "Africa/Lusaka",
+          "parts": [
+            "África",
+            "Lusaka"
+          ]
+        },
+        {
+          "country": "Guinea Ecuatorial",
+          "id": "Africa/Malabo",
+          "parts": [
+            "África",
+            "Malabo"
+          ]
+        },
+        {
+          "country": "Mozambique",
+          "id": "Africa/Maputo",
+          "parts": [
+            "África",
+            "Maputo"
+          ]
+        },
+        {
+          "country": "Lesoto",
+          "id": "Africa/Maseru",
+          "parts": [
+            "África",
+            "Maseru"
+          ]
+        },
+        {
+          "country": "Esuatini",
+          "id": "Africa/Mbabane",
+          "parts": [
+            "África",
+            "Mbabane"
+          ]
+        },
+        {
+          "country": "Somalia",
+          "id": "Africa/Mogadishu",
+          "parts": [
+            "África",
+            "Mogadiscio"
+          ]
+        },
+        {
+          "country": "Liberia",
+          "id": "Africa/Monrovia",
+          "parts": [
+            "África",
+            "Monrovia"
+          ]
+        },
+        {
+          "country": "Kenia",
+          "id": "Africa/Nairobi",
+          "parts": [
+            "África",
+            "Nairobi"
+          ]
+        },
+        {
+          "country": "Níger",
+          "id": "Africa/Niamey",
+          "parts": [
+            "África",
+            "Niamey"
+          ]
+        },
+        {
+          "country": "Mauritania",
+          "id": "Africa/Nouakchott",
+          "parts": [
+            "África",
+            "Nuakchot"
+          ]
+        },
+        {
+          "country": "Benín",
+          "id": "Africa/Porto-Novo",
+          "parts": [
+            "África",
+            "Portonovo"
+          ]
+        },
+        {
+          "country": "Santo Tomé y Príncipe",
+          "id": "Africa/Sao_Tome",
+          "parts": [
+            "África",
+            "Santo Tomé"
+          ]
+        },
+        {
+          "country": "Libia",
+          "id": "Africa/Tripoli",
+          "parts": [
+            "África",
+            "Trípoli"
+          ]
+        },
+        {
+          "country": "Túnez",
+          "id": "Africa/Tunis",
+          "parts": [
+            "África",
+            "Túnez"
+          ]
+        },
+        {
+          "country": "Burkina Faso",
+          "id": "Africa/Ouagadougou",
+          "parts": [
+            "África",
+            "Uagadugú"
+          ]
+        },
+        {
+          "country": "Namibia",
+          "id": "Africa/Windhoek",
+          "parts": [
+            "África",
+            "Windhoek"
+          ]
+        },
+        {
+          "country": "Chad",
+          "id": "Africa/Ndjamena",
+          "parts": [
+            "África",
+            "Yamena"
+          ]
+        },
+        {
+          "country": "Yibuti",
+          "id": "Africa/Djibouti",
+          "parts": [
+            "África",
+            "Yibuti"
+          ]
+        }
+      ]
+    },
+    "licenses": [
+      {
+        "id": "license.beta",
+        "name": "Acuerdo de licencia de usuario final de SUSE(r) para software versión beta"
+      },
+      {
+        "id": "license.opensuse",
+        "name": "ACUERDO DE LICENCIA openSUSE® Leap 16.1"
+      },
+      {
+        "id": "license.final",
+        "name": "Contrato de licencia para el usuario final del Software de SUSE"
+      }
+    ],
+    "network": {
+      "accessPoints": [],
+      "connections": [
+        {
+          "autoconnect": true,
+          "id": "Wired connection 1",
+          "ignoreAutoDns": false,
+          "interface": "enp0s3",
+          "method4": "auto",
+          "method6": "auto",
+          "persistent": true,
+          "state": "activated",
+          "status": "up"
+        }
+      ],
+      "devices": [
+        {
+          "carrier": true,
+          "connection": "lo",
+          "driver": "unknown",
+          "ipConfig": {
+            "addresses": [
+              "127.0.0.1/8",
+              "::1"
+            ],
+            "ignoreAutoDns": false,
+            "linkLocal4": "default"
+          },
+          "macAddress": "00:00:00:00:00:00",
+          "mtu": 65536,
+          "name": "lo",
+          "state": "connected",
+          "type": "loopback"
+        },
+        {
+          "busPath": "pci-0000:00:03.0",
+          "carrier": true,
+          "connection": "Wired connection 1",
+          "driver": "virtio_net",
+          "ipConfig": {
+            "addresses": [
+              "192.168.122.100/24",
+              "2001:db8:122:0::100/64",
+              "2001:db8:122:0::101/64",
+              "fe80::100/64"
+            ],
+            "gateway4": "192.168.122.1",
+            "ignoreAutoDns": false,
+            "linkLocal4": "default",
+            "nameservers": [
+              "192.168.122.1"
+            ],
+            "routes4": [
+              {
+                "destination": "192.168.122.0/24",
+                "metric": 100
+              },
+              {
+                "destination": "0.0.0.0/0",
+                "metric": 100,
+                "nextHop": "192.168.122.1"
+              }
+            ],
+            "routes6": [
+              {
+                "destination": "fe80::/64",
+                "metric": 1024
+              },
+              {
+                "destination": "2001:db8:122:0::/64",
+                "metric": 100
+              }
+            ]
+          },
+          "macAddress": "52:54:00:12:34:56",
+          "mtu": 1500,
+          "name": "enp0s3",
+          "state": "connected",
+          "type": "ethernet"
+        }
+      ],
+      "state": {
+        "connectivity": "full",
+        "copyNetwork": true,
+        "networkingEnabled": true,
+        "wirelessEnabled": true
+      }
+    },
+    "products": [
+      {
+        "description": "Una distribución pequeña y rápida diseñada para alojar cargas de trabajo de contenedores con administración y parches automatizados. openSUSE MicroOS proporciona actualizaciones transaccionales (atómicas) en un sistema de archivos raíz btrfs de solo lectura. Como distribución de actualización continua, el software siempre está actualizado.",
+        "icon": "MicroOS.svg",
+        "id": "MicroOS",
+        "licenses": [],
+        "modes": [],
+        "name": "openSUSE MicroOS",
+        "registration": false
+      },
+      {
+        "description": "Una versión de actualización continua pura de openSUSE que contiene las últimas versiones \"estables\" de todo el software en lugar de depender de rígidos ciclos de publicaciones periódicas. El proyecto hace esto para usuarios que desean el software estable más novedoso.",
+        "desktopSelection": "suggested",
+        "icon": "Tumbleweed.svg",
+        "id": "Tumbleweed",
+        "licenses": [],
+        "modes": [],
+        "name": "openSUSE Tumbleweed",
+        "registration": false
+      },
+      {
+        "description": "Una versión experimental y de actualización contínua ligeramente más lenta de openSUSE, diseñada para actualizarse con menos frecuencia que Tumbleweed pero más a menudo que Leap, sin obligar a los usuarios a elegir entre paquetes \"estables\" y más nuevos.",
+        "desktopSelection": "suggested",
+        "icon": "Slowroll.svg",
+        "id": "Slowroll",
+        "licenses": [],
+        "modes": [],
+        "name": "Slowroll",
+        "registration": false
+      }
+    ],
+    "software": {
+      "patterns": [
+        {
+          "category": "Server Functions",
+          "description": "Software to set up electronic mail and message services to handle email, mailing, and news lists, including a virus scanner to scan messages at the server level.",
+          "desktop": false,
+          "name": "mail_server",
+          "order": "2980",
+          "preselected": false,
+          "summary": "Mail and News Server"
+        },
+        {
+          "category": "Desktop Functions",
+          "description": "Office software for your desktop environment including LibreOffice.",
+          "desktop": false,
+          "name": "office",
+          "order": "1640",
+          "preselected": false,
+          "summary": "Office Software"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "Packages providing the Plasma desktop environment and applications from KDE.",
+          "desktop": true,
+          "name": "kde",
+          "order": "1110",
+          "preselected": false,
+          "summary": "KDE Applications and Plasma Desktop"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "Hyprland is a dynamic tiling Wayland compositor.\n\nThis pattern installs a minimal Hyprland session with common essentials:\na bar, notifications, launcher, screenshot tools, wallpaper daemon, and a file\nmanager.",
+          "desktop": true,
+          "name": "hyprland",
+          "order": "1815",
+          "preselected": false,
+          "summary": "Hyprland (Wayland compositor)"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "The GNOME desktop environment is an intuitive and attractive desktop for users.\nThis pattern installs components for GNOME to run with Wayland and X11 technologies.",
+          "desktop": true,
+          "name": "gnome",
+          "order": "1010",
+          "preselected": false,
+          "summary": "GNOME Desktop Environment (Wayland)"
+        },
+        {
+          "category": "Desktop Functions",
+          "description": "Multimedia players, sound editing tools, video and image manipulation applications.",
+          "desktop": false,
+          "name": "multimedia",
+          "order": "1580",
+          "preselected": false,
+          "summary": "Multimedia"
+        },
+        {
+          "category": "Advanced Systems Management",
+          "description": "Packages required to run the Cockpit system management service.",
+          "desktop": false,
+          "name": "cockpit",
+          "order": "9060",
+          "preselected": false,
+          "summary": "Pattern for Cockpit, a web based remote system management interface"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "Experimental Xfce desktop environment adapted for Wayland, using a lighter and modern graphical stack\nwhile keeping the familiar experience. This variant avoids traditional X11 components.",
+          "desktop": true,
+          "name": "xfce_wayland",
+          "order": "1311",
+          "preselected": false,
+          "summary": "XFCE Desktop Environment (Experimental Wayland Variant)"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "Security-Enhanced Linux (SELinux) provides a mechanism for supporting access control security policies, including mandatory access controls (MAC).\nIts architecture strives to separate enforcement of security decisions from the security policy, and streamlines the amount of software involved with security policy enforcement.",
+          "desktop": false,
+          "name": "selinux",
+          "order": "1110",
+          "preselected": true,
+          "summary": "SELinux Support"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "This pattern installs the openSUSE look and feel for sway.",
+          "desktop": true,
+          "name": "openSUSEway",
+          "order": "1460",
+          "preselected": false,
+          "summary": "The openSUSEway desktop environment pattern"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "This will provide all minimal system to get a running KVM Hypervisor\nand be able to configure, manage, and monitor virtual machines on a\nsingle physical machine.",
+          "desktop": false,
+          "name": "kvm_tools",
+          "order": "1090",
+          "preselected": false,
+          "summary": "KVM Virtualization Host and tools"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a server for configuring, managing, and monitoring virtual machines on a single physical machine.",
+          "desktop": false,
+          "name": "kvm_server",
+          "order": "3099",
+          "preselected": false,
+          "summary": "KVM Host Server"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a proxy, firewall, and gateway server, including a virtual private network (VPN) gateway.",
+          "desktop": false,
+          "name": "gateway_server",
+          "order": "3020",
+          "preselected": false,
+          "summary": "Internet Gateway"
+        },
+        {
+          "category": "Documentation",
+          "description": "Man tool and Man pages for various tools and POSIX API.",
+          "desktop": false,
+          "name": "documentation",
+          "order": "1005",
+          "preselected": false,
+          "summary": "Help and Support Documentation"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a directory server with 389-DS. The Lightweight Directory Access Protocol (LDAP) is used to access online directory services.",
+          "desktop": false,
+          "name": "directory_server",
+          "order": "3060",
+          "preselected": false,
+          "summary": "Directory Server (LDAP)"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a server for the Dynamic Host Configuration Protocol (DHCP) and the Domain Name System (DNS) services. DHCP provides configuration parameters to client computers to integrate them into a network, whereas DNS delivers information associated with domain names, in particular, the IP address.",
+          "desktop": false,
+          "name": "dhcp_dns_server",
+          "order": "3040",
+          "preselected": false,
+          "summary": "DHCP and DNS Server"
+        },
+        {
+          "category": "Containers",
+          "description": "This pattern installs Podman as the container runtime for non-clustered systems.",
+          "desktop": false,
+          "name": "container_runtime_podman",
+          "order": "9030",
+          "preselected": false,
+          "summary": "Podman Container Runtime for non-clustered systems"
+        },
+        {
+          "category": "Graphical Environments",
+          "description": "This pattern installs a rather basic desktop (icewm)",
+          "desktop": true,
+          "name": "basic_desktop",
+          "order": "1802",
+          "preselected": false,
+          "summary": "A basic desktop (based on IceWM)"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "This pattern provides a graphical application and a command line tool for keeping your system up to date.",
+          "desktop": false,
+          "name": "sw_management",
+          "order": "1360",
+          "preselected": false,
+          "summary": "Software Management"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a Web server that is able to serve static, dynamic, and interactive content (like a Web shop). This includes Apache HTTP Server, the database management system MySQL, and scripting languages such as PHP, Python, Ruby on Rails, or Perl.",
+          "desktop": false,
+          "name": "lamp_server",
+          "order": "3000",
+          "preselected": false,
+          "summary": "Web and LAMP Server"
+        },
+        {
+          "category": "Base Technologies",
+          "description": "This pattern installs the FIPS 140-3 specific packages that are required\nif you want to run the machine with \"fips=1\".\n\nPlease note that this pattern only enables FIPS 140-3 compliant operation, it does\nnot directly make the system FIPS 140-3 certified nor validated.\n\nPlease refer to SUSE official statements on the state of FIPS 140-3 certification.",
+          "desktop": false,
+          "name": "fips",
+          "order": "3010",
+          "preselected": false,
+          "summary": "FIPS 140-3 specific packages"
+        },
+        {
+          "category": "Server Functions",
+          "description": "File services to host files so that they may be accessed or retrieved by other computers on the same network. This includes the FTP, SMB, and NFS protocols.",
+          "desktop": false,
+          "name": "file_server",
+          "order": "2900",
+          "preselected": false,
+          "summary": "File Server"
+        }
+      ]
+    },
+    "storage": {
+      "availableDrives": [
+        1
+      ],
+      "availableMdRaids": [],
+      "availableVolumeGroups": [],
+      "candidateDrives": [
+        1
+      ],
+      "candidateMdRaids": [],
+      "devices": [
+        {
+          "block": {
+            "encrypted": false,
+            "shrinking": {
+              "reasons": [
+                "Resizing is not supported by this device."
+              ],
+              "supported": false
+            },
+            "size": 34359738368,
+            "start": 0,
+            "systems": [
+              "openSUSE Tumbleweed"
+            ],
+            "udevIds": [
+              "ata-DISK1"
+            ],
+            "udevPaths": [
+              "pci-0000:00:0d.0-ata-1",
+              "pci-0000:00:0d.0-ata-1.0"
+            ]
+          },
+          "class": "drive",
+          "description": "DISK1",
+          "drive": {
+            "bus": "IDE",
+            "drivers": [
+              "ahci",
+              "sd"
+            ],
+            "info": {
+              "boss": false,
+              "sdCard": false
+            },
+            "model": "DISK1",
+            "type": "disk",
+            "vendor": "DISK1"
+          },
+          "name": "/dev/sda",
+          "partitionTable": {
+            "type": "gpt",
+            "unusedSlots": []
+          },
+          "partitions": [
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "reasons": [
+                    "This filesystem does not support shrinking.",
+                    "The filesystem is full.",
+                    "Combined limitations of partition and filesystem prevent resizing."
+                  ],
+                  "supported": false
+                },
+                "size": 1073741824,
+                "start": 2048,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part1"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part1",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/1",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/3295f6a8-a989-470b-9873-adee7c414688",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/0A89-9766",
+                  "pci-0000:00:0d.0-ata-1.0-part1"
+                ]
+              },
+              "class": "partition",
+              "description": "Partición de sistema EFI Partition",
+              "filesystem": {
+                "sid": 9,
+                "type": "vfat"
+              },
+              "name": "/dev/sda1",
+              "partition": {
+                "efi": true,
+                "id": "esp"
+              },
+              "sid": 8
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 3017871360,
+                  "supported": true
+                },
+                "size": 31136415744,
+                "start": 2099200,
+                "systems": [
+                  "openSUSE Tumbleweed"
+                ],
+                "udevIds": [
+                  "ata-DISK1-part2"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part2",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/2",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/325867ae-7219-4d49-b6ee-764af80a987f",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/496b19ad-95ed-4803-b5f3-fff1af5fd12c",
+                  "pci-0000:00:0d.0-ata-1.0-part2"
+                ]
+              },
+              "class": "partition",
+              "description": "Btrfs Partition",
+              "filesystem": {
+                "sid": 11,
+                "type": "btrfs"
+              },
+              "name": "/dev/sda2",
+              "partition": {
+                "efi": false,
+                "id": "linux"
+              },
+              "sid": 10
+            },
+            {
+              "block": {
+                "encrypted": false,
+                "shrinking": {
+                  "minSize": 40960,
+                  "supported": true
+                },
+                "size": 2148515328,
+                "start": 62912512,
+                "systems": [],
+                "udevIds": [
+                  "ata-DISK1-part3"
+                ],
+                "udevPaths": [
+                  "pci-0000:00:0d.0-ata-1-part3",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/3",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/47a22a9f-9aa5-4d30-a258-919cddbbe5e5",
+                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/f8796dea-ffe6-4080-92f6-b3ccd0f1e6ab",
+                  "pci-0000:00:0d.0-ata-1.0-part3"
+                ]
+              },
+              "class": "partition",
+              "description": "Swap Partition",
+              "filesystem": {
+                "sid": 13,
+                "type": "swap"
+              },
+              "name": "/dev/sda3",
+              "partition": {
+                "efi": false,
+                "id": "swap"
+              },
+              "sid": 12
+            }
+          ],
+          "sid": 1
+        }
+      ],
+      "issues": [],
+      "productMountPoints": [
+        "/",
+        "swap",
+        "/home"
+      ],
+      "volumeTemplates": [
+        {
+          "autoSize": true,
+          "fsType": "btrfsSnapshots",
+          "maxSize": 16106127360,
+          "minSize": 5368709120,
+          "mountOptions": [],
+          "mountPath": "/",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "btrfs",
+              "btrfsSnapshots",
+              "ext2",
+              "ext3",
+              "ext4",
+              "xfs"
+            ],
+            "required": true,
+            "sizeRelevantVolumes": [
+              "/home"
+            ],
+            "snapshotsAffectSizes": true,
+            "supportAutoSize": true
+          }
+        },
+        {
+          "autoSize": false,
+          "fsType": "swap",
+          "maxSize": 2147483648,
+          "minSize": 1073741824,
+          "mountOptions": [],
+          "mountPath": "swap",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "swap"
+            ],
+            "required": false,
+            "sizeRelevantVolumes": [],
+            "snapshotsAffectSizes": false,
+            "supportAutoSize": false
+          }
+        },
+        {
+          "autoSize": false,
+          "fsType": "xfs",
+          "minSize": 5368709120,
+          "mountOptions": [],
+          "mountPath": "/home",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "btrfs",
+              "ext2",
+              "ext3",
+              "ext4",
+              "xfs"
+            ],
+            "required": false,
+            "sizeRelevantVolumes": [],
+            "snapshotsAffectSizes": false,
+            "supportAutoSize": false
+          }
+        },
+        {
+          "autoSize": false,
+          "fsType": "xfs",
+          "minSize": 536870912,
+          "mountOptions": [],
+          "mountPath": "",
+          "outline": {
+            "adjustByRam": false,
+            "fsTypes": [
+              "btrfs",
+              "ext2",
+              "ext3",
+              "ext4",
+              "xfs",
+              "vfat"
+            ],
+            "required": false,
+            "sizeRelevantVolumes": [],
+            "snapshotsAffectSizes": false,
+            "supportAutoSize": false
+          }
+        }
+      ]
+    }
+  }
+}
