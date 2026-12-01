@@ -5,7 +5,7 @@ import { available, launch, rendered, serve, visit } from "./helpers.js";
 import type { Site } from "./helpers.js";
 
 // Browser tests of the assembled site: build it first (see the README):
-//   agama-demo patch; (cd agama/web && npm run build); agama-demo assemble; npm run test:e2e
+//   (cd agama/web && npm run build); agama-demo assemble; npm run test:e2e
 const options = { skip: available ? false : "the site is not built or there is no Chromium" };
 
 let browser: Browser;

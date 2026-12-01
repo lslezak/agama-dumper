@@ -12,7 +12,7 @@ const write = (file: string, content: string) => {
 };
 
 // the index.html as the Agama build produces it: minified, the comments are gone
-const INDEX = `<!doctype html><html lang="en"><head><script src="demo/boot.js?v=__AGAMA_DEMO_BUILD__"></script><title>Agama</title></head><body><div id="root"></div><script type="module" src="./index.js"></script></body></html>`;
+const INDEX = `<!doctype html><html lang="en"><head><title>Agama</title></head><body><div id="root"></div><script type="module" src="./index.js"></script></body></html>`;
 
 // The demo UI uses React and PatternFly of the Agama web UI. The tests need the checkout with the
 // installed packages, without it the tests which build the UI are skipped.
@@ -164,11 +164,21 @@ test("several datasets: the first one is the default", needsAgama, async () => {
   assert.ok(fs.existsSync(path.join(out, "demo", "data", "sles", "dump-en-US.json")));
 });
 
-test("a build without the patch is an error which tells what to do", async () => {
+test("a build which cannot be patched is an error and nothing is written", async () => {
   const out = path.join(tmp(), "site");
   await assert.rejects(
-    assemble({ web: web("<html><head></head></html>"), data: [dataset()], out }),
-    /agama-demo patch/
+    assemble({ web: web("<html><body></body></html>"), data: [dataset()], out }),
+    /no <head> tag/
+  );
+  assert.ok(!fs.existsSync(out));
+});
+
+test("a build from patched sources is an error which tells what to do", async () => {
+  const out = path.join(tmp(), "site");
+  const old = INDEX.replace("<head>", '<head><script src="demo/boot.js?v=x"></script>');
+  await assert.rejects(
+    assemble({ web: web(old), data: [dataset()], out }),
+    /build the Agama web UI again/
   );
   assert.ok(!fs.existsSync(out));
 });

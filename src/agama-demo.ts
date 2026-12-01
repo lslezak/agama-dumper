@@ -7,7 +7,7 @@ import { assemble, buildDemo, typecheckUi, watchDemo } from "./assemble.js";
 import { PATCHES } from "./patches/index.js";
 import { runValidate } from "./validate.js";
 import { serve } from "./serve.js";
-import { applyPatches, checkPatches, revertPatches } from "./patching.js";
+import { checkPatches } from "./patching.js";
 import type { PatchResult } from "./patching.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -36,30 +36,19 @@ function run(action: () => void | Promise<void>) {
 const webOption = ["-w, --web <dir>", "Web directory of the Agama checkout", DEFAULT_WEB] as const;
 
 program
-  .command("patch")
-  .description("Patch the Agama web UI sources (idempotent)")
-  .option(...webOption)
-  .option("-f, --force", "Apply the patches again if they are already there")
-  .action((options) =>
-    run(() => print(applyPatches(options.web, PATCHES, { force: options.force })))()
-  );
-
-program
-  .command("unpatch")
-  .description("Remove the patches from the Agama web UI sources")
-  .option(...webOption)
-  .action((options) => run(() => print(revertPatches(options.web, PATCHES)))());
-
-program
   .command("check")
   .description(
-    "Check that the patches can be applied to the Agama web UI sources and that the demo UI " +
-      "fits the React and PatternFly of that Agama version"
+    "Check that the patches can be applied to the built Agama web UI (web/dist) and that the " +
+      "demo UI fits the React and PatternFly of that Agama version"
   )
   .option(...webOption)
   .action((options) =>
     run(() => {
-      const results = checkPatches(options.web, PATCHES);
+      const dist = path.join(options.web, "dist");
+      if (!fs.existsSync(path.join(dist, "index.html"))) {
+        throw new Error(`${dist}/index.html not found, build the Agama web UI first`);
+      }
+      const results = checkPatches(dist, PATCHES);
       print(results);
       let failed = results.some((r) => r.state === "fails");
 

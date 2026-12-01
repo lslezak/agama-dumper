@@ -7,6 +7,8 @@ import { build, context } from "esbuild";
 import type { BuildOptions } from "esbuild";
 
 import { BUILD_PLACEHOLDER } from "./patches/index-html.js";
+import { PATCHES } from "./patches/index.js";
+import { patchBuild } from "./patching.js";
 import { warn } from "./log.js";
 
 // Builds the demo site: the bundled demo code, the Agama web UI build and the recorded data in one
@@ -14,9 +16,6 @@ import { warn } from "./log.js";
 
 // the demo sources, the same directory for src/ (tsx) and dist/ (compiled)
 const DEMO_DIR = path.join(__dirname, "..", "demo");
-
-// the script of the patch in the built index.html
-const BOOT_SCRIPT = new RegExp(`<script src="demo/boot\\.js\\?v=${BUILD_PLACEHOLDER}"></script>`);
 
 // A file in the output directory marks it as created by this tool, so it is safe to replace it.
 const SITE_MARKER = ".agama-demo-site";
@@ -207,15 +206,9 @@ export async function assemble({ web, data, out }: AssembleOptions) {
       `${indexFile} not found, build the Agama web UI first (cd ${web} && npm run build)`
     );
   }
-  const index = fs.readFileSync(indexFile, "utf-8");
-  // The comment markers do not survive the HTML minimizer of the Agama build, the script tag with
-  // the placeholder of the build id does.
-  if (!BOOT_SCRIPT.test(index)) {
-    throw new Error(
-      `${indexFile} does not contain the demo patch. Run "agama-demo patch" and build the Agama ` +
-        "web UI again."
-    );
-  }
+  // The patches are applied in memory, before anything is written. They change only the copy of
+  // the build in the output directory, the Agama sources and its build are not modified.
+  const patched = patchBuild(dist, PATCHES);
 
   const datasets = data.map(readDataset);
   const ids = datasets.map((d) => d.id);
@@ -233,7 +226,9 @@ export async function assemble({ web, data, out }: AssembleOptions) {
     for (const [name, content] of dataset.files)
       hash.update(`${dataset.id}/${name}`).update(content);
   }
-  hash.update(index);
+  for (const [file, content] of [...patched].sort(([a], [b]) => a.localeCompare(b))) {
+    hash.update(file).update(content);
+  }
   const buildId = hash.digest("hex").slice(0, 12);
 
   // the output directory is replaced, but only if it is empty or was created by this tool
@@ -259,9 +254,12 @@ export async function assemble({ web, data, out }: AssembleOptions) {
   }
   write("demo/data/index.json", JSON.stringify(datasets.map((d) => d.meta)));
 
-  // the placeholder is replaced, so the stale pre-compressed variants of the file are removed
-  write("index.html", index.replaceAll(BUILD_PLACEHOLDER, buildId));
-  for (const ext of PRECOMPRESSED) fs.rmSync(path.join(out, `index.html${ext}`), { force: true });
+  // The patched files replace the copies of the build. The stale pre-compressed variants of them
+  // are removed.
+  for (const [file, content] of patched) {
+    write(file, content.replaceAll(BUILD_PLACEHOLDER, buildId));
+    for (const ext of PRECOMPRESSED) fs.rmSync(path.join(out, `${file}${ext}`), { force: true });
+  }
 
   return { buildId, out, files: listFiles(out).length };
 }

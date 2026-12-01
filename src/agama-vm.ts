@@ -57,7 +57,7 @@ try {
 
   spawnSync("qemu-kvm", [
     "-cpu",
-    "qemu64",
+    "host",
     "-m",
     "4G",
     "-smp",
@@ -65,9 +65,10 @@ try {
     "-drive",
     `format=raw,file=${disk}`,
     "-nic",
+    // forward HTTP (80) to local port 8088
     // forward HTTPS (433) to local port 4433
     // forward SSH (22) to local port 2222
-    "user,hostfwd=tcp::4433-:443,hostfwd=tcp::2222-:22",
+    "user,hostfwd=tcp::4433-:443,hostfwd=tcp::8088-:80,hostfwd=tcp::2222-:22",
     "-kernel",
     linux,
     "-initrd",
