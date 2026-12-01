@@ -4,13 +4,10 @@ import {
   FLAGS,
   SessionFlags,
   ToastLimiter,
-  languageOptions,
-  requestState,
-  selectLanguage,
+  describeAgama,
+  describeDataset,
 } from "../demo/ui/logic.js";
-import type { WorkerLike } from "../demo/ui/logic.js";
 import { selectMessages } from "../demo/ui/messages.js";
-import type { StateReply } from "../demo/shared/messages.js";
 
 // a storage like sessionStorage
 function memoryStorage() {
@@ -87,55 +84,6 @@ test("after 'Do not show again' the message is not shown for the session", () =>
   );
 });
 
-test("the language options keep the order and use the native names", () => {
-  const names = { "de-DE": "Deutsch", "en-US": "English" };
-  assert.deepEqual(languageOptions(["en-US", "de-DE", "xx-YY"], names), [
-    { id: "en-US", name: "English" },
-    { id: "de-DE", name: "Deutsch" },
-    // no name: the code is shown
-    { id: "xx-YY", name: "xx-YY" },
-  ]);
-  assert.deepEqual(languageOptions([], names), []);
-});
-
-// a stand-in for the Service Worker: it answers "get-state" through the port
-function fakeWorker(reply: StateReply | "silent") {
-  const messages: unknown[] = [];
-  const worker: WorkerLike = {
-    postMessage(message, transfer) {
-      messages.push(message);
-      if ((message as any).type === "get-state" && reply !== "silent") {
-        (transfer?.[0] as MessagePort).postMessage(reply);
-      }
-    },
-  };
-  return { worker, messages };
-}
-
-test("the state is requested from the worker through a message channel", async () => {
-  const reply: StateReply = {
-    dataset: "tumbleweed",
-    language: "de-DE",
-    locale: "de_DE.UTF-8",
-    chosen: false,
-    languages: ["de-DE", "en-US"],
-  };
-  const { worker, messages } = fakeWorker(reply);
-
-  assert.deepEqual(await requestState(worker), reply);
-  assert.deepEqual(messages, [{ type: "get-state" }]);
-});
-
-test("a worker which does not answer is an error", async () => {
-  await assert.rejects(requestState(fakeWorker("silent").worker, 30), /did not answer/);
-});
-
-test("the selected language is sent to the worker", () => {
-  const { worker, messages } = fakeWorker("silent");
-  selectLanguage(worker, "de-DE");
-  assert.deepEqual(messages, [{ type: "set-language", language: "de-DE" }]);
-});
-
 test("the texts: English for every browser language for now", () => {
   const english = selectMessages(["en-US"]);
   assert.match(english.welcomeTitle, /Welcome/);
@@ -146,4 +94,29 @@ test("the texts: English for every browser language for now", () => {
   assert.match(english.toastTitle, /demo/i);
   assert.equal(english.toastDisable, "Do not show again");
   assert.ok(english.limitations.length >= 3);
+});
+
+test("the dataset is described by the date and the commit, what is unknown is left out", () => {
+  const dataset = { id: "tumbleweed", date: "2026-12-01", commit: "ea6e969" };
+  assert.equal(describeDataset(dataset, "modified"), "ea6e969 (2026-12-01)");
+  assert.equal(
+    describeDataset({ ...dataset, modified: true }, "modified"),
+    "ea6e969 (2026-12-01, modified)"
+  );
+  assert.equal(describeDataset({ id: "x" }, "modified"), "");
+  assert.equal(describeDataset({ id: "x", modified: true }, "modified"), "(modified)");
+  assert.equal(describeDataset({ id: "x", commit: "ea6e969" }, "modified"), "ea6e969");
+  assert.equal(describeDataset({ id: "x", date: "2026-12-01" }, "modified"), "(2026-12-01)");
+});
+
+test("Agama is described by the version and the date", () => {
+  assert.equal(
+    describeAgama({ version: "v25-909-g89ac61956", date: "2026-12-01" }),
+    "v25+909.g89ac61956 (2026-12-01)"
+  );
+  assert.equal(describeAgama({ version: "v25" }), "v25");
+  assert.equal(describeAgama({ version: "89ac61956" }), "89ac61956");
+  assert.equal(describeAgama({ version: "v25-rc1-12-g89ac61956" }), "v25-rc1+12.g89ac61956");
+  assert.equal(describeAgama({ date: "2026-12-01" }), "2026-12-01");
+  assert.equal(describeAgama({}), "");
 });

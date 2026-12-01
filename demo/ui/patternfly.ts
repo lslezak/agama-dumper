@@ -17,11 +17,7 @@ export {
   Content,
   ContentVariants,
 } from "@patternfly/react-core/dist/esm/components/Content/index.js";
-export { FormGroup } from "@patternfly/react-core/dist/esm/components/Form/index.js";
-export {
-  FormSelect,
-  FormSelectOption,
-} from "@patternfly/react-core/dist/esm/components/FormSelect/index.js";
+export { ExpandableSection } from "@patternfly/react-core/dist/esm/components/ExpandableSection/index.js";
 export { Label } from "@patternfly/react-core/dist/esm/components/Label/index.js";
 export {
   Modal,
@@ -29,3 +25,6 @@ export {
   ModalFooter,
   ModalHeader,
 } from "@patternfly/react-core/dist/esm/components/Modal/index.js";
+
+// a single icon, not the whole "@patternfly/react-icons" package (thousands of icons)
+export { default as ExternalLinkAltIcon } from "@patternfly/react-icons/dist/esm/icons/external-link-alt-icon.js";

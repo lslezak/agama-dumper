@@ -68,7 +68,7 @@ test("changing the language in the Agama UI needs no reload and is kept", option
     document.getElementById("root")!.innerText.includes("Installationseinstellungen")
   );
   const text = await v.text();
-  assert.match(text, /Potenzieller Datenverlust/);
+  assert.match(text, /Es wird kein Datenverlust erwartet/);
   assert.match(text, /Deutsch \(Deutschland\)/);
   assert.equal(navigations, 0);
 
@@ -236,7 +236,7 @@ test("clearing the site data of the browser recovers", options, async () => {
 
   // the first visit again: the welcome dialog and the language of the browser
   await v.page
-    .getByRole("dialog", { name: "Welcome to the Agama demo" })
+    .getByRole("dialog", { name: "Welcome to the Agama online demo" })
     .waitFor({ timeout: 15000 });
   assert.match(await v.text(), /Installationseinstellungen/);
   assert.equal(await v.page.evaluate(() => !!navigator.serviceWorker.controller), true);

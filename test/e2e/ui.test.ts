@@ -22,7 +22,7 @@ after(async () => {
   await site?.close();
 });
 
-const TITLE = "Welcome to the Agama demo";
+const TITLE = "Welcome to the Agama online demo";
 const TOAST = "This is a demo, the change was not saved.";
 
 const dialog = (page: Page) => page.getByRole("dialog", { name: TITLE });
@@ -51,7 +51,6 @@ test("the welcome dialog explains the demo and its limits", options, async () =>
   assert.match(text, /read-only/);
   assert.match(text, /not saved/);
   assert.match(text, /No installation is started/);
-  assert.match(text, /terminal is not available/);
   // the privacy note, instead of a consent banner
   assert.match(
     text,
@@ -90,7 +89,7 @@ test("the badge opens the dialog again, Escape closes it", options, async () => 
   const v = await visit(browser, site.url);
   assert.equal(await dialog(v.page).count(), 0);
 
-  await v.page.getByRole("button", { name: /Demo – read-only/ }).click();
+  await v.page.getByRole("button", { name: /Agama online demo/ }).click();
   await dialog(v.page).waitFor();
 
   await v.page.keyboard.press("Escape");
@@ -99,76 +98,35 @@ test("the badge opens the dialog again, Escape closes it", options, async () => 
 });
 
 test(
-  "the language selector shows the language of the browser, the dialog itself is in English",
+  "the dialog is in English and has no language selector, the Agama UI uses the browser language",
   options,
   async () => {
     const v = await visit(browser, site.url, { locale: "de-DE", welcome: "keep" });
-    const select = dialog(v.page).getByRole("combobox", { name: "Language of the installer" });
 
-    await select.waitFor();
-    // the Agama UI behind the dialog is German already, the selector shows it
-    assert.equal(await select.inputValue(), "de-DE");
-    assert.match(await dialog(v.page).innerText(), /Welcome to the Agama demo/);
+    assert.match(await dialog(v.page).innerText(), /Welcome to the Agama online demo/);
+    assert.equal(await dialog(v.page).getByRole("combobox").count(), 0);
+    // the Agama UI behind the dialog is German already
     assert.match(await agamaText(v.page), /Installationseinstellungen/);
-
-    // the languages of the dataset with their own names
-    const labels = await select.locator("option").allInnerTexts();
-    assert.ok(
-      labels.includes("Deutsch") && labels.includes("English") && labels.includes("日本語"),
-      labels.join(",")
-    );
     await v.context.close();
   }
 );
 
-test(
-  "selecting a language in the dialog changes the Agama UI without a reload",
-  options,
-  async () => {
-    const v = await visit(browser, site.url, { welcome: "keep" });
-    let navigations = 0;
-    v.page.on("framenavigated", (frame) => frame === v.page.mainFrame() && navigations++);
+test("the details of the build are in an expandable section", options, async () => {
+  const v = await visit(browser, site.url, { welcome: "keep" });
+  const d = dialog(v.page);
+  const toggle = d.getByRole("button", { name: "Details" });
 
-    const select = dialog(v.page).getByRole("combobox", { name: "Language of the installer" });
-    await select.waitFor();
-    await select.selectOption("fr-FR");
+  await toggle.waitFor();
+  assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+  assert.equal(await d.getByText("Build date").isVisible(), false);
 
-    await v.page.waitForFunction(() =>
-      document.getElementById("root")!.textContent!.includes("Passer au contenu")
-    );
-    assert.equal(navigations, 0);
-    // no message about an ignored change for a language change
-    assert.equal(await toast(v.page).count(), 0);
-
-    // the choice is kept: reload, and the selector of the Agama UI and of the dialog agree
-    await v.page.reload();
-    await v.page.waitForFunction(() =>
-      document.getElementById("root")!.textContent!.includes("Passer au contenu")
-    );
-    await v.page.getByRole("button", { name: /Demo – read-only/ }).click();
-    assert.equal(await dialog(v.page).getByRole("combobox").inputValue(), "fr-FR");
-    assert.deepEqual(v.problems, []);
-    await v.context.close();
-  }
-);
-
-test("a language selected in the Agama UI is shown in the dialog", options, async () => {
-  const v = await visit(browser, site.url);
-
-  await v.page
-    .getByRole("button", { name: /language/i })
-    .first()
-    .click();
-  const agamaDialog = v.page.locator("[role=dialog]").filter({ hasText: "Keyboard layout" });
-  await agamaDialog.getByRole("combobox", { name: "Language" }).click();
-  await v.page.getByRole("option", { name: /Deutsch/ }).click();
-  await agamaDialog.getByRole("button", { name: /Accept/ }).click();
-  await v.page.waitForFunction(() =>
-    document.getElementById("root")!.textContent!.includes("Installationseinstellungen")
-  );
-
-  await v.page.getByRole("button", { name: /Demo – read-only/ }).click();
-  assert.equal(await dialog(v.page).getByRole("combobox").inputValue(), "de-DE");
+  await toggle.click();
+  assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+  const text = (await d.innerText()).replace(/\s+/g, " ");
+  assert.match(text, /Build date \d{4}-\d{2}-\d{2}/);
+  assert.match(text, /Agama version v?\S+ \(\d{4}-\d{2}-\d{2}\)/);
+  assert.match(text, /Recorded data [0-9a-f]{7,} \(\d{4}-\d{2}-\d{2}/);
+  assert.deepEqual(v.problems, []);
   await v.context.close();
 });
 
@@ -261,8 +219,16 @@ test(
     assert.deepEqual([...origins], [new URL(site.url).origin]);
     assert.deepEqual(site.apiRequests, []);
 
-    // the choice of the user is saved after the user selected a language
-    await dialog(page).getByRole("combobox").selectOption("it-IT");
+    // the choice of the user is saved after the user selected a language in the Agama UI
+    await dialog(page).getByRole("button", { name: "Continue" }).click();
+    await page
+      .getByRole("button", { name: /Sprache|language/i })
+      .first()
+      .click();
+    const agamaDialog = page.locator("[role=dialog]").filter({ hasText: /Keyboard|Tastatur/ });
+    await agamaDialog.getByRole("combobox").first().click();
+    await page.getByRole("option", { name: /Italiano/ }).click();
+    await agamaDialog.getByRole("button", { name: /Accept|Annehmen/ }).click();
     await page.waitForFunction(() => document.documentElement.lang === "it");
     assert.deepEqual(await savedRecords(page), [
       { dataset: "tumbleweed", locale: "it_IT.UTF-8", chosen: true },

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Alert,
   AlertActionCloseButton,
@@ -7,18 +7,17 @@ import {
   Button,
   Content,
   ContentVariants,
-  FormGroup,
-  FormSelect,
-  FormSelectOption,
+  ExpandableSection,
+  ExternalLinkAltIcon,
   Label,
   Modal,
   ModalBody,
   ModalFooter,
   ModalHeader,
 } from "./patternfly.js";
-import type { StateReply, WorkerMessage } from "../shared/messages.js";
-import { FLAGS, languageOptions, requestState, selectLanguage } from "./logic.js";
-import type { SessionFlags, ToastLimiter, WorkerLike } from "./logic.js";
+import type { WorkerMessage } from "../shared/messages.js";
+import { FLAGS, describeAgama, describeDataset } from "./logic.js";
+import type { About, SessionFlags, ToastLimiter } from "./logic.js";
 import type { Messages } from "./messages.js";
 
 // The UI of the demo: the welcome dialog, the badge which opens it and the message about the ignored
@@ -33,25 +32,63 @@ const AGAMA_URL = "https://agama-project.github.io";
 
 export interface AppProps {
   messages: Messages;
-  // the Service Worker, null if the page is not controlled
-  worker: WorkerLike | null;
   flags: SessionFlags;
   limiter: ToastLimiter;
-  // the names of the languages (languages.json of Agama), loaded in advance
-  languageNames: Promise<Record<string, string>>;
+}
+
+// the details of the build in an expandable section, nothing if they are not available
+function Details({ messages, about }: { messages: Messages; about: About | undefined }) {
+  const [expanded, setExpanded] = useState(false);
+  if (!about) return null;
+
+  const rows: [string, string][] = [
+    [messages.buildDate, about.build.date],
+    [messages.agamaVersion, describeAgama(about.agama)],
+    ...about.datasets.map((dataset): [string, string] => [
+      messages.dataVersion + (about.datasets.length > 1 ? ` (${dataset.title ?? dataset.id})` : ""),
+      describeDataset(dataset, messages.modified),
+    ]),
+  ];
+
+  return (
+    <ExpandableSection
+      toggleText={messages.detailsToggle}
+      isExpanded={expanded}
+      onToggle={(_event, isExpanded) => setExpanded(isExpanded)}
+    >
+      {/* a plain two column grid: the term and its value in one row, small and without margins */}
+      <dl
+        style={{
+          display: "grid",
+          gridTemplateColumns: "max-content 1fr",
+          columnGap: "var(--pf-t--global--spacer--lg)",
+          rowGap: "var(--pf-t--global--spacer--xs)",
+          margin: 0,
+          fontSize: "var(--pf-t--global--font--size--sm)",
+        }}
+      >
+        {rows
+          .filter(([, value]) => value)
+          .map(([label, value]) => (
+            <React.Fragment key={label}>
+              <dt style={{ fontWeight: "var(--pf-t--global--font--weight--body--bold)" }}>
+                {label}
+              </dt>
+              <dd style={{ margin: 0 }}>{value}</dd>
+            </React.Fragment>
+          ))}
+      </dl>
+    </ExpandableSection>
+  );
 }
 
 function WelcomeDialog({
   messages,
-  state,
-  names,
-  onLanguage,
+  about,
   onClose,
 }: {
   messages: Messages;
-  state: StateReply | undefined;
-  names: Record<string, string>;
-  onLanguage: (language: string) => void;
+  about: About | undefined;
   onClose: () => void;
 }) {
   return (
@@ -68,31 +105,21 @@ function WelcomeDialog({
           ))}
         </Content>
 
-        {state && (
-          <FormGroup label={messages.languageLabel} fieldId="agama-demo-language">
-            <FormSelect
-              id="agama-demo-language"
-              value={state.language}
-              onChange={(_event, value) => onLanguage(value)}
-              aria-label={messages.languageLabel}
-            >
-              {languageOptions(state.languages, names).map(({ id, name }) => (
-                <FormSelectOption key={id} value={id} label={name} />
-              ))}
-            </FormSelect>
-          </FormGroup>
-        )}
-
         <Content
           component={ContentVariants.small}
           style={{ display: "block", marginBlockStart: "var(--pf-t--global--spacer--md)" }}
         >
           {messages.privacy}
         </Content>
+
         <Content component={ContentVariants.p}>
           <a href={AGAMA_URL} target="_blank" rel="noopener noreferrer">
-            {messages.learnMore}
+            {messages.learnMore} <ExternalLinkAltIcon aria-hidden="true" />
           </a>
+        </Content>
+
+        <Content>
+          <Details messages={messages} about={about} />
         </Content>
       </ModalBody>
       <ModalFooter>
@@ -104,32 +131,28 @@ function WelcomeDialog({
   );
 }
 
-export default function App({ messages, worker, flags, limiter, languageNames }: AppProps) {
+export default function App({ messages, flags, limiter }: AppProps) {
   // the dialog is shown once in a browser session
   const [welcomeOpen, setWelcomeOpen] = useState(() => !flags.has(FLAGS.welcome));
-  const [state, setState] = useState<StateReply>();
-  const [names, setNames] = useState<Record<string, string>>({});
+  const [about, setAbout] = useState<About>();
   const [toasts, setToasts] = useState<number[]>([]);
 
   useEffect(() => {
     if (welcomeOpen) flags.set(FLAGS.welcome);
   }, [welcomeOpen, flags]);
 
-  const refresh = useCallback(() => {
-    if (worker) requestState(worker).then(setState, (error) => console.warn("[agama-demo]", error));
-  }, [worker]);
-
+  // the details of the build, they are optional (the file is not cached, it changes with every build)
   useEffect(() => {
-    languageNames.then(setNames, () => undefined);
-    refresh();
-  }, [languageNames, refresh]);
+    fetch(new URL("demo/about.json", document.baseURI), { cache: "no-cache" })
+      .then((response) => (response.ok ? response.json() : undefined))
+      .then(setAbout, () => undefined);
+  }, []);
 
   // the messages of the Service Worker, passed on by boot.js
   useEffect(() => {
     const listener = (event: Event) => {
       const message = (event as CustomEvent<WorkerMessage>).detail;
 
-      if (message?.type === "language-changed") refresh();
       // a toast for every ignored change, but not too often
       if (message?.type === "ignored" && limiter.allow())
         setToasts((current) => [...current, Date.now()]);
@@ -137,14 +160,7 @@ export default function App({ messages, worker, flags, limiter, languageNames }:
 
     window.addEventListener("agama-demo:message", listener);
     return () => window.removeEventListener("agama-demo:message", listener);
-  }, [limiter, refresh]);
-
-  const changeLanguage = (language: string) => {
-    if (!worker) return;
-    // the selector shows the new language at once, the worker confirms it
-    setState((current) => current && { ...current, language });
-    selectLanguage(worker, language);
-  };
+  }, [limiter]);
 
   const removeToast = (id: number) => setToasts((current) => current.filter((t) => t !== id));
 
@@ -163,13 +179,7 @@ export default function App({ messages, worker, flags, limiter, languageNames }:
       </div>
 
       {welcomeOpen && (
-        <WelcomeDialog
-          messages={messages}
-          state={state}
-          names={names}
-          onLanguage={changeLanguage}
-          onClose={() => setWelcomeOpen(false)}
-        />
+        <WelcomeDialog messages={messages} about={about} onClose={() => setWelcomeOpen(false)} />
       )}
 
       <AlertGroup isToast isLiveRegion>

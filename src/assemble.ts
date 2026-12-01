@@ -197,6 +197,67 @@ function listFiles(dir: string, base = dir): string[] {
   });
 }
 
+// the output of a git command, undefined if it failed (not a git checkout, no git, ...)
+function git(cwd: string, ...args: string[]): string | undefined {
+  const result = spawnSync("git", args, { cwd, encoding: "utf-8" });
+  return result.status === 0 ? result.stdout.trim() : undefined;
+}
+
+// "2026-12-01 abcdef123" => the date and the short hash
+function dateAndCommit(output: string | undefined): { date?: string; commit?: string } {
+  const [date, commit] = output?.split(" ") ?? [];
+  return date && commit ? { date, commit } : {};
+}
+
+// The details shown in the welcome dialog (demo/about.json). It is read by demo/ui/logic.ts, keep
+// both in sync. Everything which cannot be found out (e.g. no git) is just left out.
+export interface About {
+  // the date of the build (UTC)
+  build: { date: string };
+  // the Agama checkout the web UI was built from
+  agama: { version?: string; date?: string };
+  datasets: {
+    id: string;
+    title?: string;
+    // the date and the short hash of the last git commit which changed the data
+    date?: string;
+    commit?: string;
+    // the data has changes which are not committed
+    modified?: boolean;
+  }[];
+}
+
+export function readAbout(web: string, dirs: string[], datasets: Dataset[]): About {
+  // The checkout is the parent of the "web" directory. Do not use git of some surrounding
+  // repository, it would report a wrong version.
+  const root = path.resolve(web, "..");
+  const isCheckout = (() => {
+    const top = git(root, "rev-parse", "--show-toplevel");
+    return top !== undefined && fs.realpathSync(top) === fs.realpathSync(root);
+  })();
+  const head = isCheckout ? dateAndCommit(git(root, "log", "-1", "--format=%cs %h")) : {};
+  const agama = isCheckout
+    ? { version: git(root, "describe", "--tags", "--always"), date: head.date }
+    : {};
+  // use the same length of the commit hash for the data as git chose for the Agama checkout
+  const abbrev = head.commit ? [`--abbrev=${head.commit.length}`] : [];
+
+  return {
+    build: { date: new Date().toISOString().slice(0, 10) },
+    agama,
+    datasets: datasets.map((dataset, i) => {
+      const dir = path.resolve(dirs[i]);
+      const status = git(dir, "status", "--porcelain", "--", ".");
+      return {
+        id: dataset.id,
+        title: dataset.meta.title,
+        ...dateAndCommit(git(dir, "log", "-1", ...abbrev, "--format=%cs %h", "--", ".")),
+        ...(status ? { modified: true } : {}),
+      };
+    }),
+  };
+}
+
 export async function assemble({ web, data, out }: AssembleOptions) {
   const dist = path.join(web, "dist");
   const indexFile = path.join(dist, "index.html");
@@ -253,6 +314,9 @@ export async function assemble({ web, data, out }: AssembleOptions) {
     for (const [name, content] of dataset.files) write(`demo/data/${dataset.id}/${name}`, content);
   }
   write("demo/data/index.json", JSON.stringify(datasets.map((d) => d.meta)));
+  // not a part of the build id: the date changes with every build, the cache of the browser and of
+  // the worker is not affected by it (the UI reads the file without the cache)
+  write("demo/about.json", JSON.stringify(readAbout(web, data, datasets)));
 
   // The patched files replace the copies of the build. The stale pre-compressed variants of them
   // are removed.

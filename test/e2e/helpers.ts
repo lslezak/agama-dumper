@@ -141,7 +141,7 @@ export async function visit(
 
   // The welcome dialog is shown on the first visit. An open dialog hides the Agama UI from the
   // tests (and from the keyboard), so it is closed unless the test is about the dialog.
-  const dialog = page.getByRole("dialog", { name: "Welcome to the Agama demo" });
+  const dialog = page.getByRole("dialog", { name: "Welcome to the Agama online demo" });
   await dialog.waitFor({ timeout: 15000 });
   if (welcome === "dismiss") {
     await dialog.getByRole("button", { name: "Continue" }).click();

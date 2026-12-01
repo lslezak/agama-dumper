@@ -16,13 +16,6 @@ function sessionStorageOrUndefined(): Storage | undefined {
 
 const flags = new SessionFlags(sessionStorageOrUndefined());
 
-// the names of the languages are the languages.json of Agama, it is in the root of the site
-const languageNames: Promise<Record<string, string>> = fetch(
-  new URL("languages.json", document.baseURI)
-)
-  .then((response) => response.json())
-  .catch(() => ({}));
-
 // the demo UI has its own root, it does not touch the root of the Agama UI
 const host = document.createElement("div");
 host.id = "agama-demo-root";
@@ -31,9 +24,7 @@ document.body.append(host);
 createRoot(host).render(
   <App
     messages={selectMessages(navigator.languages)}
-    worker={navigator.serviceWorker?.controller ?? null}
     flags={flags}
     limiter={new ToastLimiter(flags)}
-    languageNames={languageNames}
   />
 );

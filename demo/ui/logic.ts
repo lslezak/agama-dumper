@@ -1,5 +1,3 @@
-import type { PageMessage, StateReply } from "../shared/messages.js";
-
 // The logic of the demo UI without React and the DOM, so it can be tested in Node.
 
 // ---- the flags which are remembered for the browser session
@@ -66,49 +64,39 @@ export class ToastLimiter {
   }
 }
 
-// ---- the languages of the dataset
+// ---- the details of the build (demo/about.json, written by "agama-demo assemble")
 
-export interface LanguageOption {
-  id: string;
-  // the name of the language in the language itself, from the languages.json of Agama
-  name: string;
+export interface About {
+  build: { date: string };
+  agama: { version?: string; date?: string };
+  datasets: {
+    id: string;
+    title?: string;
+    date?: string;
+    commit?: string;
+    modified?: boolean;
+  }[];
 }
 
-// The options for the language selector, in the order of the languages in the dataset. A language
-// which has no name in languages.json is shown by its code.
-export function languageOptions(
-  languages: readonly string[],
-  names: Record<string, string>
-): LanguageOption[] {
-  return languages.map((id) => ({ id, name: names[id] ?? id }));
+// "abcdef123 (2026-12-01)" for a dataset (the short hash and the date of the last commit), what is
+// not known is left out, "modified" is added for data which is not committed
+// ("abcdef123 (2026-12-01, modified)"). Empty if nothing is known.
+export function describeDataset(dataset: About["datasets"][number], modifiedText: string): string {
+  const details = [dataset.date, dataset.modified ? modifiedText : undefined].filter(Boolean);
+  return [dataset.commit, details.length ? `(${details.join(", ")})` : ""]
+    .filter(Boolean)
+    .join(" ");
 }
 
-// ---- the Service Worker
-
-export interface WorkerLike {
-  postMessage(message: unknown, transfer?: Transferable[]): void;
+// "v25-909-g89ac61956" (git describe: the tag, the number of commits after it, the commit) is
+// shown as "v25+909.g89ac61956". A version in another format (e.g. only the tag) is not changed.
+export function formatVersion(version: string): string {
+  return version.replace(/^(.+)-(\d+)-(g[0-9a-f]+)$/, "$1+$2.$3");
 }
 
-// asks the worker for its state (the language and the available languages)
-export function requestState(worker: WorkerLike, timeoutMs = 5000): Promise<StateReply> {
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel();
-    const timer = setTimeout(() => {
-      channel.port1.close();
-      reject(new Error("The Service Worker did not answer"));
-    }, timeoutMs);
-
-    channel.port1.onmessage = (event) => {
-      clearTimeout(timer);
-      channel.port1.close();
-      resolve(event.data as StateReply);
-    };
-
-    worker.postMessage({ type: "get-state" } satisfies PageMessage, [channel.port2]);
-  });
-}
-
-// the user selected the language (the worker saves it and tells all the pages)
-export function selectLanguage(worker: WorkerLike, language: string) {
-  worker.postMessage({ type: "set-language", language } satisfies PageMessage);
+// "v25+909.g89ac61956 (2026-12-01)" for the Agama checkout, empty if nothing is known
+export function describeAgama(agama: About["agama"]): string {
+  if (!agama.version) return agama.date ?? "";
+  const version = formatVersion(agama.version);
+  return agama.date ? `${version} (${agama.date})` : version;
 }

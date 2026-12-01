@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { assemble, buildDemo, readDataset, typecheckUi } from "../src/assemble.js";
+import { assemble, buildDemo, readAbout, readDataset, typecheckUi } from "../src/assemble.js";
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "agama-assemble-test-"));
 const write = (file: string, content: string) => {
@@ -72,6 +72,12 @@ test("the site is assembled from the build, the demo code and the data", needsAg
     ["tumbleweed"]
   );
   assert.deepEqual(index[0].languages, ["de-DE", "en-US"]);
+
+  // the details for the welcome dialog: the build date, nothing else is known for temporary directories
+  const about = JSON.parse(read(out, "demo", "about.json"));
+  assert.match(about.build.date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.deepEqual(about.agama, {});
+  assert.deepEqual(about.datasets, [{ id: "tumbleweed", title: "T" }]);
 
   // the build id replaces the placeholder
   const html = read(out, "index.html");
@@ -236,4 +242,15 @@ test("the real dataset can be read", { skip: !fs.existsSync("dump/tumbleweed") }
   const real = readDataset("dump/tumbleweed");
   assert.equal(real.id, "tumbleweed");
   assert.equal(real.files.size, real.meta.languages.length + 2);
+});
+
+test("the details come from git: the date and the short hash of the data", () => {
+  // the recorded data of this repository is committed
+  const dir = path.join(process.cwd(), "dump", "tumbleweed");
+  const about = readAbout(AGAMA_WEB, [dir], [readDataset(dir)]);
+
+  assert.match(about.datasets[0].date ?? "", /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(about.datasets[0].commit ?? "", /^[0-9a-f]{7,}$/);
+  // git of the surrounding repository must not be used for the Agama checkout (it is not in git here)
+  if (!fs.existsSync(path.join(AGAMA_WEB, "..", ".git"))) assert.deepEqual(about.agama, {});
 });

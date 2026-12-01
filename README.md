@@ -17,10 +17,12 @@ The design and the decisions are described in [SPECIFICATION.md](SPECIFICATION.m
 
 ## What the visitor gets
 
-- The Agama UI with the recorded data, in the language of the browser (changeable in the welcome
-  dialog or in Agama's own language settings, no reload needed).
+- The Agama UI with the recorded data, in the language of the browser (changeable in Agama's own
+  language settings, no reload needed).
 - A welcome dialog (once per browser session) which explains the demo and its limits, and a small
   "Demo – read-only" label which opens it again.
+- The welcome dialog has an expandable "Details" section with the build date, the Agama version
+  and the version (commit date and hash) of the recorded data.
 - Changes are not saved: the requests which would change something are ignored and a short message
   says so ("Do not show again" is remembered for the session). The language is the only setting
   which can be changed. No installation can be started, the terminal is not available.
