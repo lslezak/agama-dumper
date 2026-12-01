@@ -6,6 +6,7 @@ import { warn } from "./log.js";
 import { assemble, buildDemo, typecheckUi, watchDemo } from "./assemble.js";
 import { PATCHES } from "./patches/index.js";
 import { runValidate } from "./validate.js";
+import { serve } from "./serve.js";
 import { applyPatches, checkPatches, revertPatches } from "./patching.js";
 import type { PatchResult } from "./patching.js";
 import fs from "node:fs";
@@ -139,6 +140,23 @@ program
     run(async () => {
       const result = await assemble(options);
       warn(`Created ${result.out}: ${result.files} files, build ${result.buildId}`);
+    })()
+  );
+
+program
+  .command("serve")
+  .description("Serve the assembled demo site with a simple static web server")
+  .option("-d, --dir <dir>", "Directory with the site", "site")
+  .option("-p, --port <port>", "Port to listen on", "8080")
+  .option("--host <host>", "Address to listen on", "127.0.0.1")
+  .action((options) =>
+    run(async () => {
+      const port = Number(options.port);
+      if (!Number.isInteger(port) || port < 0 || port > 65535) {
+        throw new Error(`Invalid port: ${options.port}`);
+      }
+      await serve({ dir: options.dir, port, host: options.host });
+      warn(`Serving ${options.dir} at http://${options.host}:${port}/ (Ctrl+C to stop)`);
     })()
   );
 
