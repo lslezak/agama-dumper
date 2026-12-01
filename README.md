@@ -1,5 +1,7 @@
 # Agama web UI demo
 
+[![CI Tests](https://github.com/lslezak/agama-dumper/actions/workflows/test.yml/badge.svg)](https://github.com/lslezak/agama-dumper/actions/workflows/test.yml)
+
 An online, **read-only demo of the [Agama](https://github.com/agama-project/agama) web UI**. The
 visitor opens a static web page, sees the real, unmodified Agama web interface and can click around.
 There is no Agama backend and no VM: a Service Worker answers the requests of the web UI with
@@ -170,6 +172,10 @@ npm run check       # the type checks (the demo UI is checked against the Agama 
 npm test            # unit tests
 npm run test:e2e    # browser tests of the assembled ./site with the system Chromium
 ```
+
+GitHub Actions (`.github/workflows/test.yml`) runs everything for every commit and pull request in
+one job: it clones Agama (the `master` branch, not pinned), builds its web UI, runs the type checks
+and the unit tests, assembles the site and runs the browser tests with the Chrome of the runner.
 
 The browser tests need the site built (see above). They use `/usr/bin/chromium` or the binary in the
 `CHROMIUM` environment variable. A Chromium in a container has no display and often no fonts, the
