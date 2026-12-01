@@ -1,7 +1,7 @@
 import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
 import type { Browser } from "playwright-core";
-import { available, launch, serve, visit } from "./helpers.js";
+import { available, launch, rendered, serve, visit } from "./helpers.js";
 import type { Site } from "./helpers.js";
 
 // Browser tests of the assembled site: build it first (see the README):
@@ -187,5 +187,58 @@ test("a hard reload, which bypasses the Service Worker, recovers", options, asyn
   );
 
   assert.match(await v.text(), /Installation settings/);
+  await v.context.close();
+});
+
+test("a deep link works on the first visit", options, async () => {
+  const v = await visit(browser, site.url, { hash: "/storage" });
+  // the page was reloaded once to get under the control of the worker, the hash is kept
+  assert.match(await v.page.evaluate(() => location.hash), /^#\/storage/);
+  await v.page.waitForFunction(() =>
+    document.getElementById("root")!.innerText.includes("Installation devices")
+  );
+  assert.deepEqual(v.problems, []);
+  await v.context.close();
+});
+
+test(
+  "a regional language of the browser selects the closest available language",
+  options,
+  async () => {
+    for (const [locale, lang] of [
+      ["pt-PT", "pt"],
+      ["en-GB", "en"],
+      ["zh-HK", "zh"],
+    ]) {
+      const v = await visit(browser, site.url, { locale });
+      assert.equal(await v.page.evaluate(() => document.documentElement.lang), lang, locale);
+      await v.context.close();
+    }
+  }
+);
+
+test("clearing the site data of the browser recovers", options, async () => {
+  const v = await visit(browser, site.url, { locale: "de-DE" });
+  const cdp = await v.context.newCDPSession(v.page);
+
+  // the worker, the saved language and the flags are gone, like after "clear site data"
+  await cdp.send("Storage.clearDataForOrigin", {
+    origin: new URL(site.url).origin,
+    storageTypes: "all",
+  });
+  await v.page.evaluate(async () => {
+    for (const registration of await navigator.serviceWorker.getRegistrations())
+      await registration.unregister();
+    sessionStorage.clear();
+  });
+  await v.page.reload();
+  await rendered(v.page);
+
+  // the first visit again: the welcome dialog and the language of the browser
+  await v.page
+    .getByRole("dialog", { name: "Welcome to the Agama demo" })
+    .waitFor({ timeout: 15000 });
+  assert.match(await v.text(), /Installationseinstellungen/);
+  assert.equal(await v.page.evaluate(() => !!navigator.serviceWorker.controller), true);
   await v.context.close();
 });
