@@ -60,7 +60,8 @@ replaces the WebSocket, which workers cannot intercept, by a fake one.
 - a checkout of Agama in `./agama` (or any directory, see `--web`) with the web UI dependencies
   installed (`cd agama/web && npm ci`). The version of the checkout is the version of the demo.
   The demo UI uses the React and PatternFly packages from that checkout.
-- to record data: a running Agama installer (e.g. in a VM, see `agama-vm`)
+- to record data: a running Agama installer (e.g. in a VM, see `agama-vm` and
+  `agama-iso-dumper`; the VM needs `qemu-kvm` and `isoinfo` or `xorriso`)
 - to generate the OpenAPI document for the validation: a Rust toolchain
 - to run the browser tests: a Chromium (no browser is downloaded)
 
@@ -110,6 +111,24 @@ What the dumper does:
 - writes **canonical JSON** (sorted keys), so the diffs in git show only real changes, and `meta.json`.
 
 The data is committed to git. Review it before publishing, it goes to a public web page.
+
+### Recording from an ISO image
+
+`agama-iso-dumper` does all the steps above for an Agama ISO image: it starts the ISO in a VM (see
+`agama-vm`), waits until the web server answers, selects the product, sets the root password of the
+installation to `agama` and runs the dumper. The VM is stopped at the end.
+
+```shell
+npx tsx src/agama-iso-dumper.ts --iso agama.iso --product Tumbleweed --output dump/tumbleweed
+```
+
+Options: `--iso <iso>`, `--output <dir>` and `--product <id>` (the product ID, e.g. `Tumbleweed`) are
+required; `--api` and `--debug` are passed to the dumper; `--pause` waits for a key press before the
+dump starts and after it finishes (before the VM is stopped), so the VM can be inspected.
+
+The login password of the VM is random. It is printed to the console together with the URLs, so
+the running Agama can be used for debugging (e.g. with `--pause`). It needs `qemu-kvm` and `isoinfo`
+or `xorriso`, see the requirements.
 
 ## Is the recorded data still valid?
 
@@ -175,6 +194,7 @@ host sees the addresses of the visitors in its logs, which is outside of this pr
 | `src/agama-dumper.ts` | the dumper; `normalize.ts`, `canonical.ts`, `idle.ts`, `openapi.ts` are its parts |
 | `src/agama-demo.ts` | the `agama-demo` commands; `patching.ts`, `patches/`, `assemble.ts`, `validate.ts` |
 | `src/agama-vm.ts` | starts an Agama ISO in a VM (for recording) |
+| `src/agama-iso-dumper.ts` | starts an ISO in a VM, selects a product and runs the dumper |
 | `demo/boot.ts`, `demo/boot/` | the script in the `<head>`: fake WebSocket, worker registration |
 | `demo/sw/` | the Service Worker: routing (`routing.ts`) is a pure function, the rest is glue |
 | `demo/ui/`, `demo/messages/` | the welcome dialog, the label and the messages (React, PatternFly) |

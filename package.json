@@ -21,6 +21,7 @@
   "bin": {
     "agama-dumper": "./dist/agama-dumper.js",
     "agama-vm": "./dist/agama-vm.js",
+    "agama-iso-dumper": "./dist/agama-iso-dumper.js",
     "agama-demo": "./dist/agama-demo.js"
   },
   "devDependencies": {

@@ -12,7 +12,8 @@ import { program } from "commander";
 program
   .description("Start an Agama instance in a VM")
   .requiredOption("-i, --iso <iso>", "ISO image to boot")
-  .option("-p, --password <password>", "Root password (default: a random one)");
+  .option("-p, --password <password>", "Root password (default: a random one)")
+  .option("-f, --firmware <file>", "EFI firmware (OVMF) image (default: autodetected)");
 
 program.parse();
 const options = program.opts();
@@ -26,6 +27,29 @@ const password: string =
 if (password === "" || /\s/.test(password)) {
   console.error("The password must not be empty or contain whitespace");
   process.exit(1);
+}
+
+// the usual locations of an OVMF image containing both the code and the variable store
+const FIRMWARE_CANDIDATES = [
+  "/usr/share/qemu/ovmf-x86_64-4m.bin", // openSUSE (qemu-ovmf-x86_64)
+  "/usr/share/qemu/ovmf-x86_64.bin",
+  "/usr/share/OVMF/OVMF.fd", // Debian, Ubuntu (old)
+  "/usr/share/ovmf/OVMF.fd", // Debian, Ubuntu
+  "/usr/share/edk2/ovmf/OVMF.fd", // Fedora
+  "/usr/share/edk2-ovmf/x64/OVMF.fd", // Arch
+];
+
+// the EFI firmware image: the one from the command line or the first existing candidate
+function findFirmware(): string {
+  const firmware =
+    options.firmware ?? FIRMWARE_CANDIDATES.find((candidate) => fs.existsSync(candidate));
+  if (!firmware || !fs.existsSync(firmware)) {
+    throw new Error(
+      "EFI firmware (OVMF) not found, install it (e.g. the qemu-ovmf-x86_64 package) " +
+        "or use the --firmware option",
+    );
+  }
+  return firmware;
 }
 
 // the local ports for the forwarded VM ports, the first free port from the preferred one is used
@@ -47,9 +71,16 @@ async function findPort(preferred: number, taken: number[]): Promise<number> {
   throw new Error(`No free port found from ${preferred}`);
 }
 
+// Ignore SIGTERM in this process (the handler runs only after QEMU exits). When the whole process
+// group is stopped by a wrapper script (agama-iso-dumper), QEMU is terminated and the temporary
+// files below are still cleaned up.
+process.on("SIGTERM", () => {});
+
 async function main() {
   let tmpdir;
   try {
+    const firmware = findFirmware();
+
     tmpdir = fs.mkdtempSync(path.join(os.tmpdir(), "agama-vm-"));
 
     // create 50GiB sparse file for the raw disk image
@@ -93,6 +124,9 @@ async function main() {
     if (options.password === undefined) console.log(`Root password: ${password}`);
 
     spawnSync("qemu-kvm", [
+      // boot in the EFI mode
+      "-bios",
+      firmware,
       "-cpu",
       "host",
       "-m",
