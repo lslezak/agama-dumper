@@ -1,0 +1,23 @@
+{
+  "welcomeTitle": "Välkommen till onlinedemon av Agama",
+  "intro": "Det här är en onlinedemo av Agamas webbgränssnitt, installationsprogrammet för openSUSE och SUSE Linux. Du kan klicka runt och utforska det som om du installerade ett system.",
+  "limitationsTitle": "Observera",
+  "limitations": [
+    "Den är skrivskyddad: data kommer från en inspelning av ett riktigt Agama-installationsprogram och dina ändringar sparas inte.",
+    "Gränssnittets språk är den enda inställningen du kan ändra.",
+    "Ingen installation startas och inget installeras på din dator."
+  ],
+  "detailsToggle": "Byggdetaljer",
+  "buildDate": "Byggdatum",
+  "agamaVersion": "Agama-version",
+  "dataVersion": "Inspelad data",
+  "modified": "ändrad",
+  "privacy": "Den här demon lagrar dina språk- och visningsinställningar endast i din webbläsare; ingenting skickas någonstans.",
+  "learnMore": "Läs mer om Agama",
+  "continue": "Fortsätt",
+  "badge": "Agama onlinedemo",
+  "badgeLabel": "Visa information om den här skrivskyddade onlinedemon av Agama.",
+  "toastTitle": "Det här är en demo, ändringen sparades inte.",
+  "toastDisable": "Visa inte igen",
+  "toastClose": "Stäng meddelandet"
+}

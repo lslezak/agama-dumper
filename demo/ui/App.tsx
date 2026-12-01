@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Alert,
   AlertActionCloseButton,
@@ -15,9 +15,11 @@ import {
   ModalFooter,
   ModalHeader,
 } from "./patternfly.js";
+import "./demo.css";
 import type { WorkerMessage } from "../shared/messages.js";
-import { FLAGS, describeAgama, describeDataset } from "./logic.js";
-import type { About, SessionFlags, ToastLimiter } from "./logic.js";
+import { FLAGS, describeAgama, describeDataset, requestState } from "./logic.js";
+import type { About, SessionFlags, ToastLimiter, WorkerLike } from "./logic.js";
+import { selectMessages } from "./messages.js";
 import type { Messages } from "./messages.js";
 
 // The UI of the demo: the welcome dialog, the badge which opens it and the message about the ignored
@@ -31,7 +33,10 @@ const TOAST_MS = 5000;
 const AGAMA_URL = "https://agama-project.github.io";
 
 export interface AppProps {
-  messages: Messages;
+  // the preferred languages of the browser, used until the language of the Agama UI is known
+  preferred: readonly string[];
+  // the Service Worker, null if the page is not controlled
+  worker: WorkerLike | null;
   flags: SessionFlags;
   limiter: ToastLimiter;
 }
@@ -131,15 +136,32 @@ function WelcomeDialog({
   );
 }
 
-export default function App({ messages, flags, limiter }: AppProps) {
+export default function App({ preferred, worker, flags, limiter }: AppProps) {
   // the dialog is shown once in a browser session
   const [welcomeOpen, setWelcomeOpen] = useState(() => !flags.has(FLAGS.welcome));
   const [about, setAbout] = useState<About>();
+  // the language of the Agama UI ("de-DE"), the texts of the demo follow it
+  const [language, setLanguage] = useState<string>();
+  const messages = useMemo(
+    () => selectMessages(language ? [language] : preferred),
+    [language, preferred]
+  );
   const [toasts, setToasts] = useState<number[]>([]);
 
   useEffect(() => {
     if (welcomeOpen) flags.set(FLAGS.welcome);
   }, [welcomeOpen, flags]);
+
+  // the language of the Agama UI: a language selected before (the worker keeps it), not only the
+  // language of the browser
+  useEffect(() => {
+    if (worker) {
+      requestState(worker).then(
+        (state) => setLanguage(state.language),
+        (error) => console.warn("[agama-demo]", error)
+      );
+    }
+  }, [worker]);
 
   // the details of the build, they are optional (the file is not cached, it changes with every build)
   useEffect(() => {
@@ -153,6 +175,8 @@ export default function App({ messages, flags, limiter }: AppProps) {
     const listener = (event: Event) => {
       const message = (event as CustomEvent<WorkerMessage>).detail;
 
+      // the language was changed in the Agama UI
+      if (message?.type === "language-changed") setLanguage(message.language);
       // a toast for every ignored change, but not too often
       if (message?.type === "ignored" && limiter.allow())
         setToasts((current) => [...current, Date.now()]);

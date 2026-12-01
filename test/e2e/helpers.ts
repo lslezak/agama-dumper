@@ -116,6 +116,13 @@ export interface Visit {
   problems: string[];
 }
 
+// The welcome dialog and its elements. The texts are in the language of the browser, so they are
+// found by the structure, not by the text.
+export const welcomeDialog = (page: Page) =>
+  page.locator('[role="dialog"][aria-labelledby="agama-demo-title"]');
+export const continueButton = (page: Page) => welcomeDialog(page).locator("button.pf-m-primary");
+export const badge = (page: Page) => page.locator("#agama-demo-root .pf-v6-c-label button");
+
 // Opens the site in a new browser context, so it is a first visit (no worker, no saved language).
 // It resolves when the Agama UI is rendered.
 export async function visit(
@@ -141,10 +148,10 @@ export async function visit(
 
   // The welcome dialog is shown on the first visit. An open dialog hides the Agama UI from the
   // tests (and from the keyboard), so it is closed unless the test is about the dialog.
-  const dialog = page.getByRole("dialog", { name: "Welcome to the Agama online demo" });
+  const dialog = welcomeDialog(page);
   await dialog.waitFor({ timeout: 15000 });
   if (welcome === "dismiss") {
-    await dialog.getByRole("button", { name: "Continue" }).click();
+    await dialog.locator("button.pf-m-primary").click();
     await dialog.waitFor({ state: "hidden" });
   }
 

@@ -1,7 +1,15 @@
 import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
 import type { Browser, Page } from "playwright-core";
-import { available, launch, serve, visit } from "./helpers.js";
+import {
+  available,
+  badge,
+  continueButton,
+  launch,
+  serve,
+  visit,
+  welcomeDialog,
+} from "./helpers.js";
 import type { Site } from "./helpers.js";
 
 // Browser tests of the demo UI: the welcome dialog, the badge and the messages about the ignored
@@ -22,10 +30,9 @@ after(async () => {
   await site?.close();
 });
 
-const TITLE = "Welcome to the Agama online demo";
 const TOAST = "This is a demo, the change was not saved.";
 
-const dialog = (page: Page) => page.getByRole("dialog", { name: TITLE });
+const dialog = welcomeDialog;
 const toast = (page: Page) => page.getByText(TOAST);
 
 // a request which changes something, the Service Worker ignores it
@@ -65,7 +72,7 @@ test("the welcome dialog explains the demo and its limits", options, async () =>
 
 test("the dialog is shown once in a browser session", options, async () => {
   const v = await visit(browser, site.url, { welcome: "keep" });
-  await dialog(v.page).getByRole("button", { name: "Continue" }).click();
+  await continueButton(v.page).click();
   await dialog(v.page).waitFor({ state: "hidden" });
 
   // a reload in the same session
@@ -89,7 +96,7 @@ test("the badge opens the dialog again, Escape closes it", options, async () => 
   const v = await visit(browser, site.url);
   assert.equal(await dialog(v.page).count(), 0);
 
-  await v.page.getByRole("button", { name: /Agama online demo/ }).click();
+  await badge(v.page).click();
   await dialog(v.page).waitFor();
 
   await v.page.keyboard.press("Escape");
@@ -98,16 +105,21 @@ test("the badge opens the dialog again, Escape closes it", options, async () => 
 });
 
 test(
-  "the dialog is in English and has no language selector, the Agama UI uses the browser language",
+  "the dialog and the Agama UI are in the language of the browser, there is no language selector",
   options,
   async () => {
     const v = await visit(browser, site.url, { locale: "de-DE", welcome: "keep" });
 
-    assert.match(await dialog(v.page).innerText(), /Welcome to the Agama online demo/);
+    assert.match(await dialog(v.page).innerText(), /Willkommen zur Agama-Online-Demo/);
     assert.equal(await dialog(v.page).getByRole("combobox").count(), 0);
     // the Agama UI behind the dialog is German already
     assert.match(await agamaText(v.page), /Installationseinstellungen/);
     await v.context.close();
+
+    // a language without translated texts: English
+    const unknown = await visit(browser, site.url, { locale: "xx-YY", welcome: "keep" });
+    assert.match(await dialog(unknown.page).innerText(), /Welcome to the Agama online demo/);
+    await unknown.context.close();
   }
 );
 
@@ -129,6 +141,59 @@ test("the details of the build are in an expandable section", options, async () 
   assert.deepEqual(v.problems, []);
   await v.context.close();
 });
+
+test("a long title of the dialog wraps, it is not shortened by an ellipsis", options, async () => {
+  const v = await visit(browser, site.url, { locale: "es-ES", welcome: "keep" });
+  const title = dialog(v.page).locator(".pf-v6-c-modal-box__title-text");
+
+  await title.waitFor();
+  assert.match(await title.innerText(), /Bienvenido a la demostración en línea de Agama/);
+  const truncated = await title.evaluate((e) => e.scrollWidth > e.clientWidth);
+  assert.equal(truncated, false);
+  // more than one line (an inline element has a box for every line)
+  assert.ok((await title.evaluate((e) => e.getClientRects().length)) > 1);
+  await v.context.close();
+});
+
+test(
+  "the dialog follows the language selected in the Agama UI, also after a reload",
+  options,
+  async () => {
+    const v = await visit(browser, site.url);
+
+    // English at first, the language of the browser
+    await badge(v.page).click();
+    assert.match(await dialog(v.page).innerText(), /Welcome to the Agama online demo/);
+    await v.page.keyboard.press("Escape");
+    await dialog(v.page).waitFor({ state: "hidden" });
+
+    await v.page
+      .getByRole("button", { name: /language/i })
+      .first()
+      .click();
+    const agamaDialog = v.page.locator("[role=dialog]").filter({ hasText: "Keyboard layout" });
+    await agamaDialog.getByRole("combobox", { name: "Language" }).click();
+    await v.page.getByRole("option", { name: /Deutsch/ }).click();
+    await agamaDialog.getByRole("button", { name: /Accept/ }).click();
+    await v.page.waitForFunction(() =>
+      document.getElementById("root")!.textContent!.includes("Installationseinstellungen")
+    );
+
+    // no reload: the already loaded dialog changes the language
+    await badge(v.page).click();
+    assert.match(await dialog(v.page).innerText(), /Willkommen zur Agama-Online-Demo/);
+
+    // the language is kept by the worker, the browser language is not used again
+    await v.page.reload();
+    await v.page.waitForFunction(() =>
+      document.getElementById("root")!.textContent!.includes("Installationseinstellungen")
+    );
+    await badge(v.page).click();
+    assert.match(await dialog(v.page).innerText(), /Willkommen zur Agama-Online-Demo/);
+    assert.deepEqual(v.problems, []);
+    await v.context.close();
+  }
+);
 
 test("a message is shown for an ignored change, but not too often", options, async () => {
   const v = await visit(browser, site.url);
@@ -220,7 +285,7 @@ test(
     assert.deepEqual(site.apiRequests, []);
 
     // the choice of the user is saved after the user selected a language in the Agama UI
-    await dialog(page).getByRole("button", { name: "Continue" }).click();
+    await continueButton(page).click();
     await page
       .getByRole("button", { name: /Sprache|language/i })
       .first()

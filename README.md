@@ -21,6 +21,8 @@ The design and the decisions are described in [SPECIFICATION.md](SPECIFICATION.m
   language settings, no reload needed).
 - A welcome dialog (once per browser session) which explains the demo and its limits, and a small
   "Demo – read-only" label which opens it again.
+- The texts of the demo (welcome dialog, messages) follow the language of the Agama UI (at first the
+  language of the browser), in all the languages of Agama (`demo/messages/`, machine made translations, they need a review).
 - The welcome dialog has an expandable "Details" section with the build date, the Agama version
   and the version (commit date and hash) of the recorded data.
 - Changes are not saved: the requests which would change something are ignored and a short message

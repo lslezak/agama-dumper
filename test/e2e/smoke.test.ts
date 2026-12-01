@@ -1,7 +1,7 @@
 import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
 import type { Browser } from "playwright-core";
-import { available, launch, rendered, serve, visit } from "./helpers.js";
+import { available, launch, rendered, serve, visit, welcomeDialog } from "./helpers.js";
 import type { Site } from "./helpers.js";
 
 // Browser tests of the assembled site: build it first (see the README):
@@ -235,9 +235,7 @@ test("clearing the site data of the browser recovers", options, async () => {
   await rendered(v.page);
 
   // the first visit again: the welcome dialog and the language of the browser
-  await v.page
-    .getByRole("dialog", { name: "Welcome to the Agama online demo" })
-    .waitFor({ timeout: 15000 });
+  await welcomeDialog(v.page).waitFor({ timeout: 15000 });
   assert.match(await v.text(), /Installationseinstellungen/);
   assert.equal(await v.page.evaluate(() => !!navigator.serviceWorker.controller), true);
   await v.context.close();

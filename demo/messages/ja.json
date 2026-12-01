@@ -1,0 +1,23 @@
+{
+  "welcomeTitle": "Agama オンラインデモへようこそ",
+  "intro": "これは、openSUSE と SUSE Linux のインストーラーである Agama の Web インターフェースのオンラインデモです。実際にシステムをインストールしているかのように、自由にクリックして試すことができます。",
+  "limitationsTitle": "ご注意",
+  "limitations": [
+    "読み取り専用です。データは実際の Agama インストーラーから記録したもので、変更は保存されません。",
+    "変更できる設定はインターフェースの言語のみです。",
+    "インストールは開始されず、お使いのコンピューターには何もインストールされません。"
+  ],
+  "detailsToggle": "ビルドの詳細",
+  "buildDate": "ビルド日",
+  "agamaVersion": "Agama のバージョン",
+  "dataVersion": "記録されたデータ",
+  "modified": "変更あり",
+  "privacy": "このデモは、言語と表示の設定をお使いのブラウザー内にのみ保存します。何も外部には送信されません。",
+  "learnMore": "Agama の詳細を見る",
+  "continue": "続ける",
+  "badge": "Agama オンラインデモ",
+  "badgeLabel": "この読み取り専用の Agama オンラインデモに関する情報を表示します。",
+  "toastTitle": "これはデモです。変更は保存されませんでした。",
+  "toastDisable": "今後は表示しない",
+  "toastClose": "メッセージを閉じる"
+}

@@ -1,0 +1,23 @@
+{
+  "welcomeTitle": "歡迎使用 Agama 線上展示",
+  "intro": "這是 Agama 網頁介面的線上展示，Agama 是 openSUSE 與 SUSE Linux 的安裝程式。您可以隨意點選並探索，就像正在安裝系統一樣。",
+  "limitationsTitle": "請注意",
+  "limitations": [
+    "展示為唯讀：資料來自真實 Agama 安裝程式的錄製內容，您的變更不會被儲存。",
+    "介面語言是您唯一可以變更的設定。",
+    "不會開始任何安裝，也不會在您的電腦上安裝任何內容。"
+  ],
+  "detailsToggle": "建置詳細資料",
+  "buildDate": "建置日期",
+  "agamaVersion": "Agama 版本",
+  "dataVersion": "已錄製的資料",
+  "modified": "已修改",
+  "privacy": "此展示僅會在您的瀏覽器中儲存您的語言與顯示偏好；不會將任何內容傳送至任何地方。",
+  "learnMore": "深入瞭解 Agama",
+  "continue": "繼續",
+  "badge": "Agama 線上展示",
+  "badgeLabel": "顯示有關此唯讀 Agama 線上展示的資訊。",
+  "toastTitle": "這是展示，變更未儲存。",
+  "toastDisable": "不再顯示",
+  "toastClose": "關閉訊息"
+}

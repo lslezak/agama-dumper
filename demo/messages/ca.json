@@ -1,0 +1,23 @@
+{
+  "welcomeTitle": "Us donem la benvinguda a la demostració en línia de l'Agama",
+  "intro": "Aquesta és una demostració en línia de la interfície web de l'Agama, l'instal·lador d'openSUSE i SUSE Linux. Podeu fer clic i explorar-la com si instal·léssiu un sistema.",
+  "limitationsTitle": "Tingueu en compte",
+  "limitations": [
+    "És només de lectura: les dades provenen de l'enregistrament d'un instal·lador Agama real i els canvis no es desen.",
+    "L'idioma de la interfície és l'única opció que podeu canviar.",
+    "No s'inicia cap instal·lació i no s'instal·la res a l'ordinador."
+  ],
+  "detailsToggle": "Detalls de la compilació",
+  "buildDate": "Data de la compilació",
+  "agamaVersion": "Versió de l'Agama",
+  "dataVersion": "Dades enregistrades",
+  "modified": "modificat",
+  "privacy": "Aquesta demostració desa les preferències d'idioma i de visualització només al navegador; no s'envia res enlloc.",
+  "learnMore": "Més informació sobre l'Agama",
+  "continue": "Continua",
+  "badge": "Demostració en línia de l'Agama",
+  "badgeLabel": "Mostra informació sobre aquesta demostració en línia de l'Agama, de només lectura.",
+  "toastTitle": "Això és una demostració, el canvi no s'ha desat.",
+  "toastDisable": "No ho tornis a mostrar",
+  "toastClose": "Tanca el missatge"
+}

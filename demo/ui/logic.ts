@@ -1,5 +1,7 @@
 // The logic of the demo UI without React and the DOM, so it can be tested in Node.
 
+import type { PageMessage, StateReply } from "../shared/messages.js";
+
 // ---- the flags which are remembered for the browser session
 
 export const FLAGS = {
@@ -89,14 +91,40 @@ export function describeDataset(dataset: About["datasets"][number], modifiedText
 }
 
 // "v25-909-g89ac61956" (git describe: the tag, the number of commits after it, the commit) is
-// shown as "v25+909.g89ac61956". A version in another format (e.g. only the tag) is not changed.
+// shown as "v25+909.89ac61956". A version in another format (e.g. only the tag) is not changed.
 export function formatVersion(version: string): string {
-  return version.replace(/^(.+)-(\d+)-(g[0-9a-f]+)$/, "$1+$2.$3");
+  return version.replace(/^(.+)-(\d+)-g([0-9a-f]+)$/, "$1+$2.$3");
 }
 
-// "v25+909.g89ac61956 (2026-12-01)" for the Agama checkout, empty if nothing is known
+// "v25+909.89ac61956 (2026-12-01)" for the Agama checkout, empty if nothing is known
 export function describeAgama(agama: About["agama"]): string {
   if (!agama.version) return agama.date ?? "";
   const version = formatVersion(agama.version);
   return agama.date ? `${version} (${agama.date})` : version;
+}
+
+// ---- the Service Worker
+
+export interface WorkerLike {
+  postMessage(message: unknown, transfer?: Transferable[]): void;
+}
+
+// Asks the worker for its state, the current language is in it ("de-DE"). It is the language of
+// the Agama UI: the one the user selected there, or the default from the browser.
+export function requestState(worker: WorkerLike, timeoutMs = 5000): Promise<StateReply> {
+  return new Promise((resolve, reject) => {
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => {
+      channel.port1.close();
+      reject(new Error("The Service Worker did not answer"));
+    }, timeoutMs);
+
+    channel.port1.onmessage = (event) => {
+      clearTimeout(timer);
+      channel.port1.close();
+      resolve(event.data as StateReply);
+    };
+
+    worker.postMessage({ type: "get-state" } satisfies PageMessage, [channel.port2]);
+  });
 }

@@ -1,0 +1,23 @@
+{
+  "welcomeTitle": "Bienvenue dans la démo en ligne d'Agama",
+  "intro": "Ceci est une démo en ligne de l'interface web d'Agama, l'installateur d'openSUSE et de SUSE Linux. Vous pouvez naviguer et explorer librement, comme si vous installiez un système.",
+  "limitationsTitle": "À noter",
+  "limitations": [
+    "Elle est en lecture seule : les données proviennent de l'enregistrement d'un véritable installateur Agama et vos modifications ne sont pas enregistrées.",
+    "La langue de l'interface est le seul paramètre que vous pouvez modifier.",
+    "Aucune installation n'est lancée et rien n'est installé sur votre ordinateur."
+  ],
+  "detailsToggle": "Détails du build",
+  "buildDate": "Date du build",
+  "agamaVersion": "Version d'Agama",
+  "dataVersion": "Données enregistrées",
+  "modified": "modifié",
+  "privacy": "Cette démo ne conserve vos préférences de langue et d'affichage que dans votre navigateur ; rien n'est envoyé ailleurs.",
+  "learnMore": "En savoir plus sur Agama",
+  "continue": "Continuer",
+  "badge": "Démo en ligne d'Agama",
+  "badgeLabel": "Afficher des informations sur cette démo en ligne d'Agama en lecture seule.",
+  "toastTitle": "Ceci est une démo, la modification n'a pas été enregistrée.",
+  "toastDisable": "Ne plus afficher",
+  "toastClose": "Fermer le message"
+}

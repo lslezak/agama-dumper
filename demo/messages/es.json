@@ -1,0 +1,23 @@
+{
+  "welcomeTitle": "Bienvenido a la demostración en línea de Agama",
+  "intro": "Esta es una demostración en línea de la interfaz web de Agama, el instalador de openSUSE y SUSE Linux. Puede hacer clic y explorarla como si estuviera instalando un sistema.",
+  "limitationsTitle": "Tenga en cuenta",
+  "limitations": [
+    "Es de solo lectura: los datos proceden de una grabación de un instalador Agama real y los cambios no se guardan.",
+    "El idioma de la interfaz es la única opción que puede cambiar.",
+    "No se inicia ninguna instalación y no se instala nada en su equipo."
+  ],
+  "detailsToggle": "Detalles de la compilación",
+  "buildDate": "Fecha de compilación",
+  "agamaVersion": "Versión de Agama",
+  "dataVersion": "Datos grabados",
+  "modified": "modificado",
+  "privacy": "Esta demostración guarda sus preferencias de idioma y de visualización solo en su navegador; no se envía nada a ningún sitio.",
+  "learnMore": "Más información sobre Agama",
+  "continue": "Continuar",
+  "badge": "Demostración en línea de Agama",
+  "badgeLabel": "Mostrar información sobre esta demostración en línea de Agama, de solo lectura.",
+  "toastTitle": "Esto es una demostración, el cambio no se ha guardado.",
+  "toastDisable": "No volver a mostrar",
+  "toastClose": "Cerrar el mensaje"
+}

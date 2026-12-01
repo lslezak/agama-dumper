@@ -1,0 +1,23 @@
+{
+  "welcomeTitle": "Selamat datang di demo daring Agama",
+  "intro": "Ini adalah demo daring antarmuka web Agama, penginstal openSUSE dan SUSE Linux. Anda dapat mengeklik dan menjelajahinya seolah-olah sedang memasang sistem.",
+  "limitationsTitle": "Harap diperhatikan",
+  "limitations": [
+    "Demo ini hanya-baca: data berasal dari rekaman penginstal Agama yang sebenarnya dan perubahan Anda tidak disimpan.",
+    "Bahasa antarmuka adalah satu-satunya pengaturan yang dapat Anda ubah.",
+    "Tidak ada instalasi yang dimulai dan tidak ada yang dipasang di komputer Anda."
+  ],
+  "detailsToggle": "Detail build",
+  "buildDate": "Tanggal build",
+  "agamaVersion": "Versi Agama",
+  "dataVersion": "Data yang direkam",
+  "modified": "dimodifikasi",
+  "privacy": "Demo ini menyimpan preferensi bahasa dan tampilan Anda hanya di peramban Anda; tidak ada yang dikirim ke mana pun.",
+  "learnMore": "Pelajari lebih lanjut tentang Agama",
+  "continue": "Lanjutkan",
+  "badge": "Demo daring Agama",
+  "badgeLabel": "Tampilkan informasi tentang demo daring Agama yang hanya-baca ini.",
+  "toastTitle": "Ini adalah demo, perubahan tidak disimpan.",
+  "toastDisable": "Jangan tampilkan lagi",
+  "toastClose": "Tutup pesan"
+}

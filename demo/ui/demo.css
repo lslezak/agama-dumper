@@ -1,0 +1,7 @@
+/* PatternFly shortens a long title of a modal dialog with an ellipsis, but the texts of the demo
+   are translated and the title can be longer than the dialog: let it wrap. */
+[role="dialog"][aria-labelledby="agama-demo-title"] .pf-v6-c-modal-box__title-text {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}

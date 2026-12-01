@@ -1,0 +1,23 @@
+{
+  "welcomeTitle": "欢迎使用 Agama 在线演示",
+  "intro": "这是 Agama Web 界面的在线演示，Agama 是 openSUSE 和 SUSE Linux 的安装程序。您可以随意点击和探索，就像在安装系统一样。",
+  "limitationsTitle": "请注意",
+  "limitations": [
+    "演示为只读：数据来自真实 Agama 安装程序的录制，您的更改不会被保存。",
+    "界面语言是您唯一可以更改的设置。",
+    "不会开始任何安装，也不会在您的计算机上安装任何内容。"
+  ],
+  "detailsToggle": "构建详情",
+  "buildDate": "构建日期",
+  "agamaVersion": "Agama 版本",
+  "dataVersion": "已录制的数据",
+  "modified": "已修改",
+  "privacy": "此演示仅在您的浏览器中存储您的语言和显示偏好；不会向任何地方发送任何内容。",
+  "learnMore": "详细了解 Agama",
+  "continue": "继续",
+  "badge": "Agama 在线演示",
+  "badgeLabel": "显示有关此只读 Agama 在线演示的信息。",
+  "toastTitle": "这是演示，更改未保存。",
+  "toastDisable": "不再显示",
+  "toastClose": "关闭消息"
+}

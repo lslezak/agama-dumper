@@ -1,0 +1,23 @@
+{
+  "welcomeTitle": "Willkommen zur Agama-Online-Demo",
+  "intro": "Dies ist eine Online-Demo der Agama-Weboberfläche, des Installationsprogramms von openSUSE und SUSE Linux. Sie können sich frei umsehen und alles ausprobieren, als würden Sie ein System installieren.",
+  "limitationsTitle": "Bitte beachten",
+  "limitations": [
+    "Die Demo ist schreibgeschützt: Die Daten stammen aus der Aufzeichnung eines echten Agama-Installers, und Ihre Änderungen werden nicht gespeichert.",
+    "Die Sprache der Oberfläche ist die einzige Einstellung, die Sie ändern können.",
+    "Es wird keine Installation gestartet, und auf Ihrem Computer wird nichts installiert."
+  ],
+  "detailsToggle": "Build-Details",
+  "buildDate": "Build-Datum",
+  "agamaVersion": "Agama-Version",
+  "dataVersion": "Aufgezeichnete Daten",
+  "modified": "geändert",
+  "privacy": "Diese Demo speichert Ihre Spracheinstellung und Anzeigeeinstellungen nur in Ihrem Browser; es wird nichts irgendwohin gesendet.",
+  "learnMore": "Mehr über Agama erfahren",
+  "continue": "Weiter",
+  "badge": "Agama-Online-Demo",
+  "badgeLabel": "Informationen zu dieser schreibgeschützten Agama-Online-Demo anzeigen.",
+  "toastTitle": "Dies ist eine Demo, die Änderung wurde nicht gespeichert.",
+  "toastDisable": "Nicht mehr anzeigen",
+  "toastClose": "Meldung schließen"
+}
