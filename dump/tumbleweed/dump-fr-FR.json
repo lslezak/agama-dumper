@@ -1,18 +1,9 @@
 {
-  "/api/issues": [
-    {
-      "class": "noAuth",
-      "description": "Il est nécessaire de définir un utilisateur ou de configurer le mot de passe root ou une clé publique SSH",
-      "scope": "users"
-    }
-  ],
+  "/api/issues": [],
   "/api/proposal": {
     "access": {
       "ssh": "default",
       "webConsole": "default"
-    },
-    "bootloader": {
-      "type": "systemd-boot"
     },
     "hostname": {
       "hostname": "agama"
@@ -28,7 +19,7 @@
           "autoconnect": true,
           "id": "Wired connection 1",
           "ignoreAutoDns": false,
-          "interface": "enp0s3",
+          "interface": "ens3",
           "method4": "auto",
           "method6": "auto",
           "persistent": true,
@@ -67,38 +58,10 @@
         "sw_management": "auto",
         "xfce_wayland": "none"
       },
-      "usedSpace": 2669659
+      "usedSpace": 2268327
     },
     "storage": {
       "actions": [
-        {
-          "delete": true,
-          "device": 10,
-          "resize": false,
-          "subvol": false,
-          "text": "Supprimer la partition /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": true,
-          "device": 12,
-          "resize": false,
-          "subvol": false,
-          "text": "Supprimer la partition /dev/sda3 (2.00 Gio)"
-        },
-        {
-          "delete": true,
-          "device": 8,
-          "resize": false,
-          "subvol": false,
-          "text": "Supprimer la partition /dev/sda1 (1.00 Gio)"
-        },
-        {
-          "delete": true,
-          "device": 1,
-          "resize": false,
-          "subvol": false,
-          "text": "Supprimer la table de partitions GPT sur /dev/sda"
-        },
         {
           "delete": false,
           "device": 1,
@@ -118,7 +81,7 @@
           "device": 4,
           "resize": false,
           "subvol": false,
-          "text": "Créer la partition /dev/sda2 (29.00 Gio) pour le point de montage btrfs avec le système de fichiers /"
+          "text": "Créer la partition /dev/sda2 (47.00 Gio) pour le point de montage btrfs avec le système de fichiers /"
         },
         {
           "delete": false,
@@ -128,116 +91,53 @@
           "text": "Créer la partition /dev/sda3 (2.00 Gio) pour l'échange"
         },
         {
-          "delete": true,
+          "delete": false,
+          "device": 8,
+          "resize": false,
+          "subvol": true,
+          "text": "Créer le sous-volume @ sur /dev/sda2 (47.00 Gio)"
+        },
+        {
+          "delete": false,
+          "device": 9,
+          "resize": false,
+          "subvol": true,
+          "text": "Créer le sous-volume @/var sur /dev/sda2 (47.00 Gio)"
+        },
+        {
+          "delete": false,
+          "device": 10,
+          "resize": false,
+          "subvol": true,
+          "text": "Créer le sous-volume @/usr/local sur /dev/sda2 (47.00 Gio)"
+        },
+        {
+          "delete": false,
+          "device": 11,
+          "resize": false,
+          "subvol": true,
+          "text": "Créer le sous-volume @/srv sur /dev/sda2 (47.00 Gio)"
+        },
+        {
+          "delete": false,
+          "device": 12,
+          "resize": false,
+          "subvol": true,
+          "text": "Créer le sous-volume @/root sur /dev/sda2 (47.00 Gio)"
+        },
+        {
+          "delete": false,
+          "device": 13,
+          "resize": false,
+          "subvol": true,
+          "text": "Créer le sous-volume @/opt sur /dev/sda2 (47.00 Gio)"
+        },
+        {
+          "delete": false,
           "device": 14,
           "resize": false,
           "subvol": true,
-          "text": "Supprimer le sous-volume @/.snapshots/1/snapshot sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": true,
-          "device": 15,
-          "resize": false,
-          "subvol": true,
-          "text": "Supprimer le sous-volume @/.snapshots sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": true,
-          "device": 16,
-          "resize": false,
-          "subvol": true,
-          "text": "Supprimer le sous-volume @/home sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": true,
-          "device": 17,
-          "resize": false,
-          "subvol": true,
-          "text": "Supprimer le sous-volume @/opt sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": true,
-          "device": 18,
-          "resize": false,
-          "subvol": true,
-          "text": "Supprimer le sous-volume @/root sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": true,
-          "device": 19,
-          "resize": false,
-          "subvol": true,
-          "text": "Supprimer le sous-volume @/srv sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": true,
-          "device": 20,
-          "resize": false,
-          "subvol": true,
-          "text": "Supprimer le sous-volume @/usr/local sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": true,
-          "device": 21,
-          "resize": false,
-          "subvol": true,
-          "text": "Supprimer le sous-volume @/var sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": true,
-          "device": 22,
-          "resize": false,
-          "subvol": true,
-          "text": "Supprimer le sous-volume @ sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": false,
-          "device": 23,
-          "resize": false,
-          "subvol": true,
-          "text": "Créer le sous-volume @ sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": false,
-          "device": 24,
-          "resize": false,
-          "subvol": true,
-          "text": "Créer le sous-volume @/var sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": false,
-          "device": 25,
-          "resize": false,
-          "subvol": true,
-          "text": "Créer le sous-volume @/usr/local sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": false,
-          "device": 26,
-          "resize": false,
-          "subvol": true,
-          "text": "Créer le sous-volume @/srv sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": false,
-          "device": 27,
-          "resize": false,
-          "subvol": true,
-          "text": "Créer le sous-volume @/root sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": false,
-          "device": 28,
-          "resize": false,
-          "subvol": true,
-          "text": "Créer le sous-volume @/opt sur /dev/sda2 (29.00 Gio)"
-        },
-        {
-          "delete": false,
-          "device": 29,
-          "resize": false,
-          "subvol": true,
-          "text": "Créer le sous-volume @/home sur /dev/sda2 (29.00 Gio)"
+          "text": "Créer le sous-volume @/home sur /dev/sda2 (47.00 Gio)"
         }
       ],
       "devices": [
@@ -250,15 +150,15 @@
               ],
               "supported": false
             },
-            "size": 34359738368,
+            "size": 53687091200,
             "start": 0,
             "systems": [],
             "udevIds": [
               "ata-DISK1"
             ],
             "udevPaths": [
-              "pci-0000:00:0d.0-ata-1",
-              "pci-0000:00:0d.0-ata-1.0"
+              "pci-0000:00:01.1-ata-1",
+              "pci-0000:00:01.1-ata-1.0"
             ]
           },
           "class": "drive",
@@ -266,7 +166,7 @@
           "drive": {
             "bus": "IDE",
             "drivers": [
-              "ahci",
+              "ata_piix",
               "sd"
             ],
             "info": {
@@ -297,8 +197,8 @@
                   "ata-DISK1-part1"
                 ],
                 "udevPaths": [
-                  "pci-0000:00:0d.0-ata-1-part1",
-                  "pci-0000:00:0d.0-ata-1.0-part1"
+                  "pci-0000:00:01.1-ata-1-part1",
+                  "pci-0000:00:01.1-ata-1.0-part1"
                 ]
               },
               "class": "partition",
@@ -322,15 +222,15 @@
                   "minSize": 268435456,
                   "supported": true
                 },
-                "size": 31136415744,
+                "size": 50463768576,
                 "start": 2099200,
                 "systems": [],
                 "udevIds": [
                   "ata-DISK1-part2"
                 ],
                 "udevPaths": [
-                  "pci-0000:00:0d.0-ata-1-part2",
-                  "pci-0000:00:0d.0-ata-1.0-part2"
+                  "pci-0000:00:01.1-ata-1-part2",
+                  "pci-0000:00:01.1-ata-1.0-part2"
                 ]
               },
               "class": "partition",
@@ -343,7 +243,7 @@
               "name": "/dev/sda2",
               "partition": {
                 "efi": false,
-                "id": "linux_root_x86_64"
+                "id": "linux"
               },
               "sid": 4
             },
@@ -355,14 +255,14 @@
                   "supported": true
                 },
                 "size": 2148515328,
-                "start": 62912512,
+                "start": 100661248,
                 "systems": [],
                 "udevIds": [
                   "ata-DISK1-part3"
                 ],
                 "udevPaths": [
-                  "pci-0000:00:0d.0-ata-1-part3",
-                  "pci-0000:00:0d.0-ata-1.0-part3"
+                  "pci-0000:00:01.1-ata-1-part3",
+                  "pci-0000:00:01.1-ata-1.0-part3"
                 ]
               },
               "class": "partition",
@@ -383,6 +283,12 @@
           "sid": 1
         }
       ]
+    },
+    "users": {
+      "root": {
+        "hashedPassword": false,
+        "password": "agama"
+      }
     }
   },
   "/api/questions": [],
@@ -404,13 +310,13 @@
           "encryptionAuth": [
             "password"
           ],
-          "type": "systemd-boot"
+          "type": "grub2-bls"
         },
         {
           "encryptionAuth": [
             "password"
           ],
-          "type": "none"
+          "type": "systemd-boot"
         }
       ]
     },
@@ -425,7 +331,7 @@
     "iscsi": {
       "initiator": {
         "ibft": false,
-        "name": "iqn.2016-04.com.open-iscsi:bcc77e536d4"
+        "name": "iqn.2016-04.com.open-iscsi:db5fb687fd4e"
       },
       "targets": []
     },
@@ -6090,16 +5996,16 @@
     },
     "licenses": [
       {
+        "id": "license.final",
+        "name": "Contrat de Licence Utilisateur Final pour les logiciels SUSE"
+      },
+      {
         "id": "license.beta",
         "name": "Contrat de licence utilisateur final SUSE(r) pour logiciel Bêta"
       },
       {
         "id": "license.opensuse",
         "name": "CONTRAT DE LICENCE openSUSE® Leap 16.1"
-      },
-      {
-        "id": "license.final",
-        "name": "Contrat de Licence Utilisateur Final pour les logiciels SUSE"
       }
     ],
     "network": {
@@ -6109,7 +6015,7 @@
           "autoconnect": true,
           "id": "Wired connection 1",
           "ignoreAutoDns": false,
-          "interface": "enp0s3",
+          "interface": "ens3",
           "method4": "auto",
           "method6": "auto",
           "persistent": true,
@@ -6140,7 +6046,7 @@
           "busPath": "pci-0000:00:03.0",
           "carrier": true,
           "connection": "Wired connection 1",
-          "driver": "virtio_net",
+          "driver": "e1000",
           "ipConfig": {
             "addresses": [
               "192.168.122.100/24",
@@ -6149,10 +6055,11 @@
               "fe80::100/64"
             ],
             "gateway4": "192.168.122.1",
+            "gateway6": "fe80::1",
             "ignoreAutoDns": false,
             "linkLocal4": "default",
             "nameservers": [
-              "192.168.122.1"
+              "192.168.122.101"
             ],
             "routes4": [
               {
@@ -6173,12 +6080,18 @@
               {
                 "destination": "2001:db8:122:0::/64",
                 "metric": 100
+              },
+              {
+                "destination": "::/0",
+                "metric": 20100,
+                "nextHop": "fe80::1"
               }
             ]
           },
           "macAddress": "52:54:00:12:34:56",
           "mtu": 1500,
-          "name": "enp0s3",
+          "name": "ens3",
+          "speed": 1000,
           "state": "connected",
           "type": "ethernet"
         }
@@ -6225,21 +6138,57 @@
       "patterns": [
         {
           "category": "Server Functions",
-          "description": "Software to set up electronic mail and message services to handle email, mailing, and news lists, including a virus scanner to scan messages at the server level.",
+          "description": "Software to set up a Web server that is able to serve static, dynamic, and interactive content (like a Web shop). This includes Apache HTTP Server, the database management system MySQL, and scripting languages such as PHP, Python, Ruby on Rails, or Perl.",
           "desktop": false,
-          "name": "mail_server",
-          "order": "2980",
+          "name": "lamp_server",
+          "order": "3000",
           "preselected": false,
-          "summary": "Mail and News Server"
+          "summary": "Web and LAMP Server"
         },
         {
-          "category": "Desktop Functions",
-          "description": "Office software for your desktop environment including LibreOffice.",
+          "category": "Base Technologies",
+          "description": "This will provide all minimal system to get a running KVM Hypervisor\nand be able to configure, manage, and monitor virtual machines on a\nsingle physical machine.",
           "desktop": false,
-          "name": "office",
-          "order": "1640",
+          "name": "kvm_tools",
+          "order": "1090",
           "preselected": false,
-          "summary": "Office Software"
+          "summary": "KVM Virtualization Host and tools"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a proxy, firewall, and gateway server, including a virtual private network (VPN) gateway.",
+          "desktop": false,
+          "name": "gateway_server",
+          "order": "3020",
+          "preselected": false,
+          "summary": "Internet Gateway"
+        },
+        {
+          "category": "Server Functions",
+          "description": "File services to host files so that they may be accessed or retrieved by other computers on the same network. This includes the FTP, SMB, and NFS protocols.",
+          "desktop": false,
+          "name": "file_server",
+          "order": "2900",
+          "preselected": false,
+          "summary": "File Server"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a directory server with 389-DS. The Lightweight Directory Access Protocol (LDAP) is used to access online directory services.",
+          "desktop": false,
+          "name": "directory_server",
+          "order": "3060",
+          "preselected": false,
+          "summary": "Directory Server (LDAP)"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a server for the Dynamic Host Configuration Protocol (DHCP) and the Domain Name System (DNS) services. DHCP provides configuration parameters to client computers to integrate them into a network, whereas DNS delivers information associated with domain names, in particular, the IP address.",
+          "desktop": false,
+          "name": "dhcp_dns_server",
+          "order": "3040",
+          "preselected": false,
+          "summary": "DHCP and DNS Server"
         },
         {
           "category": "Graphical Environments",
@@ -6287,6 +6236,33 @@
           "summary": "Pattern for Cockpit, a web based remote system management interface"
         },
         {
+          "category": "Base Technologies",
+          "description": "This pattern installs the FIPS 140-3 specific packages that are required\nif you want to run the machine with \"fips=1\".\n\nPlease note that this pattern only enables FIPS 140-3 compliant operation, it does\nnot directly make the system FIPS 140-3 certified nor validated.\n\nPlease refer to SUSE official statements on the state of FIPS 140-3 certification.",
+          "desktop": false,
+          "name": "fips",
+          "order": "3010",
+          "preselected": false,
+          "summary": "FIPS 140-3 specific packages"
+        },
+        {
+          "category": "Documentation",
+          "description": "Man tool and Man pages for various tools and POSIX API.",
+          "desktop": false,
+          "name": "documentation",
+          "order": "1005",
+          "preselected": false,
+          "summary": "Help and Support Documentation"
+        },
+        {
+          "category": "Desktop Functions",
+          "description": "Office software for your desktop environment including LibreOffice.",
+          "desktop": false,
+          "name": "office",
+          "order": "1640",
+          "preselected": false,
+          "summary": "Office Software"
+        },
+        {
           "category": "Graphical Environments",
           "description": "Experimental Xfce desktop environment adapted for Wayland, using a lighter and modern graphical stack\nwhile keeping the familiar experience. This variant avoids traditional X11 components.",
           "desktop": true,
@@ -6314,60 +6290,6 @@
           "summary": "The openSUSEway desktop environment pattern"
         },
         {
-          "category": "Base Technologies",
-          "description": "This will provide all minimal system to get a running KVM Hypervisor\nand be able to configure, manage, and monitor virtual machines on a\nsingle physical machine.",
-          "desktop": false,
-          "name": "kvm_tools",
-          "order": "1090",
-          "preselected": false,
-          "summary": "KVM Virtualization Host and tools"
-        },
-        {
-          "category": "Server Functions",
-          "description": "Software to set up a server for configuring, managing, and monitoring virtual machines on a single physical machine.",
-          "desktop": false,
-          "name": "kvm_server",
-          "order": "3099",
-          "preselected": false,
-          "summary": "KVM Host Server"
-        },
-        {
-          "category": "Server Functions",
-          "description": "Software to set up a proxy, firewall, and gateway server, including a virtual private network (VPN) gateway.",
-          "desktop": false,
-          "name": "gateway_server",
-          "order": "3020",
-          "preselected": false,
-          "summary": "Internet Gateway"
-        },
-        {
-          "category": "Documentation",
-          "description": "Man tool and Man pages for various tools and POSIX API.",
-          "desktop": false,
-          "name": "documentation",
-          "order": "1005",
-          "preselected": false,
-          "summary": "Help and Support Documentation"
-        },
-        {
-          "category": "Server Functions",
-          "description": "Software to set up a directory server with 389-DS. The Lightweight Directory Access Protocol (LDAP) is used to access online directory services.",
-          "desktop": false,
-          "name": "directory_server",
-          "order": "3060",
-          "preselected": false,
-          "summary": "Directory Server (LDAP)"
-        },
-        {
-          "category": "Server Functions",
-          "description": "Software to set up a server for the Dynamic Host Configuration Protocol (DHCP) and the Domain Name System (DNS) services. DHCP provides configuration parameters to client computers to integrate them into a network, whereas DNS delivers information associated with domain names, in particular, the IP address.",
-          "desktop": false,
-          "name": "dhcp_dns_server",
-          "order": "3040",
-          "preselected": false,
-          "summary": "DHCP and DNS Server"
-        },
-        {
           "category": "Containers",
           "description": "This pattern installs Podman as the container runtime for non-clustered systems.",
           "desktop": false,
@@ -6386,6 +6308,24 @@
           "summary": "A basic desktop (based on IceWM)"
         },
         {
+          "category": "Server Functions",
+          "description": "Software to set up electronic mail and message services to handle email, mailing, and news lists, including a virus scanner to scan messages at the server level.",
+          "desktop": false,
+          "name": "mail_server",
+          "order": "2980",
+          "preselected": false,
+          "summary": "Mail and News Server"
+        },
+        {
+          "category": "Server Functions",
+          "description": "Software to set up a server for configuring, managing, and monitoring virtual machines on a single physical machine.",
+          "desktop": false,
+          "name": "kvm_server",
+          "order": "3099",
+          "preselected": false,
+          "summary": "KVM Host Server"
+        },
+        {
           "category": "Base Technologies",
           "description": "This pattern provides a graphical application and a command line tool for keeping your system up to date.",
           "desktop": false,
@@ -6393,33 +6333,6 @@
           "order": "1360",
           "preselected": false,
           "summary": "Software Management"
-        },
-        {
-          "category": "Server Functions",
-          "description": "Software to set up a Web server that is able to serve static, dynamic, and interactive content (like a Web shop). This includes Apache HTTP Server, the database management system MySQL, and scripting languages such as PHP, Python, Ruby on Rails, or Perl.",
-          "desktop": false,
-          "name": "lamp_server",
-          "order": "3000",
-          "preselected": false,
-          "summary": "Web and LAMP Server"
-        },
-        {
-          "category": "Base Technologies",
-          "description": "This pattern installs the FIPS 140-3 specific packages that are required\nif you want to run the machine with \"fips=1\".\n\nPlease note that this pattern only enables FIPS 140-3 compliant operation, it does\nnot directly make the system FIPS 140-3 certified nor validated.\n\nPlease refer to SUSE official statements on the state of FIPS 140-3 certification.",
-          "desktop": false,
-          "name": "fips",
-          "order": "3010",
-          "preselected": false,
-          "summary": "FIPS 140-3 specific packages"
-        },
-        {
-          "category": "Server Functions",
-          "description": "File services to host files so that they may be accessed or retrieved by other computers on the same network. This includes the FTP, SMB, and NFS protocols.",
-          "desktop": false,
-          "name": "file_server",
-          "order": "2900",
-          "preselected": false,
-          "summary": "File Server"
         }
       ]
     },
@@ -6443,17 +6356,15 @@
               ],
               "supported": false
             },
-            "size": 34359738368,
+            "size": 53687091200,
             "start": 0,
-            "systems": [
-              "openSUSE Tumbleweed"
-            ],
+            "systems": [],
             "udevIds": [
               "ata-DISK1"
             ],
             "udevPaths": [
-              "pci-0000:00:0d.0-ata-1",
-              "pci-0000:00:0d.0-ata-1.0"
+              "pci-0000:00:01.1-ata-1",
+              "pci-0000:00:01.1-ata-1.0"
             ]
           },
           "class": "drive",
@@ -6461,7 +6372,7 @@
           "drive": {
             "bus": "IDE",
             "drivers": [
-              "ahci",
+              "ata_piix",
               "sd"
             ],
             "info": {
@@ -6473,120 +6384,6 @@
             "vendor": "DISK1"
           },
           "name": "/dev/sda",
-          "partitionTable": {
-            "type": "gpt",
-            "unusedSlots": []
-          },
-          "partitions": [
-            {
-              "block": {
-                "encrypted": false,
-                "shrinking": {
-                  "reasons": [
-                    "This filesystem does not support shrinking.",
-                    "The filesystem is full.",
-                    "Combined limitations of partition and filesystem prevent resizing."
-                  ],
-                  "supported": false
-                },
-                "size": 1073741824,
-                "start": 2048,
-                "systems": [],
-                "udevIds": [
-                  "ata-DISK1-part1"
-                ],
-                "udevPaths": [
-                  "pci-0000:00:0d.0-ata-1-part1",
-                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/1",
-                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/3295f6a8-a989-470b-9873-adee7c414688",
-                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/0A89-9766",
-                  "pci-0000:00:0d.0-ata-1.0-part1"
-                ]
-              },
-              "class": "partition",
-              "description": "Partition système EFI Partition",
-              "filesystem": {
-                "sid": 9,
-                "type": "vfat"
-              },
-              "name": "/dev/sda1",
-              "partition": {
-                "efi": true,
-                "id": "esp"
-              },
-              "sid": 8
-            },
-            {
-              "block": {
-                "encrypted": false,
-                "shrinking": {
-                  "minSize": 3017871360,
-                  "supported": true
-                },
-                "size": 31136415744,
-                "start": 2099200,
-                "systems": [
-                  "openSUSE Tumbleweed"
-                ],
-                "udevIds": [
-                  "ata-DISK1-part2"
-                ],
-                "udevPaths": [
-                  "pci-0000:00:0d.0-ata-1-part2",
-                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/2",
-                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/325867ae-7219-4d49-b6ee-764af80a987f",
-                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/496b19ad-95ed-4803-b5f3-fff1af5fd12c",
-                  "pci-0000:00:0d.0-ata-1.0-part2"
-                ]
-              },
-              "class": "partition",
-              "description": "Btrfs Partition",
-              "filesystem": {
-                "sid": 11,
-                "type": "btrfs"
-              },
-              "name": "/dev/sda2",
-              "partition": {
-                "efi": false,
-                "id": "linux"
-              },
-              "sid": 10
-            },
-            {
-              "block": {
-                "encrypted": false,
-                "shrinking": {
-                  "minSize": 40960,
-                  "supported": true
-                },
-                "size": 2148515328,
-                "start": 62912512,
-                "systems": [],
-                "udevIds": [
-                  "ata-DISK1-part3"
-                ],
-                "udevPaths": [
-                  "pci-0000:00:0d.0-ata-1-part3",
-                  "pci-0000:00:0d.0-ata-1.0-part/by-partnum/3",
-                  "pci-0000:00:0d.0-ata-1.0-part/by-partuuid/47a22a9f-9aa5-4d30-a258-919cddbbe5e5",
-                  "pci-0000:00:0d.0-ata-1.0-part/by-uuid/f8796dea-ffe6-4080-92f6-b3ccd0f1e6ab",
-                  "pci-0000:00:0d.0-ata-1.0-part3"
-                ]
-              },
-              "class": "partition",
-              "description": "Swap Partition",
-              "filesystem": {
-                "sid": 13,
-                "type": "swap"
-              },
-              "name": "/dev/sda3",
-              "partition": {
-                "efi": false,
-                "id": "swap"
-              },
-              "sid": 12
-            }
-          ],
           "sid": 1
         }
       ],

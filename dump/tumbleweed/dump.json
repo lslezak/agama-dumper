@@ -2,6 +2,10 @@
   "/api/config": {
     "product": {
       "id": "Tumbleweed"
+    },
+    "root": {
+      "hashedPassword": false,
+      "password": "agama"
     }
   },
   "/api/extended_config": {
@@ -20,7 +24,7 @@
           "autoconnect": true,
           "id": "Wired connection 1",
           "ignoreAutoDns": false,
-          "interface": "enp0s3",
+          "interface": "ens3",
           "method4": "auto",
           "method6": "auto",
           "persistent": true,
@@ -37,6 +41,10 @@
     "ntp": {},
     "product": {
       "id": "Tumbleweed"
+    },
+    "root": {
+      "hashedPassword": false,
+      "password": "agama"
     },
     "storage": {
       "drives": [
@@ -68,42 +76,6 @@
       {
         "name": "/dev/sda",
         "partitions": [
-          {
-            "delete": true,
-            "deleteIfNeeded": false,
-            "name": "/dev/sda1",
-            "resize": false,
-            "resizeIfNeeded": false,
-            "size": {
-              "default": true,
-              "max": 1073741824,
-              "min": 1073741824
-            }
-          },
-          {
-            "delete": true,
-            "deleteIfNeeded": false,
-            "name": "/dev/sda2",
-            "resize": false,
-            "resizeIfNeeded": false,
-            "size": {
-              "default": true,
-              "max": 31136415744,
-              "min": 31136415744
-            }
-          },
-          {
-            "delete": true,
-            "deleteIfNeeded": false,
-            "name": "/dev/sda3",
-            "resize": false,
-            "resizeIfNeeded": false,
-            "size": {
-              "default": true,
-              "max": 2148515328,
-              "min": 2148515328
-            }
-          },
           {
             "delete": false,
             "deleteIfNeeded": false,
