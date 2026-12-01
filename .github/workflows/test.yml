@@ -1,0 +1,59 @@
+name: CI Tests
+
+# run for every pushed commit and for every pull request
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # the type checks of the demo code against the Agama web UI (it is checked out into ./agama, its
+  # version is not pinned), the unit tests and the browser tests of the assembled site
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@v7
+        with:
+          repository: agama-project/agama
+          ref: master
+          path: agama
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            agama/web/package-lock.json
+
+      - name: Install the dependencies
+        run: |
+          npm ci
+          npm ci --prefix agama/web
+
+      - name: Type checks
+        run: npm run check
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build the Agama web UI
+        # the linters of Agama are not a part of this project
+        run: NODE_ENV=production ESLINT=0 STYLELINT=0 npm run build --prefix agama/web
+
+      - name: Assemble the demo site
+        run: npm run demo -- assemble
+
+      - name: Browser tests
+        env:
+          # the Chrome preinstalled on the runner, no browser is downloaded
+          CHROMIUM: /usr/bin/google-chrome
+        run: npm run test:e2e
