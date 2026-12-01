@@ -74,8 +74,9 @@ export const showCover = () => overlay("agama-demo-cover", "Preparing the demoâ€
 
 export const showError = (title: string, text: string) => overlay("agama-demo-error", title, text);
 
-// Registers the worker and, if the page is not controlled yet, waits until it takes control and
-// reloads the page (only the first visit, a hard reload bypasses the worker as well).
+// Registers the worker and, if the page is not controlled by the worker of this build yet, waits
+// until it takes control and reloads the page. That happens on the first visit, after a hard reload
+// (it bypasses the worker) and on the first visit after a new deployment.
 // The messages from the worker are passed to the callback. Resolves to true if the page is
 // controlled by the worker now, false if it is not (it is going to be reloaded, or it failed).
 export async function ensureServiceWorker(
@@ -95,11 +96,20 @@ export async function ensureServiceWorker(
   container.addEventListener("message", (event) => onMessage(event.data as WorkerMessage));
   container.startMessages();
 
-  const controlled = !!container.controller;
-  if (controlled) {
+  const scriptUrl = new URL(`sw.js?v=${encodeURIComponent(buildId)}`, document.baseURI).toString();
+  const controller = container.controller;
+  // A worker of an older deployment answers with its own (old) data. The page loaded under it is
+  // reloaded once the worker of this build takes over: waiting for the new worker without a reload
+  // is not enough, the Agama UI may have asked the old one already.
+  const outdated = !!controller && controller.scriptURL !== scriptUrl;
+  const reloaded = storage.get(RELOAD_FLAG);
+  // after one reload the page continues with any worker, even an old one (no reload loop)
+  const ready = !!controller && (!outdated || reloaded);
+
+  if (ready) {
     storage.remove(RELOAD_FLAG);
   } else {
-    if (storage.get(RELOAD_FLAG)) {
+    if (reloaded) {
       showError(
         "The demo could not be started",
         "The Service Worker did not take control of the page. Please reload the page."
@@ -108,8 +118,8 @@ export async function ensureServiceWorker(
     }
 
     showCover();
-    // Only a page which was not controlled reloads: when a new version of the worker replaces
-    // the old one in the middle of a session the page must stay as it is.
+    // Only a page which was not ready at its start reloads: when a new version of the worker
+    // replaces the old one in the middle of a session the page must stay as it is.
     container.addEventListener(
       "controllerchange",
       () => {
@@ -121,11 +131,9 @@ export async function ensureServiceWorker(
   }
 
   try {
-    const registration = await container.register(
-      new URL(`sw.js?v=${encodeURIComponent(buildId)}`, document.baseURI).toString()
-    );
+    const registration = await container.register(scriptUrl);
 
-    if (!controlled) {
+    if (!ready) {
       // After a hard reload the worker is already active but does not control the page. A worker
       // which is just installed claims the pages by itself after activation.
       const worker = registration.active ?? registration.waiting ?? registration.installing;
@@ -139,5 +147,5 @@ export async function ensureServiceWorker(
     return false;
   }
 
-  return controlled;
+  return ready;
 }

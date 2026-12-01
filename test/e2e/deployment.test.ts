@@ -86,7 +86,9 @@ test(
       v.page.on("framenavigated", (frame) => frame === v.page.mainFrame() && navigations++);
       await v.page.reload();
       await rendered(v.page);
-      // the new worker takes over, the old data is not used although the files are cacheable for an hour
+      // The page starts under the old worker, which would answer with the old data. It is reloaded
+      // once the new worker takes over, so the new data is used although the files are cacheable
+      // for an hour.
       await v.page.waitForFunction(
         async () =>
           (await navigator.serviceWorker.getRegistration())!.active!.scriptURL.endsWith(
@@ -101,9 +103,17 @@ test(
         { timeout: 15000 }
       );
 
-      // the page was loaded once (the reload of the test), the new worker did not reload it again
+      // the page was loaded twice (the reload of the test and the one reload for the new worker),
+      // there is no reload loop
       await v.page.waitForTimeout(1000);
-      assert.equal(navigations, 1);
+      assert.equal(navigations, 2);
+
+      // the next load is controlled by the new worker from the start, it is not reloaded again
+      await v.page.reload();
+      await rendered(v.page);
+      await v.page.waitForTimeout(1000);
+      assert.equal(navigations, 3);
+      assert.match(await v.text(), /\(new data\)/);
       assert.deepEqual(apiRequests, []);
       assert.deepEqual(v.problems, []);
       await v.context.close();
