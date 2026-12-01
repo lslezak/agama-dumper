@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, FAKE_CPU, FAKE_MODEL } from "../src/normalize.js";
+import { normalize, FAKE_CPU, FAKE_MODEL, FAKE_REGISTRATION_CODE } from "../src/normalize.js";
 import { canonicalJson } from "../src/canonical.js";
 
 // data with the shape recorded from a real VM
@@ -76,6 +76,45 @@ test("the hardware is replaced, the memory is kept", () => {
   assert.equal(files[0].data.hardware.cpu, FAKE_CPU);
   assert.equal(files[0].data.hardware.model, FAKE_MODEL);
   assert.equal(files[0].data.hardware.memory, 4294967296);
+});
+
+test("registration codes are replaced where they are, an empty code is kept", () => {
+  const data = {
+    product: {
+      id: "sles",
+      registrationCode: "1234-5678",
+      registrationEmail: "a@b",
+    },
+    addons: [
+      { id: "x", registrationCode: "ABC" },
+      { id: "y", registrationCode: "" },
+    ],
+    registration: {
+      code: "SECRET",
+      addons: [{ id: "x", registration: { status: "registered", code: "ADDON-SECRET" } }],
+    },
+    // "code" is only replaced in the registration data
+    other: { code: "de_DE", status: "ok" },
+    unrelated: { code: "keep", status: "notRegistered" },
+  };
+  const { files, report } = normalize([{ name: "/api/config", data }]);
+  const result = files[0].data;
+
+  assert.equal(result.product.registrationCode, FAKE_REGISTRATION_CODE);
+  assert.equal(result.product.registrationEmail, "a@b");
+  assert.equal(result.addons[0].registrationCode, FAKE_REGISTRATION_CODE);
+  assert.equal(result.addons[1].registrationCode, "");
+  assert.equal(result.registration.code, FAKE_REGISTRATION_CODE);
+  assert.equal(result.registration.addons[0].registration.code, FAKE_REGISTRATION_CODE);
+  assert.equal(result.other.code, "de_DE");
+  assert.equal(result.unrelated.code, "keep");
+  assert.equal(report.registrationCode, 4);
+  assert.equal(FAKE_REGISTRATION_CODE, "REGISTRATION-CODE");
+
+  // normalizing again changes nothing
+  const again = normalize(files);
+  assert.deepEqual(again.files[0].data, result);
+  assert.equal(again.report.registrationCode, undefined);
 });
 
 test("MAC addresses are replaced, the loopback one is kept", () => {

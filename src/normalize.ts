@@ -24,6 +24,7 @@ export interface DumpFile {
 
 export const FAKE_CPU = "Demo CPU @ 3.00GHz";
 export const FAKE_MODEL = "Demo Computer";
+export const FAKE_REGISTRATION_CODE = "REGISTRATION-CODE";
 // The disks are named DISK1, DISK2, ... in the order of appearance. The name replaces the vendor,
 // the model and the serial number of the disk everywhere. See the "disks" section of Normalizer.
 export const diskName = (n: number) => `DISK${n}`;
@@ -430,16 +431,36 @@ export class Normalizer {
 
     if (value !== null && typeof value === "object") {
       for (const k of Object.keys(value)) value[k] = this.rewrite(value[k], k);
+      this.registrationInfo(value);
       return value;
     }
 
     if (typeof value !== "string" || !key) return value;
 
+    if (key === "registrationCode") return this.registrationCode(value);
     if (key === "macAddress") return this.mac(value);
     if (key === "udevIds") return this.udevId(value);
     if (GATEWAY_KEYS.has(key) || ADDRESS_LIST_KEYS.has(key)) return this.address(value, key);
     if (key === NETWORK_KEY) return this.destination(value);
     return value;
+  }
+
+  // A registration code (a secret) is replaced by a constant. An empty code means "not set" and is
+  // kept.
+  private registrationCode(value: string): string {
+    if (value === "" || value === FAKE_REGISTRATION_CODE) return value;
+    this.count("registrationCode");
+    return FAKE_REGISTRATION_CODE;
+  }
+
+  // The "code" property is too generic to be replaced everywhere, only in the objects which are
+  // registration data: RegistrationInfo (the "addons" list, /api/software/registration) and the
+  // "registered" AddonRegistration.
+  private registrationInfo(value: any) {
+    if (typeof value.code !== "string") return;
+    if (Array.isArray(value.addons) || value.status === "registered") {
+      value.code = this.registrationCode(value.code);
+    }
   }
 
   private mac(value: string): string {
