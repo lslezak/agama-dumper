@@ -13,7 +13,7 @@ import {
 import type { Site } from "./helpers.js";
 
 // Browser tests of the demo UI: the welcome dialog, the badge and the messages about the ignored
-// changes (SPECIFICATION.md section 7.4) and the privacy rules (section 11.1).
+// changes (SPECIFICATION.md section 7.4) and the privacy rules (section 11).
 const options = { skip: available ? false : "the site is not built or there is no Chromium" };
 
 let browser: Browser;
