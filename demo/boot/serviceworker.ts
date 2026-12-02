@@ -72,6 +72,36 @@ function overlay(id: string, title: string, text?: string): HTMLElement {
 
 export const showCover = () => overlay("agama-demo-cover", "Preparing the demo…");
 
+// The Agama UI starts while the page waits for the worker, its requests for /api would go to the
+// web host (there is no backend). They are held back, never answered: the page is reloaded anyway.
+function holdApiRequests() {
+  const isApi = (url: string | URL) => {
+    try {
+      return new URL(url, document.baseURI).pathname.startsWith("/api/");
+    } catch {
+      return false;
+    }
+  };
+
+  const originalFetch = window.fetch;
+  window.fetch = function (input: RequestInfo | URL, init?: RequestInit) {
+    const url = input instanceof Request ? input.url : input;
+    if (isApi(url)) return new Promise<Response>(() => {});
+    return originalFetch.call(this, input, init);
+  };
+
+  const held = new WeakSet<XMLHttpRequest>();
+  const { open, send } = XMLHttpRequest.prototype;
+  XMLHttpRequest.prototype.open = function (this: XMLHttpRequest, ...args: unknown[]) {
+    if (isApi(args[1] as string | URL)) held.add(this);
+    return (open as (...a: unknown[]) => void).apply(this, args);
+  };
+  XMLHttpRequest.prototype.send = function (body?: Document | XMLHttpRequestBodyInit | null) {
+    if (held.has(this)) return;
+    return send.call(this, body);
+  };
+}
+
 export const showError = (title: string, text: string) => overlay("agama-demo-error", title, text);
 
 // Registers the worker and, if the page is not controlled by the worker of this build yet, waits
@@ -118,6 +148,7 @@ export async function ensureServiceWorker(
     }
 
     showCover();
+    holdApiRequests();
     // Only a page which was not ready at its start reloads: when a new version of the worker
     // replaces the old one in the middle of a session the page must stay as it is.
     container.addEventListener(

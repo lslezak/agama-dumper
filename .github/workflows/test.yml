@@ -1,4 +1,4 @@
-name: CI Tests
+name: CI
 
 # run for every pushed commit and for every pull request, the site is published to GitHub Pages
 # only from the main branch (a push, a manual start or the weekly schedule) and only if the tests
