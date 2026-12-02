@@ -1,18 +1,38 @@
 name: CI Tests
 
-# run for every pushed commit and for every pull request
+# run for every pushed commit and for every pull request, the site is published to GitHub Pages
+# only from the main branch (a push, a manual start or the weekly schedule) and only if the tests
+# passed and the recorded data matches the OpenAPI document of that Agama version
 on:
   push:
   pull_request:
+  workflow_dispatch:
+  # rebuild and publish the site once a week, scheduled runs use the default branch
+  schedule:
+    - cron: "0 5 * * 3"
 
 permissions:
   contents: read
 
 jobs:
-  # the type checks of the demo code against the Agama web UI (it is checked out into ./agama, its
-  # version is not pinned), the unit tests and the browser tests of the assembled site
+  # Agama is not pinned, but all the jobs must use the same version of it: master can change while
+  # the workflow is running
+  agama:
+    name: Agama version
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.master.outputs.sha }}
+    steps:
+      - id: master
+        run: |
+          sha=$(git ls-remote https://github.com/agama-project/agama refs/heads/master | cut -f1)
+          test -n "$sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  # built the demo site and run the tests against it
   test:
     name: Tests
+    needs: agama
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -22,7 +42,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: agama-project/agama
-          ref: master
+          ref: ${{ needs.agama.outputs.sha }}
           path: agama
           fetch-depth: 0
 
@@ -46,7 +66,7 @@ jobs:
         run: npm test
 
       - name: Build the Agama web UI
-        # the linters of Agama are not a part of this project
+        # skip linters (ignore possible issues, builds faster)
         run: NODE_ENV=production ESLINT=0 STYLELINT=0 npm run build --prefix agama/web
 
       - name: Assemble the demo site
@@ -57,3 +77,99 @@ jobs:
           # the Chrome preinstalled on the runner, no browser is downloaded
           CHROMIUM: /usr/bin/google-chrome
         run: npm run test:e2e
+
+      # the tested site is the published one so do not build it again
+      - name: Upload the site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  # Build the OpenAPI document of Agama and validate the recorded data against it before
+  # publishing the site. It needs the development packages of Agama so it runs in openSUSE.
+  openapi:
+    name: Validate the recorded data
+    needs: agama
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: registry.opensuse.org/opensuse/tumbleweed:latest
+    steps:
+      - name: Configure and refresh repositories
+        # disable unused repositories to have faster refresh
+        run: zypper modifyrepo -d repo-non-oss repo-openh264 repo-update && zypper ref
+
+      - name: Install required packages
+        run: >
+          zypper --non-interactive install --allow-downgrade
+          clang-devel
+          dbus-1-daemon
+          gcc-c++
+          git
+          libopenssl-3-devel
+          libsuseconnect
+          libzypp-devel
+          make
+          openssl-3
+          pam-devel
+          python-langtable-data
+          rustup
+
+      - name: Configure git
+        run: git config --global --add safe.directory "*"
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: agama-project/agama
+          ref: ${{ needs.agama.outputs.sha }}
+          path: agama
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install the Rust toolchain
+        run: rustup toolchain install stable
+
+      - name: Rust cache
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo
+            agama/rust/target
+          key: ${{ runner.os }}-cargo-openapi-${{ hashFiles('agama/rust/Cargo.lock') }}
+
+      - name: Generate the OpenAPI document
+        run: cargo xtask openapi
+        working-directory: ./agama/rust
+
+      # exit code 1 (the data has to be recorded again) fails the job, warnings do not: e.g. new
+      # optional properties of the API only change the hash of the document
+      - name: Validate
+        run: npm run demo -- validate
+
+  # runs only if all the tests passed and the recorded data is valid
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: [test, openapi]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    # one deployment at a time
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
