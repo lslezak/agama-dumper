@@ -166,8 +166,9 @@ export async function ensureServiceWorker(
 
     if (!ready) {
       // After a hard reload the worker is already active but does not control the page. A worker
-      // which is just installed claims the pages by itself after activation.
-      const worker = registration.active ?? registration.waiting ?? registration.installing;
+      // which is just installed claims the pages by itself after activation. The newest worker is
+      // asked: after a new deployment the active one is still the old worker.
+      const worker = registration.installing ?? registration.waiting ?? registration.active;
       const claim = () => worker?.postMessage({ type: "claim" });
       if (worker?.state === "activated") claim();
       else worker?.addEventListener("statechange", () => worker.state === "activated" && claim());

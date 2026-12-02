@@ -160,13 +160,38 @@ export async function visit(
   return { context, page, text, problems };
 }
 
-// waits until the cover of the demo is gone and the Agama UI shows something
-export const rendered = (page: Page) =>
-  page.waitForFunction(
-    () =>
-      !document.getElementById("agama-demo-cover") &&
-      !document.getElementById("agama-demo-error") &&
-      (document.getElementById("root")?.textContent?.length ?? 0) > 50,
-    null,
-    { timeout: 30000 }
-  );
+// waits until the cover of the demo is gone and the Agama UI shows something, a timeout reports the
+// state of the page and of the Service Worker (the failures in CI are not reproducible locally)
+export async function rendered(page: Page) {
+  try {
+    await page.waitForFunction(
+      () =>
+        !document.getElementById("agama-demo-cover") &&
+        !document.getElementById("agama-demo-error") &&
+        (document.getElementById("root")?.textContent?.length ?? 0) > 50,
+      null,
+      { timeout: 30000 }
+    );
+  } catch (error) {
+    const state = await page
+      .evaluate(async () => {
+        const registration = await navigator.serviceWorker.getRegistration();
+        const worker = (w?: ServiceWorker | null) => w && `${w.scriptURL} (${w.state})`;
+        return {
+          url: location.href,
+          cover: !!document.getElementById("agama-demo-cover"),
+          error: document.getElementById("agama-demo-error")?.innerText,
+          root: document.getElementById("root")?.textContent?.slice(0, 100),
+          controller: navigator.serviceWorker.controller?.scriptURL,
+          active: worker(registration?.active),
+          waiting: worker(registration?.waiting),
+          installing: worker(registration?.installing),
+          reloaded: sessionStorage.getItem("agama-demo-reloaded"),
+        };
+      })
+      .catch((e) => `the state is not available: ${e}`);
+    throw new Error(`The page was not rendered: ${JSON.stringify(state, null, 2)}`, {
+      cause: error,
+    });
+  }
+}
