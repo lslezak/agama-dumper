@@ -9,6 +9,7 @@
   ],
   "detailsToggle": "Dettagli della build",
   "buildDate": "Data della build",
+  "demoVersion": "Versione della demo",
   "agamaVersion": "Versione di Agama",
   "dataVersion": "Dati registrati",
   "modified": "modificato",

@@ -9,6 +9,7 @@
   ],
   "detailsToggle": "Сведения о сборке",
   "buildDate": "Дата сборки",
+  "demoVersion": "Версия демо",
   "agamaVersion": "Версия Agama",
   "dataVersion": "Записанные данные",
   "modified": "изменено",

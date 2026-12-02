@@ -142,17 +142,17 @@ test("all the languages of Agama have the texts", () => {
   }
 });
 
-test("the dataset is described by the date and the commit, what is unknown is left out", () => {
+test("the dataset (or the demo) is described by the date and the commit, what is unknown is left out", () => {
   const dataset = { id: "tumbleweed", date: "2026-12-01", commit: "ea6e969" };
   assert.equal(describeDataset(dataset, "modified"), "ea6e969 (2026-12-01)");
   assert.equal(
     describeDataset({ ...dataset, modified: true }, "modified"),
     "ea6e969 (2026-12-01, modified)"
   );
-  assert.equal(describeDataset({ id: "x" }, "modified"), "");
-  assert.equal(describeDataset({ id: "x", modified: true }, "modified"), "(modified)");
-  assert.equal(describeDataset({ id: "x", commit: "ea6e969" }, "modified"), "ea6e969");
-  assert.equal(describeDataset({ id: "x", date: "2026-12-01" }, "modified"), "(2026-12-01)");
+  assert.equal(describeDataset({}, "modified"), "");
+  assert.equal(describeDataset({ modified: true }, "modified"), "(modified)");
+  assert.equal(describeDataset({ commit: "ea6e969" }, "modified"), "ea6e969");
+  assert.equal(describeDataset({ date: "2026-12-01" }, "modified"), "(2026-12-01)");
 });
 
 test("Agama is described by the version and the date", () => {

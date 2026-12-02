@@ -49,6 +49,7 @@ function Details({ messages, about }: { messages: Messages; about: About | undef
   const rows: [string, string][] = [
     [messages.buildDate, about.build.date],
     [messages.agamaVersion, describeAgama(about.agama)],
+    [messages.demoVersion, describeDataset(about.demo, messages.modified)],
     ...about.datasets.map((dataset): [string, string] => [
       messages.dataVersion + (about.datasets.length > 1 ? ` (${dataset.title ?? dataset.id})` : ""),
       describeDataset(dataset, messages.modified),

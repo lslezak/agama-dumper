@@ -68,22 +68,24 @@ export class ToastLimiter {
 
 // ---- the details of the build (demo/about.json, written by "agama-demo assemble")
 
-export interface About {
-  build: { date: string };
-  agama: { version?: string; date?: string };
-  datasets: {
-    id: string;
-    title?: string;
-    date?: string;
-    commit?: string;
-    modified?: boolean;
-  }[];
+// the date and the short hash of the last git commit, "modified" if there are uncommitted changes
+export interface Version {
+  date?: string;
+  commit?: string;
+  modified?: boolean;
 }
 
-// "abcdef123 (2026-12-01)" for a dataset (the short hash and the date of the last commit), what is
+export interface About {
+  build: { date: string };
+  demo: Version;
+  agama: { version?: string; date?: string };
+  datasets: (Version & { id: string; title?: string })[];
+}
+
+// "abcdef123 (2026-12-01)" for a dataset or the demo itself (the short hash and the date of the last commit), what is
 // not known is left out, "modified" is added for data which is not committed
 // ("abcdef123 (2026-12-01, modified)"). Empty if nothing is known.
-export function describeDataset(dataset: About["datasets"][number], modifiedText: string): string {
+export function describeDataset(dataset: Version, modifiedText: string): string {
   const details = [dataset.date, dataset.modified ? modifiedText : undefined].filter(Boolean);
   return [dataset.commit, details.length ? `(${details.join(", ")})` : ""]
     .filter(Boolean)

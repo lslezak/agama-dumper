@@ -230,7 +230,8 @@ Replaces `window.WebSocket` with a class implementing what Agama uses (`onopen/o
 - Welcome `Modal`: what this is, limitations, link to Agama, one-sentence **privacy note**, **Continue**.
   Shown once per browser *session* (`sessionStorage`). No language selector (the Agama UI behind it
   is already in the browser's language; users change it in Agama). Collapsed **Details**: build date,
-  Agama version (`git describe`, commit date), data version (short hash + date of the last commit
+  demo version (short hash + date of HEAD of this repo, ", modified" if dirty; the untracked Agama
+  checkout is ignored), Agama version (`git describe`, commit date), data version (short hash + date of the last commit
   touching the dataset, ", modified" if dirty), read from `demo/about.json` (written by `assemble`,
   fetched uncached, deliberately **not** part of the build id); omitted if unavailable.
 - Badge: fixed `Label` "Demo – read-only" in the bottom-left (`z-index` 400); click re-opens the dialog.

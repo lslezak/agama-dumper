@@ -214,6 +214,8 @@ function dateAndCommit(output: string | undefined): { date?: string; commit?: st
 export interface About {
   // the date of the build (UTC)
   build: { date: string };
+  // this demo project (its git repository), the date and the short hash of HEAD
+  demo: { date?: string; commit?: string; modified?: boolean };
   // the Agama checkout the web UI was built from
   agama: { version?: string; date?: string };
   datasets: {
@@ -242,8 +244,26 @@ export function readAbout(web: string, dirs: string[], datasets: Dataset[]): Abo
   // use the same length of the commit hash for the data as git chose for the Agama checkout
   const abbrev = head.commit ? [`--abbrev=${head.commit.length}`] : [];
 
+  // The demo itself: its own git repository. The Agama checkout is usually inside of it (untracked),
+  // it must not make the demo "modified".
+  const demoRoot = path.resolve(DEMO_DIR, "..");
+  const isDemoRepo = (() => {
+    const top = git(demoRoot, "rev-parse", "--show-toplevel");
+    return top !== undefined && fs.realpathSync(top) === fs.realpathSync(demoRoot);
+  })();
+  const demoStatus = isDemoRepo
+    ? git(demoRoot, "status", "--porcelain", "--", ".", `:(exclude)${path.relative(demoRoot, root)}`)
+    : undefined;
+  const demo = isDemoRepo
+    ? {
+        ...dateAndCommit(git(demoRoot, "log", "-1", ...abbrev, "--format=%cs %h")),
+        ...(demoStatus ? { modified: true } : {}),
+      }
+    : {};
+
   return {
     build: { date: new Date().toISOString().slice(0, 10) },
+    demo,
     agama,
     datasets: datasets.map((dataset, i) => {
       const dir = path.resolve(dirs[i]);

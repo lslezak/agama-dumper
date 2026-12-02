@@ -78,6 +78,7 @@ test("the site is assembled from the build, the demo code and the data", needsAg
   assert.match(about.build.date, /^\d{4}-\d{2}-\d{2}$/);
   assert.deepEqual(about.agama, {});
   assert.deepEqual(about.datasets, [{ id: "tumbleweed", title: "T" }]);
+  assert.equal(typeof about.demo, "object");
 
   // the build id replaces the placeholder
   const html = read(out, "index.html");
@@ -251,6 +252,9 @@ test("the details come from git: the date and the short hash of the data", () =>
 
   assert.match(about.datasets[0].date ?? "", /^\d{4}-\d{2}-\d{2}$/);
   assert.match(about.datasets[0].commit ?? "", /^[0-9a-f]{7,}$/);
+  // the demo itself is this repository
+  assert.match(about.demo.date ?? "", /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(about.demo.commit ?? "", /^[0-9a-f]{7,}$/);
   // git of the surrounding repository must not be used for the Agama checkout (it is not in git here)
   if (!fs.existsSync(path.join(AGAMA_WEB, "..", ".git"))) assert.deepEqual(about.agama, {});
 });

@@ -9,6 +9,7 @@
   ],
   "detailsToggle": "ビルドの詳細",
   "buildDate": "ビルド日",
+  "demoVersion": "デモのバージョン",
   "agamaVersion": "Agama のバージョン",
   "dataVersion": "記録されたデータ",
   "modified": "変更あり",
