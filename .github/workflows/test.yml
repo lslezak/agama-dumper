@@ -87,6 +87,8 @@ jobs:
 
   # Build the OpenAPI document of Agama and validate the recorded data against it before
   # publishing the site. It needs the development packages of Agama so it runs in openSUSE.
+  # Node.js is installed from the distribution: actions/setup-node breaks PATH in this container
+  # (sh is not found in the following steps).
   openapi:
     name: Validate the recorded data
     needs: agama
@@ -111,6 +113,7 @@ jobs:
           libsuseconnect
           libzypp-devel
           make
+          npm24
           openssl-3
           pam-devel
           python-langtable-data
@@ -126,11 +129,6 @@ jobs:
           repository: agama-project/agama
           ref: ${{ needs.agama.outputs.sha }}
           path: agama
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
 
       - run: npm ci
 
